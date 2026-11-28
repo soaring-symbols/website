@@ -25,11 +25,13 @@
           :class="darkTile(airline, 'logo')"
           :style="{ backgroundImage: tint }"
         >
-          <MarkImg
-            :entry="airline"
-            variant="logo"
+          <AirlineLogo
+            :airline="airline"
+            type="logo"
             :alt="`${airline.name} logo`"
-            img-class="absolute inset-0 size-full object-contain p-5"
+            class="absolute inset-0 size-full object-contain p-5"
+            loading="eager"
+            theme="class"
           />
         </div>
 
@@ -48,6 +50,8 @@
 </template>
 
 <script setup>
+import { AirlineLogo } from '@soaring-symbols/vue'
+
 const props = defineProps({
   airline: { type: Object, required: true },
 })

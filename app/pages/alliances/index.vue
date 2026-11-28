@@ -69,10 +69,12 @@
                 :class="darkTile(airline, airline.avatar)"
                 :style="{ backgroundImage: brandTint(airline) }"
               >
-                <MarkImg
-                  :entry="airline"
-                  :variant="airline.avatar"
+                <AirlineLogo
+                  :airline="airline"
+                  :type="airline.avatar"
                   loading="lazy"
+                  class="size-full object-contain"
+                  theme="class"
                 />
               </span>
               <span
@@ -93,6 +95,8 @@
 </template>
 
 <script setup>
+import { AirlineLogo } from '@soaring-symbols/vue'
+
 const { airlines } = useAirlines()
 const { alliances } = useAlliances()
 

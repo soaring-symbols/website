@@ -18,11 +18,13 @@
         class="grid size-7 shrink-0 place-items-center overflow-hidden rounded-md bg-tile p-1"
         :class="darkTile(item.airline, item.variant)"
       >
-        <MarkImg
+        <AirlineLogo
           v-if="item.variant"
-          :entry="item.airline"
-          :variant="item.variant"
+          :airline="item.airline"
+          :type="item.variant"
           loading="lazy"
+          class="size-full object-contain"
+          theme="class"
         />
       </span>
     </template>
@@ -32,12 +34,13 @@
         class="grid size-7 shrink-0 place-items-center overflow-hidden rounded-md bg-tile p-1"
         :class="item.variant && darkTile(item.alliance, item.variant)"
       >
-        <MarkImg
+        <AllianceLogo
           v-if="item.variant"
-          :entry="item.alliance"
-          :variant="item.variant"
-          source="alliances"
+          :alliance="item.alliance"
+          :type="item.variant"
           loading="lazy"
+          class="size-full object-contain"
+          theme="class"
         />
       </span>
     </template>
@@ -45,6 +48,8 @@
 </template>
 
 <script setup>
+import { AirlineLogo, AllianceLogo } from '@soaring-symbols/vue'
+
 const { open, term } = useSiteSearch()
 
 const { airlines } = useAirlines()

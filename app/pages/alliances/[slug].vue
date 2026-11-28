@@ -132,10 +132,12 @@
                 :class="darkTile(airline, firstVariant(airline) ?? 'logo')"
                 :style="{ backgroundImage: brandTint(airline) }"
               >
-                <MarkImg
-                  :entry="airline"
-                  :variant="firstVariant(airline) ?? 'logo'"
+                <AirlineLogo
+                  :airline="airline"
+                  :type="firstVariant(airline) ?? 'logo'"
                   loading="lazy"
+                  class="size-full object-contain"
+                  theme="class"
                 />
               </span>
               <span class="min-w-0">
@@ -199,6 +201,8 @@
 </template>
 
 <script setup>
+import { AirlineLogo } from '@soaring-symbols/vue'
+
 const route = useRoute()
 const { airlines } = useAirlines()
 

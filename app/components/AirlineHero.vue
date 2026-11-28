@@ -21,10 +21,13 @@
           :class="darkTile(airline, 'logo')"
           :style="{ backgroundImage: logoTint }"
         >
-          <MarkImg
-            :entry="airline"
-            variant="logo"
+          <AirlineLogo
+            :airline="airline"
+            type="logo"
             :alt="`${airline.name} logo`"
+            loading="eager"
+            class="size-full object-contain"
+            theme="class"
           />
         </div>
 
@@ -234,6 +237,8 @@
 </template>
 
 <script setup>
+import { AirlineLogo } from '@soaring-symbols/vue'
+
 import { HUBS } from '~/data/hubs'
 
 const props = defineProps({

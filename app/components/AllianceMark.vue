@@ -1,15 +1,15 @@
 <template>
   <!-- An alliance's icon (its logo when it has no icon), or, while the
        collection has neither, a neutral group icon in its place -->
-  <MarkImg
+  <AllianceLogo
     v-if="variant"
-    :entry="alliance"
-    :variant="variant"
-    source="alliances"
+    :alliance="alliance"
+    :type="variant"
     :alt="decorative ? '' : `${alliance.name} ${variant}`"
     :aria-hidden="decorative || undefined"
     loading="lazy"
-    :img-class="['object-contain', $attrs.class]"
+    :class="['object-contain', $attrs.class]"
+    theme="class"
   />
   <UIcon
     v-else
@@ -21,7 +21,10 @@
 </template>
 
 <script setup>
-// The class goes on the mark's images, which MarkImg renders as two roots
+import { AllianceLogo } from '@soaring-symbols/vue'
+
+// The class goes on the mark's images, which theme="class" renders as two
+// roots
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
