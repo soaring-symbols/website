@@ -36,13 +36,6 @@
       ]"
       :ui="{ ...sectionUi, features: 'gap-5', footer: 'mt-6' }"
     >
-      <template #features>
-        <UsageFeature
-          v-for="feature in usageFeatures"
-          :key="feature.title"
-          :feature="feature"
-        />
-      </template>
       <AirlineUsage :airline="airline" />
     </UPageSection>
 
@@ -170,11 +163,7 @@ const usageFeatures = [
     title: 'React, Vue and Svelte',
     description:
       'A component that finds the airline by code and renders its mark, following light and dark mode. In development, not on npm yet.',
-    icons: [
-      'simple-icons:react',
-      'simple-icons:vuedotjs',
-      'simple-icons:svelte',
-    ],
+    icon: 'solar:widget-4-bold',
   },
   {
     title: 'CDN',
