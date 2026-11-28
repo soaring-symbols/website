@@ -95,8 +95,6 @@
 </template>
 
 <script setup>
-import { AirlineLogo } from '@soaring-symbols/vue'
-
 const { airlines } = useAirlines()
 const { alliances } = useAlliances()
 

@@ -21,8 +21,6 @@
 </template>
 
 <script setup>
-import { AllianceLogo } from '@soaring-symbols/vue'
-
 // The class goes on the mark's images, which theme="class" renders as two
 // roots
 defineOptions({ inheritAttrs: false })

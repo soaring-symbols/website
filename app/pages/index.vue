@@ -259,8 +259,6 @@ getAssetPath('VN', 'logo')
 </template>
 
 <script setup>
-import { AirlineLogo } from '@soaring-symbols/vue'
-
 import { ecosystemEntries, ecosystemGroups } from '~/data/ecosystem'
 
 // The ecosystem's tiles, each group in the order the ecosystem page lists it

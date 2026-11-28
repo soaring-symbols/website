@@ -208,8 +208,6 @@
 </template>
 
 <script setup>
-import { AirlineLogo } from '@soaring-symbols/vue'
-
 const route = useRoute()
 const { airlines } = useAirlines()
 

@@ -48,8 +48,6 @@
 </template>
 
 <script setup>
-import { AirlineLogo, AllianceLogo } from '@soaring-symbols/vue'
-
 const { open, term } = useSiteSearch()
 
 const { airlines } = useAirlines()

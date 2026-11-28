@@ -237,8 +237,6 @@
 </template>
 
 <script setup>
-import { AirlineLogo } from '@soaring-symbols/vue'
-
 import { HUBS } from '~/data/hubs'
 
 const props = defineProps({

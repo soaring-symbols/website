@@ -50,8 +50,6 @@
 </template>
 
 <script setup>
-import { AirlineLogo } from '@soaring-symbols/vue'
-
 const props = defineProps({
   airline: { type: Object, required: true },
 })

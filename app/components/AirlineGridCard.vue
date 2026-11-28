@@ -72,8 +72,6 @@
 </template>
 
 <script setup>
-import { AirlineLogo } from '@soaring-symbols/vue'
-
 defineProps({
   airline: { type: Object, required: true },
 })
