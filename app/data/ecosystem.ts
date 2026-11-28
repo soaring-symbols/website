@@ -54,7 +54,7 @@ export interface EcosystemExample {
   items: { label: string; code: string }[]
 }
 
-export type EcosystemGroup = 'data' | 'apps'
+export type EcosystemGroup = 'data' | 'packages' | 'apps'
 
 // Each group lists its entries in the order written below, or by name,
 // so a long list needs no place picked for each new entry
@@ -71,11 +71,41 @@ export const ecosystemGroups: {
       'Load the marks and airline data over the web, from any language or app, with no key and nothing to install.',
   },
   {
+    id: 'packages',
+    title: 'Framework packages',
+    description:
+      'Render an airline’s or alliance’s mark by code or name in React, Vue or Svelte, from the release the package comes with, in light and dark mode.',
+  },
+  {
     id: 'apps',
     title: 'Apps and plugins',
     description:
       'Find an airline by name or code and use its marks, alliance marks and earlier logos included, without leaving the tools you work in.',
     sortByName: true,
+  },
+]
+
+// The props the React, Vue and Svelte packages share
+const PACKAGE_DETAILS: EcosystemDetail[] = [
+  {
+    term: 'airline, alliance',
+    text: 'An IATA or ICAO code, slug or name, current or former, or another name it goes by; an alliance by name or slug.',
+  },
+  {
+    term: 'type, variant',
+    text: 'icon (the default), logo, logo-stacked or tail; the color mark or the monochrome one.',
+  },
+  {
+    term: 'theme',
+    text: 'dark for the mark made for dark backgrounds, system to follow the reader’s system, or class to render both for your CSS to show one, which works with a site’s own theme switch and server rendering.',
+  },
+  {
+    term: 'since',
+    text: 'An older logo, by the year it came in.',
+  },
+  {
+    term: 'fallback',
+    text: 'Shown when the airline or the mark doesn’t exist, instead of a broken image.',
   },
 ]
 
@@ -309,6 +339,111 @@ export const ecosystem: EcosystemEntry[] = [
     },
   },
   {
+    id: 'react',
+    name: 'React',
+    icon: 'simple-icons:react',
+    group: 'packages',
+    description:
+      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
+    status: 'In development',
+    details: PACKAGE_DETAILS,
+    examples: [
+      {
+        id: 'usage',
+        label: 'Usage',
+        items: [
+          { label: 'Install', code: 'npm install @soaring-symbols/react' },
+          {
+            label: 'Use',
+            code: [
+              "import { AirlineLogo, AllianceLogo } from '@soaring-symbols/react'",
+              '',
+              '<AirlineLogo airline="VN" />',
+              '<AirlineLogo airline="vietnam-airlines" type="logo" size={64} />',
+              '<AllianceLogo alliance="SkyTeam" />',
+            ].join('\n'),
+          },
+        ],
+      },
+    ],
+    link: {
+      label: 'View on GitHub',
+      to: 'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/react',
+    },
+  },
+  {
+    id: 'vue',
+    name: 'Vue',
+    icon: 'simple-icons:vuedotjs',
+    group: 'packages',
+    description:
+      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
+    status: 'In development',
+    details: PACKAGE_DETAILS,
+    examples: [
+      {
+        id: 'usage',
+        label: 'Usage',
+        items: [
+          { label: 'Install', code: 'npm install @soaring-symbols/vue' },
+          {
+            label: 'Use',
+            code: [
+              '<script setup>',
+              "import { AirlineLogo, AllianceLogo } from '@soaring-symbols/vue'",
+              '</script>',
+              '',
+              '<template>',
+              '  <AirlineLogo airline="VN" />',
+              '  <AirlineLogo airline="vietnam-airlines" type="logo" :size="64" />',
+              '  <AllianceLogo alliance="SkyTeam" />',
+              '</template>',
+            ].join('\n'),
+          },
+        ],
+      },
+    ],
+    link: {
+      label: 'View on GitHub',
+      to: 'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/vue',
+    },
+  },
+  {
+    id: 'svelte',
+    name: 'Svelte',
+    icon: 'simple-icons:svelte',
+    group: 'packages',
+    description:
+      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
+    status: 'In development',
+    details: PACKAGE_DETAILS,
+    examples: [
+      {
+        id: 'usage',
+        label: 'Usage',
+        items: [
+          { label: 'Install', code: 'npm install @soaring-symbols/svelte' },
+          {
+            label: 'Use',
+            code: [
+              '<script>',
+              "  import { AirlineLogo, AllianceLogo } from '@soaring-symbols/svelte'",
+              '</script>',
+              '',
+              '<AirlineLogo airline="VN" />',
+              '<AirlineLogo airline="vietnam-airlines" type="logo" size={64} />',
+              '<AllianceLogo alliance="SkyTeam" />',
+            ].join('\n'),
+          },
+        ],
+      },
+    ],
+    link: {
+      label: 'View on GitHub',
+      to: 'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/svelte',
+    },
+  },
+  {
     id: 'raycast',
     name: 'Raycast extension',
     icon: 'simple-icons:raycast',
@@ -466,8 +601,8 @@ export const ecosystem: EcosystemEntry[] = [
 ]
 
 // One group's entries in the order the pages show them (see
-// ecosystemGroups): files and APIs as listed above, simplest first; apps by
-// name, easy to scan in a long list
+// ecosystemGroups): files and APIs as listed above, simplest first; packages
+// as listed; apps by name, easy to scan in a long list
 export function ecosystemEntries(group: EcosystemGroup) {
   const entries = ecosystem.filter((entry) => entry.group === group)
   if (!ecosystemGroups.find((g) => g.id === group)?.sortByName) return entries

@@ -110,6 +110,13 @@
       ]"
       :ui="{ ...sectionUi, features: 'gap-5', footer: 'mt-6' }"
     >
+      <template #features>
+        <UsageFeature
+          v-for="feature in usageFeatures"
+          :key="feature.title"
+          :feature="feature"
+        />
+      </template>
       <AllianceUsage :alliance="alliance" />
     </UPageSection>
 
@@ -287,6 +294,16 @@ const usageFeatures = [
     description:
       'The alliance’s data and marks, typed, for Node and the browser. Look it up by name or slug and get file paths to bundle.',
     icon: 'simple-icons:npm',
+  },
+  allianceMark(alliance) && {
+    title: 'React, Vue and Svelte',
+    description:
+      'A component that finds the alliance by name and renders its mark, following light and dark mode. In development, not on npm yet.',
+    icons: [
+      'simple-icons:react',
+      'simple-icons:vuedotjs',
+      'simple-icons:svelte',
+    ],
   },
   allianceMark(alliance) && {
     title: 'CDN',

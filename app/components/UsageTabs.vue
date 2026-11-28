@@ -7,7 +7,7 @@
       :items="items"
       variant="link"
       aria-label="How to use it"
-      :ui="BOARD_TABS_UI"
+      :ui="tabsUi"
     >
       <template #content="{ item: tab }">
         <div class="flex flex-col divide-y divide-white/10">
@@ -53,6 +53,14 @@ const props = defineProps({
   // [{ id, label, items: [{ label, code, result? }] }]
   tabs: { type: Array, required: true },
 })
+
+// With the framework tabs there are more than a phone fits: the list
+// scrolls sideways rather than cutting each label short
+const tabsUi = {
+  ...BOARD_TABS_UI,
+  list: `${BOARD_TABS_UI.list} overflow-x-auto [scrollbar-width:none]`,
+  trigger: `${BOARD_TABS_UI.trigger} shrink-0`,
+}
 
 const current = ref(props.tabs[0]?.id)
 const items = computed(() =>

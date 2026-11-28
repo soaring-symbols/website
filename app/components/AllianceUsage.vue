@@ -1,6 +1,7 @@
 <template>
-  <!-- Ways to use one alliance's marks and data in code: the npm package, a
-       CDN link and the site's API, each line ready to copy. Lines about a
+  <!-- Ways to use one alliance's marks and data in code: the npm package,
+       the React, Vue and Svelte components, a CDN link and the site's API,
+       each line ready to copy. Lines about a
        file wait until the collection has a mark. -->
   <UsageTabs :tabs="tabs" />
 </template>
@@ -40,6 +41,11 @@ const tabs = computed(() => {
         },
       ].filter(Boolean),
     },
+    ...(variant
+      ? usageComponentTabs('AllianceLogo', slug, variant, {
+          dark: hasAsset(alliance, `${variant}-dark`),
+        })
+      : []),
     variant && {
       id: 'cdn',
       label: 'CDN',
