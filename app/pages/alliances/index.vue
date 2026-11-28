@@ -72,7 +72,6 @@
                 <AirlineLogo
                   :airline="airline"
                   :type="airline.avatar"
-                  loading="lazy"
                   class="size-full object-contain"
                   theme="class"
                 />

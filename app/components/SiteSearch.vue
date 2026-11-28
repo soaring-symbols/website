@@ -22,7 +22,6 @@
           v-if="item.variant"
           :airline="item.airline"
           :type="item.variant"
-          loading="lazy"
           class="size-full object-contain"
           theme="class"
         />
@@ -38,7 +37,6 @@
           v-if="item.variant"
           :alliance="item.alliance"
           :type="item.variant"
-          loading="lazy"
           class="size-full object-contain"
           theme="class"
         />

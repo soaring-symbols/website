@@ -135,7 +135,6 @@
                 <AirlineLogo
                   :airline="airline"
                   :type="firstVariant(airline) ?? 'logo'"
-                  loading="lazy"
                   class="size-full object-contain"
                   theme="class"
                 />

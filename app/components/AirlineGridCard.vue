@@ -19,7 +19,6 @@
           :airline="airline"
           type="logo"
           :alt="`${airline.name} logo`"
-          loading="lazy"
           class="size-full object-contain"
           theme="class"
         />

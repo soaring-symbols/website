@@ -54,11 +54,40 @@ export function usageCssTab(
   }
 }
 
+// The framework packages and how each writes a component in sample code:
+// `attr` a number prop (Vue binds it), `file` the imports and markup as a
+// component file
+export const FRAMEWORKS = [
+  {
+    id: 'react',
+    label: 'React',
+    attr: (name: string, n: number) => `${name}={${n}}`,
+    file: (imports: string, markup: string[]) =>
+      `${imports}\n\n${markup.join('\n')}`,
+  },
+  {
+    id: 'vue',
+    label: 'Vue',
+    attr: (name: string, n: number) => `:${name}="${n}"`,
+    file: (imports: string, markup: string[]) =>
+      `<script setup>\n${imports}\n</script>\n\n<template>\n${markup.map((line) => `  ${line}`).join('\n')}\n</template>`,
+  },
+  {
+    id: 'svelte',
+    label: 'Svelte',
+    attr: (name: string, n: number) => `${name}={${n}}`,
+    file: (imports: string, markup: string[]) =>
+      `<script>\n  ${imports}\n</script>\n\n${markup.join('\n')}`,
+  },
+]
+
+// The packages aren't on npm yet, which their install lines say until they are
+export const PACKAGES_STATUS = 'In development: not on npm yet'
+
 // The React, Vue and Svelte tabs: one component from the framework
 // packages for the mark the other tabs show. `key` is what finds it (a code
 // or slug), `type` its first mark; `dark` adds the theme-switch line when
 // there's a file for dark backgrounds, `older` a line for its oldest mark.
-// The packages aren't on npm yet, which the install line says until they are.
 export function usageComponentTabs(
   component: 'AirlineLogo' | 'AllianceLogo',
   key: string,
@@ -66,19 +95,13 @@ export function usageComponentTabs(
   options: { dark?: boolean; older?: { type: string; since: number } } = {},
 ) {
   const prop = component === 'AirlineLogo' ? 'airline' : 'alliance'
-  const frameworks = [
-    { id: 'react', label: 'React', number: (n: number) => `{${n}}` },
-    { id: 'vue', label: 'Vue', number: (n: number) => `"${n}"`, bind: ':' },
-    { id: 'svelte', label: 'Svelte', number: (n: number) => `{${n}}` },
-  ]
+  // The default type, icon, goes without saying
+  const typeAttrs = (t: string) => (t === 'icon' ? [] : [`type="${t}"`])
+  const tag = (attrs: string[]) =>
+    `<${component} ${[`${prop}="${key}"`, ...attrs].join(' ')} />`
 
-  return frameworks.map(({ id, label, number, bind = '' }) => {
+  return FRAMEWORKS.map(({ id, label, attr, file }) => {
     const pkg = `@soaring-symbols/${id}`
-    const tag = (attrs: string[]) =>
-      `<${component} ${[`${prop}="${key}"`, ...attrs].join(' ')} />`
-    const typeAttr = type === 'icon' ? [] : [`type="${type}"`]
-    const imports = `import { ${component} } from '${pkg}'`
-    const use = tag([...typeAttr, `${bind}size=${number(48)}`])
 
     return {
       id,
@@ -87,28 +110,23 @@ export function usageComponentTabs(
         {
           label: 'Install',
           code: `npm install ${pkg}`,
-          result: '// In development: not on npm yet',
+          result: `// ${PACKAGES_STATUS}`,
         },
         {
           label: 'Use',
-          code:
-            id === 'vue'
-              ? `<script setup>\n${imports}\n</script>\n\n<template>\n  ${use}\n</template>`
-              : id === 'svelte'
-                ? `<script>\n  ${imports}\n</script>\n\n${use}`
-                : `${imports}\n\n${use}`,
+          code: file(`import { ${component} } from '${pkg}'`, [
+            tag([...typeAttrs(type), attr('size', 48)]),
+          ]),
         },
         options.dark && {
           label: 'On a site with its own theme switch',
-          code: tag([...typeAttr, 'theme="class"']),
+          code: tag([...typeAttrs(type), 'theme="class"']),
         },
         options.older && {
           label: `An older ${options.older.type}`,
           code: tag([
-            ...(options.older.type === 'icon'
-              ? []
-              : [`type="${options.older.type}"`]),
-            `${bind}since=${number(options.older.since)}`,
+            ...typeAttrs(options.older.type),
+            attr('since', options.older.since),
           ]),
         },
       ].filter((item) => !!item),

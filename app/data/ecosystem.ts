@@ -1,4 +1,5 @@
 import { version } from 'soaring-symbols/package.json'
+import { FRAMEWORKS } from '~/utils/usage'
 
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
@@ -108,6 +109,55 @@ const PACKAGE_DETAILS: EcosystemDetail[] = [
     text: 'Shown when the airline or the mark doesn’t exist, instead of a broken image.',
   },
 ]
+
+// The ecosystem entry of a framework package, its sample in that
+// framework's syntax
+const FRAMEWORK_ICONS: Record<string, string> = {
+  react: 'simple-icons:react',
+  vue: 'simple-icons:vuedotjs',
+  svelte: 'simple-icons:svelte',
+}
+
+function frameworkPackage({
+  id,
+  label,
+  attr,
+  file,
+}: (typeof FRAMEWORKS)[number]): EcosystemEntry {
+  const pkg = `@soaring-symbols/${id}`
+
+  return {
+    id,
+    name: label,
+    icon: FRAMEWORK_ICONS[id]!,
+    group: 'packages',
+    description:
+      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
+    status: 'In development',
+    details: PACKAGE_DETAILS,
+    examples: [
+      {
+        id: 'usage',
+        label: 'Usage',
+        items: [
+          { label: 'Install', code: `npm install ${pkg}` },
+          {
+            label: 'Use',
+            code: file(`import { AirlineLogo, AllianceLogo } from '${pkg}'`, [
+              '<AirlineLogo airline="VN" />',
+              `<AirlineLogo airline="vietnam-airlines" type="logo" ${attr('size', 64)} />`,
+              '<AllianceLogo alliance="SkyTeam" />',
+            ]),
+          },
+        ],
+      },
+    ],
+    link: {
+      label: 'View on GitHub',
+      to: `https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/${id}`,
+    },
+  }
+}
 
 export const ecosystem: EcosystemEntry[] = [
   {
@@ -338,111 +388,7 @@ export const ecosystem: EcosystemEntry[] = [
       code: 'https://soaringsymbols.org/mcp',
     },
   },
-  {
-    id: 'react',
-    name: 'React',
-    icon: 'simple-icons:react',
-    group: 'packages',
-    description:
-      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
-    status: 'In development',
-    details: PACKAGE_DETAILS,
-    examples: [
-      {
-        id: 'usage',
-        label: 'Usage',
-        items: [
-          { label: 'Install', code: 'npm install @soaring-symbols/react' },
-          {
-            label: 'Use',
-            code: [
-              "import { AirlineLogo, AllianceLogo } from '@soaring-symbols/react'",
-              '',
-              '<AirlineLogo airline="VN" />',
-              '<AirlineLogo airline="vietnam-airlines" type="logo" size={64} />',
-              '<AllianceLogo alliance="SkyTeam" />',
-            ].join('\n'),
-          },
-        ],
-      },
-    ],
-    link: {
-      label: 'View on GitHub',
-      to: 'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/react',
-    },
-  },
-  {
-    id: 'vue',
-    name: 'Vue',
-    icon: 'simple-icons:vuedotjs',
-    group: 'packages',
-    description:
-      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
-    status: 'In development',
-    details: PACKAGE_DETAILS,
-    examples: [
-      {
-        id: 'usage',
-        label: 'Usage',
-        items: [
-          { label: 'Install', code: 'npm install @soaring-symbols/vue' },
-          {
-            label: 'Use',
-            code: [
-              '<script setup>',
-              "import { AirlineLogo, AllianceLogo } from '@soaring-symbols/vue'",
-              '</script>',
-              '',
-              '<template>',
-              '  <AirlineLogo airline="VN" />',
-              '  <AirlineLogo airline="vietnam-airlines" type="logo" :size="64" />',
-              '  <AllianceLogo alliance="SkyTeam" />',
-              '</template>',
-            ].join('\n'),
-          },
-        ],
-      },
-    ],
-    link: {
-      label: 'View on GitHub',
-      to: 'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/vue',
-    },
-  },
-  {
-    id: 'svelte',
-    name: 'Svelte',
-    icon: 'simple-icons:svelte',
-    group: 'packages',
-    description:
-      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
-    status: 'In development',
-    details: PACKAGE_DETAILS,
-    examples: [
-      {
-        id: 'usage',
-        label: 'Usage',
-        items: [
-          { label: 'Install', code: 'npm install @soaring-symbols/svelte' },
-          {
-            label: 'Use',
-            code: [
-              '<script>',
-              "  import { AirlineLogo, AllianceLogo } from '@soaring-symbols/svelte'",
-              '</script>',
-              '',
-              '<AirlineLogo airline="VN" />',
-              '<AirlineLogo airline="vietnam-airlines" type="logo" size={64} />',
-              '<AllianceLogo alliance="SkyTeam" />',
-            ].join('\n'),
-          },
-        ],
-      },
-    ],
-    link: {
-      label: 'View on GitHub',
-      to: 'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/svelte',
-    },
-  },
+  ...FRAMEWORKS.map(frameworkPackage),
   {
     id: 'raycast',
     name: 'Raycast extension',
