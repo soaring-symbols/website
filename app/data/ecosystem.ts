@@ -149,6 +149,11 @@ function frameworkPackage({
               '<AllianceLogo alliance="SkyTeam" />',
             ]),
           },
+          {
+            // Sun PhuQuoc Airways' first logo, used from 2025 until its 2026 one
+            label: 'An older logo, by the year it came in',
+            code: `<AirlineLogo airline="9G" type="logo" ${attr('since', 2025)} />`,
+          },
         ],
       },
     ],
