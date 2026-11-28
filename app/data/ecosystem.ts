@@ -93,12 +93,12 @@ const PACKAGE_DETAILS: EcosystemDetail[] = [
     text: 'An IATA or ICAO code, slug or name, current or former, or another name it goes by; an alliance by name or slug.',
   },
   {
-    term: 'type, variant',
-    text: 'icon (the default), logo, logo-stacked or tail; the color mark or the monochrome one.',
+    term: 'type',
+    text: 'icon (the default), logo, logo-stacked or tail.',
   },
   {
-    term: 'theme',
-    text: 'dark for the mark made for dark backgrounds, system to follow the reader’s system, or class to render both for your CSS to show one, which works with a site’s own theme switch and server rendering.',
+    term: 'variant',
+    text: 'The file to show: color (the default), mono, or dark for dark backgrounds. Which suits the background behind the mark is yours to pick.',
   },
   {
     term: 'since',

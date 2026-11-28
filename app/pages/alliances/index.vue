@@ -69,11 +69,10 @@
                 :class="darkTile(airline, airline.avatar)"
                 :style="{ backgroundImage: brandTint(airline) }"
               >
-                <AirlineLogo
+                <ThemedMark
                   :airline="airline"
                   :type="airline.avatar"
                   class="size-full object-contain"
-                  theme="class"
                 />
               </span>
               <span

@@ -88,12 +88,11 @@
                   : 'dark:hover:bg-slate-200'
               "
             >
-              <AirlineLogo
+              <ThemedMark
                 :airline="airline"
                 type="icon"
                 :alt="airline.name"
                 class="size-full object-contain"
-                theme="class"
               />
             </NuxtLink>
           </UTooltip>

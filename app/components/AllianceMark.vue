@@ -1,14 +1,13 @@
 <template>
   <!-- An alliance's icon (its logo when it has no icon), or, while the
        collection has neither, a neutral group icon in its place -->
-  <AllianceLogo
+  <ThemedMark
     v-if="variant"
     :alliance="alliance"
     :type="variant"
     :alt="decorative ? '' : `${alliance.name} ${variant}`"
     :aria-hidden="decorative || undefined"
     class="object-contain"
-    theme="class"
   />
   <UIcon
     v-else

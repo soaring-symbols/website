@@ -18,12 +18,11 @@
         class="grid size-7 shrink-0 place-items-center overflow-hidden rounded-md bg-tile p-1"
         :class="darkTile(item.airline, item.variant)"
       >
-        <AirlineLogo
+        <ThemedMark
           v-if="item.variant"
           :airline="item.airline"
           :type="item.variant"
           class="size-full object-contain"
-          theme="class"
         />
       </span>
     </template>
@@ -33,12 +32,11 @@
         class="grid size-7 shrink-0 place-items-center overflow-hidden rounded-md bg-tile p-1"
         :class="item.variant && darkTile(item.alliance, item.variant)"
       >
-        <AllianceLogo
+        <ThemedMark
           v-if="item.variant"
           :alliance="item.alliance"
           :type="item.variant"
           class="size-full object-contain"
-          theme="class"
         />
       </span>
     </template>

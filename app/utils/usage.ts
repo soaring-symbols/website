@@ -86,7 +86,7 @@ export const PACKAGES_STATUS = 'In development: not on npm yet'
 
 // The React, Vue and Svelte tabs: one component from the framework
 // packages for the mark the other tabs show. `key` is what finds it (a code
-// or slug), `type` its first mark; `dark` adds the theme-switch line when
+// or slug), `type` its first mark; `dark` adds the dark-background line when
 // there's a file for dark backgrounds, `older` a line for its oldest mark.
 export function usageComponentTabs(
   component: 'AirlineLogo' | 'AllianceLogo',
@@ -119,8 +119,8 @@ export function usageComponentTabs(
           ]),
         },
         options.dark && {
-          label: 'On a site with its own theme switch',
-          code: tag([...typeAttrs(type), 'theme="class"']),
+          label: 'On a dark background',
+          code: tag([...typeAttrs(type), 'variant="dark"']),
         },
         options.older && {
           label: `An older ${options.older.type}`,

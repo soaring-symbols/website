@@ -162,7 +162,7 @@ const usageFeatures = [
   {
     title: 'React, Vue and Svelte',
     description:
-      'A component that finds the airline by code and renders its mark, following light and dark mode. In development, not on npm yet.',
+      'A component that finds the airline by code and renders its mark: in color, in one color, or the version for dark backgrounds. In development, not on npm yet.',
     icon: 'solar:widget-4-bold',
   },
   {

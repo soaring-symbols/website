@@ -15,12 +15,11 @@
         :class="darkTile(airline, 'logo')"
         :style="{ backgroundImage: brandTint(airline) }"
       >
-        <AirlineLogo
+        <ThemedMark
           :airline="airline"
           type="logo"
           :alt="`${airline.name} logo`"
           class="size-full object-contain"
-          theme="class"
         />
       </span>
     </span>

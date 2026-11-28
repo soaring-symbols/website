@@ -132,11 +132,10 @@
                 :class="darkTile(airline, firstVariant(airline) ?? 'logo')"
                 :style="{ backgroundImage: brandTint(airline) }"
               >
-                <AirlineLogo
+                <ThemedMark
                   :airline="airline"
                   :type="firstVariant(airline) ?? 'logo'"
                   class="size-full object-contain"
-                  theme="class"
                 />
               </span>
               <span class="min-w-0">
@@ -288,7 +287,7 @@ const usageFeatures = [
   allianceMark(alliance) && {
     title: 'React, Vue and Svelte',
     description:
-      'A component that finds the alliance by name and renders its mark, following light and dark mode. In development, not on npm yet.',
+      'A component that finds the alliance by name and renders its mark: in color, in one color, or the version for dark backgrounds. In development, not on npm yet.',
     icon: 'solar:widget-4-bold',
   },
   allianceMark(alliance) && {
