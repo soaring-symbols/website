@@ -2,60 +2,71 @@
   <!-- Lines of code in tabs, each with a copy button: the shell of an
        airline's or an alliance's ways to use its marks and data -->
   <div class="overflow-hidden rounded-xl bg-board text-flap-ink">
+    <!-- Only the bar: every tab's lines are laid out below, on top of one
+         another, so the tallest sets the height and switching tabs moves
+         nothing around them. The hidden ones keep their place, invisible. -->
     <UTabs
+      v-if="tabs.length > 1"
       v-model="current"
       :items="items"
+      :content="false"
       variant="link"
       aria-label="How to use it"
-      :ui="ui"
-    >
-      <template #content="{ item: tab }">
-        <div class="flex flex-col divide-y divide-white/10">
-          <div
-            v-for="item in tab.items"
-            :key="item.label"
-            class="flex flex-col gap-1.5 py-4 ps-5 pe-3"
-          >
-            <p class="text-xs font-semibold text-flap-ink/55">
-              {{ item.label }}
-            </p>
-            <div class="flex items-start gap-3">
-              <pre
-                class="min-w-0 flex-1 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"
-              ><code>{{ item.code }}<template v-if="item.result">
+      :ui="tabsUi"
+    />
+    <div class="grid">
+      <div
+        v-for="tab in tabs"
+        :key="tab.id"
+        :role="tab.id === current ? 'tabpanel' : undefined"
+        :aria-label="tabs.length > 1 ? tab.label : undefined"
+        class="col-start-1 row-start-1 flex flex-col divide-y divide-white/10"
+        :class="{ invisible: tab.id !== current }"
+      >
+        <div
+          v-for="item in tab.items"
+          :key="item.label"
+          class="flex flex-col gap-1.5 py-4 ps-5 pe-3"
+        >
+          <p class="text-xs font-semibold text-flap-ink/55">
+            {{ item.label }}
+          </p>
+          <div class="flex items-start gap-3">
+            <pre
+              class="min-w-0 flex-1 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"
+            ><code>{{ item.code }}<template v-if="item.result">
 <span class="text-flap-ink/50">{{ item.result }}</span></template></code></pre>
-              <UButton
-                :icon="
-                  copied === item.code
-                    ? 'solar:check-linear'
-                    : 'solar:copy-linear'
-                "
-                :aria-label="
-                  copied === item.code
-                    ? 'Copied'
-                    : `Copy ${item.label.toLowerCase()}`
-                "
-                variant="ghost"
-                size="sm"
-                class="-mt-1 shrink-0 text-flap-ink hover:bg-white/10"
-                @click="copy(item.code)"
-              />
-            </div>
-          </div>
-          <!-- Where the rest is, such as a package's README -->
-          <div v-if="tab.link" class="py-3 ps-5 pe-3">
-            <ULink
-              :to="tab.link.to"
-              target="_blank"
-              class="inline-flex items-center gap-1 text-xs font-semibold text-flap-ink/70 underline decoration-white/25 underline-offset-4 hover:text-flap-ink hover:decoration-current"
-            >
-              {{ tab.link.label }}
-              <UIcon name="solar:arrow-right-up-linear" class="size-3.5" />
-            </ULink>
+            <UButton
+              :icon="
+                copied === item.code
+                  ? 'solar:check-linear'
+                  : 'solar:copy-linear'
+              "
+              :aria-label="
+                copied === item.code
+                  ? 'Copied'
+                  : `Copy ${item.label.toLowerCase()}`
+              "
+              variant="ghost"
+              size="sm"
+              class="-mt-1 shrink-0 text-flap-ink hover:bg-white/10"
+              @click="copy(item.code)"
+            />
           </div>
         </div>
-      </template>
-    </UTabs>
+        <!-- Where the rest is, such as a package's README -->
+        <div v-if="tab.link" class="mt-auto py-3 ps-5 pe-3">
+          <ULink
+            :to="tab.link.to"
+            :target="tab.link.to.startsWith('http') ? '_blank' : undefined"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-flap-ink/70 underline decoration-white/25 underline-offset-4 hover:text-flap-ink hover:decoration-current"
+          >
+            {{ tab.link.label }}
+            <UIcon name="solar:arrow-right-up-linear" class="size-3.5" />
+          </ULink>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -72,11 +83,6 @@ const tabsUi = {
   list: `${BOARD_TABS_UI.list} overflow-x-auto [scrollbar-width:none]`,
   trigger: `${BOARD_TABS_UI.trigger} shrink-0`,
 }
-
-// A single tab has nothing to switch to: its code shows without the bar
-const ui = computed(() =>
-  props.tabs.length > 1 ? tabsUi : { ...tabsUi, list: 'hidden' },
-)
 
 const current = ref(props.tabs[0]?.id)
 const items = computed(() =>
