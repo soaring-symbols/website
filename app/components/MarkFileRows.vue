@@ -45,11 +45,18 @@
               ]"
               :style="{ backgroundImage: tint }"
             >
-              <img
-                :src="previewSrc(file.variant)"
+              <!-- A monochrome file takes the color picked for it; the
+                   package ignores a color on the others -->
+              <component
+                :is="logo"
+                v-bind="{ [query]: entry }"
+                :type="row.variant"
+                :variant="file.kind"
+                :since="mark?.since"
+                :color="colorOf(file.variant)"
+                size="100%"
                 :alt="`${entry.name} ${file.kind} ${row.label.toLowerCase()}${mark ? ` introduced in ${mark.since}` : ''}`"
-                loading="lazy"
-                class="size-full object-contain"
+                class="object-contain"
               />
 
               <!-- A monochrome file in any color, from the corner of its
@@ -178,6 +185,8 @@
 </template>
 
 <script setup>
+import { AirlineLogo, AllianceLogo } from '@soaring-symbols/vue'
+
 // The files of one set of marks of an airline or, with `source`
 // 'alliances', an alliance: its current ones, or with `mark` (an entry of
 // markHistory()) an older set, headed by its year
@@ -188,6 +197,11 @@ const props = defineProps({
 })
 
 const tint = brandTint(props.entry)
+
+const { logo, query } =
+  props.source === 'alliances'
+    ? { logo: AllianceLogo, query: 'alliance' }
+    : { logo: AirlineLogo, query: 'airline' }
 
 const KIND_LABELS = {
   color: 'Color',
@@ -262,11 +276,11 @@ function colorOf(variant) {
 
 function setColor(variant, value) {
   colors[variant] = value?.toLowerCase() ?? ''
-  // The preview keeps the file as is if the fetch fails
+  // The download link keeps the file as is if the fetch fails
   if (colorOf(variant)) loadSource(variant).catch(() => {})
 }
 
-// Without a color the picker shows black, as the <img> draws currentColor.
+// Without a color the picker shows black, as an <img> draws currentColor.
 // It sends back the value it is given whenever that changes, so a black
 // it was shown, not picked, leaves the file in currentColor
 function pickerColor(variant) {
@@ -304,24 +318,13 @@ async function svgOf(variant) {
   return tintSvg(await loadSource(variant), colorOf(variant))
 }
 
-// A picked color shows once the source is in; until then, the file as is
-function tinted(variant) {
+// The file to download: in the picked color once the source is in, until
+// then as is
+function downloadHref(variant) {
   const color = colorOf(variant)
   return color && sources[variant]
     ? svgToDataUri(tintSvg(sources[variant], color))
-    : undefined
-}
-
-function previewSrc(variant) {
-  return (
-    tinted(variant) ?? assetUrl(props.entry, variant, props.mark, props.source)
-  )
-}
-
-function downloadHref(variant) {
-  return (
-    tinted(variant) ?? assetUrl(props.entry, variant, props.mark, props.source)
-  )
+    : assetUrl(props.entry, variant, props.mark, props.source)
 }
 
 // 'korean-air-icon-mono.svg', or with a color 'korean-air-icon-mono-c8102e.svg'
