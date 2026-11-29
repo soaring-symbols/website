@@ -29,9 +29,30 @@
           v-for="entry in group.entries"
           :key="entry.id"
           :entry="entry"
+          @open="show"
         />
       </ul>
     </UPageSection>
+
+    <!-- How to use one entry (its snippet, examples and details), opened
+         from its row's button beside the list -->
+    <USlideover
+      v-model:open="detailOpen"
+      :title="active ? `How to use ${active.name}` : 'How to use'"
+      :ui="{ content: 'sm:max-w-2xl' }"
+    >
+      <!-- Its pictogram beside the title, in the header the close button
+           shares -->
+      <template #title>
+        <span class="flex items-center gap-3">
+          <EcosystemPictogram v-if="active" :icon="active.icon" />
+          How to use {{ active?.name }}
+        </span>
+      </template>
+      <template #body>
+        <EcosystemDetails v-if="active" :entry="active" />
+      </template>
+    </USlideover>
   </div>
 </template>
 
@@ -57,4 +78,13 @@ const groups = ecosystemGroups.map((group) => ({
   ...group,
   entries: ecosystemEntries(group.id),
 }))
+
+type Entry = (typeof groups)[number]['entries'][number]
+const active = ref<Entry>()
+const detailOpen = ref(false)
+
+function show(entry: Entry) {
+  active.value = entry
+  detailOpen.value = true
+}
 </script>
