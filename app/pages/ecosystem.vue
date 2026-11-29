@@ -14,28 +14,31 @@
       ]"
     />
 
-    <EcosystemIndex :groups="groups" class="mt-8" />
-
+    <!-- Each group's entries as a grid of cards, three to a row on wide
+         screens -->
     <UPageSection
       v-for="group in groups"
       :id="group.id"
       :key="group.id"
       :title="group.title"
       :description="group.description"
-      :ui="{ container: 'px-0 sm:px-0 lg:px-0 py-12 sm:py-16 lg:py-16' }"
+      :ui="{
+        container: 'px-0 sm:px-0 lg:px-0 py-12 sm:py-16 lg:py-16',
+        features: 'gap-4 sm:grid-cols-2 lg:grid-cols-3',
+      }"
     >
-      <ul class="divide-y divide-default">
-        <EcosystemRow
+      <template #features>
+        <EcosystemFeature
           v-for="entry in group.entries"
           :key="entry.id"
           :entry="entry"
           @open="show"
         />
-      </ul>
+      </template>
     </UPageSection>
 
     <!-- How to use one entry (its snippet, examples and details), opened
-         from its row's button beside the list -->
+         from its button beside the page -->
     <USlideover
       v-model:open="detailOpen"
       :title="active ? `How to use ${active.name}` : 'How to use'"

@@ -19,10 +19,10 @@ const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 // public.
 //
 // The homepage shows each entry as a small tile linking to /ecosystem#<id>.
-// The ecosystem page gives every entry, in either group, the same row: its
-// name and main action on one line, its description under it, then its
-// snippet, details and examples, if any. A new entry only fills in these
-// fields; the page lays it out.
+// The ecosystem page gives every entry, in any group, the same feature, two
+// to a row: its name, description and buttons, with its snippet, examples
+// and details, if any, in a slideover its How to use button opens. A new
+// entry only fills in these fields; the page lays it out.
 export interface EcosystemEntry {
   id: string
   name: string
@@ -427,7 +427,7 @@ export const ecosystem: EcosystemEntry[] = [
     description:
       'From your launcher: see an airline’s codes, hubs and history, and grab its SVGs. Also runs in Vicinae, SuperCmd and Tinycast, which run Raycast extensions.',
     link: {
-      label: 'Open in Raycast Store',
+      label: 'Open in Raycast',
       to: 'https://www.raycast.com/anhthang/soaring-symbols',
     },
     source: 'https://github.com/soaring-symbols/raycast',
@@ -453,7 +453,7 @@ export const ecosystem: EcosystemEntry[] = [
     description:
       'Click or drag marks onto the Framer canvas as SVG layers, with monochrome marks in any color or the airline’s own.',
     link: {
-      label: 'Open in Framer Marketplace',
+      label: 'Open in Framer',
       to: 'https://www.framer.com/marketplace/plugins/soaring-symbols/',
     },
     source: 'https://github.com/soaring-symbols/framer',
@@ -465,20 +465,6 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'apps',
     description:
       'Select an element in the Designer and click a mark: it goes in as an image, uploaded to the site’s assets with alt text. Not on the Webflow Marketplace, whose review asks for a demo video on Loom or YouTube: add it to your workspace as a private app, or offer a video in an issue on GitHub to help bring it there.',
-    details: [
-      {
-        term: 'npm run bundle',
-        text: 'Builds bundle.zip from the repository, with Node 22.18 or newer.',
-      },
-      {
-        term: 'Apps & Integrations → Develop',
-        text: 'In your workspace settings, create an app with the Designer Extension building block, upload bundle.zip as an extension version and install the app on a site.',
-      },
-      {
-        term: 'Apps panel → Launch App',
-        text: 'In the Designer, select an element, then click a mark in the panel to insert it.',
-      },
-    ],
     link: {
       label: 'Setup on GitHub',
       to: 'https://github.com/soaring-symbols/webflow#add-it-to-your-workspace',
