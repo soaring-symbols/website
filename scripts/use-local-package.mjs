@@ -8,8 +8,18 @@
 // The package is read from ../soaring-symbols, or SOARING_SYMBOLS_PATH.
 // Without --no-build it runs `npm run build` there first, which also runs the
 // package's `generate` and may rewrite its airlines.json.
+//
+// The copy links its marks to the dev server instead of jsDelivr, so
+// AirlineLogo and AllianceLogo show the local SVGs (served at /airlines and
+// /alliances from this same copy) rather than those of the last release.
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, rmSync } from 'node:fs'
+import {
+  cpSync,
+  existsSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -50,5 +60,25 @@ const target = resolve(
 rmSync(target, { recursive: true, force: true })
 cpSync(source, target, { recursive: true })
 
-console.log(`Copied ${source} to ${target}.`)
+// getAssetUrl() puts CDN_URL in front of each path; an empty one leaves
+// '/airlines/<slug>/icon.svg', which the dev server serves from this copy
+const CDN_URL = /^const CDN_URL = `https:\/\/cdn\.jsdelivr\.net\/[^`]*`$/m
+for (const file of ['index.js', 'index.cjs']) {
+  const path = resolve(target, file)
+  const code = readFileSync(path, 'utf8')
+  if (!CDN_URL.test(code)) {
+    console.error(
+      `No CDN_URL in ${path}; marks would still load from jsDelivr.`,
+    )
+    process.exit(1)
+  }
+  writeFileSync(path, code.replace(CDN_URL, "const CDN_URL = ''"))
+}
+// Vite would otherwise keep serving the copy it bundled before
+rmSync(resolve(root, 'node_modules/.cache/vite'), {
+  recursive: true,
+  force: true,
+})
+
+console.log(`Copied ${source} to ${target}, marks linked to the dev server.`)
 console.log('Run `bun install --force` to go back to the release from npm.')
