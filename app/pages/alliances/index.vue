@@ -15,11 +15,7 @@
               :class="darkTile(item.alliance, allianceMark(item.alliance))"
               :style="{ backgroundImage: brandTint(item.alliance) }"
             >
-              <AllianceMark
-                :alliance="item.alliance"
-                decorative
-                class="size-full"
-              />
+              <AllianceMark :alliance="item.alliance" class="size-full" />
             </span>
             <span class="flex min-w-0 flex-col gap-2">
               <span>

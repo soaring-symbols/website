@@ -28,7 +28,6 @@
           <ThemedMark
             :airline="airline"
             type="logo"
-            :alt="`${airline.name} logo`"
             class="absolute inset-0 size-full object-contain p-5"
             loading="eager"
           />
