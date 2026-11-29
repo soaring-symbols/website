@@ -48,11 +48,13 @@ export interface EcosystemDetail {
   text: string
 }
 
-// One tab of examples: each item a block of code with a label above it
+// One tab of examples: each item a block of code with a label above it, and
+// a link under them to the rest, such as a package's README
 export interface EcosystemExample {
   id: string
   label: string
   items: { label: string; code: string }[]
+  link?: { label: string; to: string }
 }
 
 export type EcosystemGroup = 'data' | 'packages' | 'apps'
@@ -75,7 +77,7 @@ export const ecosystemGroups: {
     id: 'packages',
     title: 'Framework packages',
     description:
-      'Render an airline’s or alliance’s mark by code or name in React, Vue or Svelte, from the release the package comes with, in light and dark mode.',
+      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and show its mark as an image from jsDelivr, pinned to the release they come with: your bundle gets the airline data but none of the SVGs.',
   },
   {
     id: 'apps',
@@ -105,8 +107,16 @@ const PACKAGE_DETAILS: EcosystemDetail[] = [
     text: 'An older logo, by the year it came in.',
   },
   {
+    term: 'color',
+    text: 'Paints a mono mark in any CSS color, currentColor for the text’s.',
+  },
+  {
     term: 'fallback',
     text: 'Shown when the airline or the mark doesn’t exist, instead of a broken image.',
+  },
+  {
+    term: 'size, baseUrl',
+    text: 'Its size, and files served from your own site or another CDN: the README, linked under the examples, has every prop.',
   },
 ]
 
@@ -116,6 +126,15 @@ const FRAMEWORK_ICONS: Record<string, string> = {
   react: 'simple-icons:react',
   vue: 'simple-icons:vuedotjs',
   svelte: 'simple-icons:svelte',
+}
+
+// What sets each package apart; what they share is the group's description
+const FRAMEWORK_DESCRIPTIONS: Record<string, string> = {
+  react:
+    'For React 18 or later, rendered on the server as in the browser, so it works in Next.js and Remix too.',
+  vue: 'For Vue 3.3 or later, rendered on the server as in the browser, so it works in Nuxt too, which can serve the marks from the package itself.',
+  svelte:
+    'For Svelte 5 or later, rendered on the server as in the browser, so it works in SvelteKit too.',
 }
 
 function frameworkPackage({
@@ -131,8 +150,7 @@ function frameworkPackage({
     name: label,
     icon: FRAMEWORK_ICONS[id]!,
     group: 'packages',
-    description:
-      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and render its mark as an image from jsDelivr, so your bundle gets the airline data but none of the SVGs.',
+    description: FRAMEWORK_DESCRIPTIONS[id]!,
     status: 'In development',
     details: PACKAGE_DETAILS,
     examples: [
@@ -155,6 +173,10 @@ function frameworkPackage({
             code: `<AirlineLogo airline="9G" type="logo" ${attr('since', 2025)} />`,
           },
         ],
+        link: {
+          label: `Every prop, self-hosting and more in the ${label} README`,
+          to: `https://github.com/soaring-symbols/soaring-symbols/blob/main/packages/${id}/README.md`,
+        },
       },
     ],
     link: {
