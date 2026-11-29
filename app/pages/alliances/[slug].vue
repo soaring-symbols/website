@@ -286,8 +286,7 @@ const usageFeatures = [
   },
   allianceMark(alliance) && {
     title: 'React, Vue and Svelte',
-    description:
-      'A component that finds the alliance by name and renders its mark: in color, in one color, or the version for dark backgrounds. In development, not on npm yet.',
+    description: packagesFeature('finds the alliance by name'),
     icon: 'solar:widget-4-bold',
   },
   allianceMark(alliance) && {

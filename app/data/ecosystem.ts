@@ -1,5 +1,5 @@
 import { version } from 'soaring-symbols/package.json'
-import { FRAMEWORKS } from '~/utils/usage'
+import { FRAMEWORKS, packageReadmeLink } from '~/utils/usage'
 
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
@@ -173,10 +173,7 @@ function frameworkPackage({
             code: `<AirlineLogo airline="9G" type="logo" ${attr('since', 2025)} />`,
           },
         ],
-        link: {
-          label: `Every prop, self-hosting and more in the ${label} README`,
-          to: `https://github.com/soaring-symbols/soaring-symbols/blob/main/packages/${id}/README.md`,
-        },
+        link: packageReadmeLink(id, label),
       },
     ],
     link: {

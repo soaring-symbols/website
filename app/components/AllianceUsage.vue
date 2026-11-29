@@ -40,6 +40,7 @@ const tabs = computed(() => {
           result: `// '${packagePath(alliance, variant, undefined, 'alliances')}'`,
         },
       ].filter(Boolean),
+      link: USAGE_LINKS.npm,
     },
     ...(variant
       ? usageComponentTabs('AllianceLogo', slug, variant, {
@@ -60,6 +61,7 @@ const tabs = computed(() => {
           code: `<img src="${allianceCdnUrl(alliance, variant)}" alt="${alliance.name}" height="48">`,
         },
       ],
+      link: USAGE_LINKS.cdn,
     },
     variant &&
       usageCssTab(
@@ -105,6 +107,7 @@ const tabs = computed(() => {
           code: `${api}/${mono}.svg?color=${brand}`,
         },
       ].filter(Boolean),
+      link: USAGE_LINKS.api,
     },
   ].filter(Boolean)
 })

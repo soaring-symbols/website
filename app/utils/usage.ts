@@ -54,6 +54,22 @@ export function usageCssTab(
   }
 }
 
+// Where each usage tab's rest is, linked under its lines: the package's API
+// reference, a framework package's README, the ecosystem page's entry
+const REPO = 'https://github.com/soaring-symbols/soaring-symbols/blob/main'
+export const USAGE_LINKS = {
+  npm: { label: 'The full reference in API.md', to: `${REPO}/API.md` },
+  cdn: { label: 'More on the ecosystem page', to: '/ecosystem#jsdelivr' },
+  api: { label: 'More on the ecosystem page', to: '/ecosystem#json-api' },
+}
+
+export function packageReadmeLink(id: string, label: string) {
+  return {
+    label: `More in the ${label} README`,
+    to: `${REPO}/packages/${id}/README.md`,
+  }
+}
+
 // The framework packages and how each writes a component in sample code:
 // `attr` a number prop (Vue binds it), `file` the imports and markup as a
 // component file
@@ -81,8 +97,20 @@ export const FRAMEWORKS = [
   },
 ]
 
-// The packages aren't on npm yet, which their install lines say until they are
+// The packages aren't on npm yet, which their install lines and the usage
+// blocks say until they are: empty it once they're out
 export const PACKAGES_STATUS = 'In development: not on npm yet'
+
+// The usage blocks' line on the framework packages, the same on airline and
+// alliance pages but for what finds the entry
+export function packagesFeature(findsBy: string) {
+  return [
+    `A component that ${findsBy} and shows the mark you pick, with the data in your bundle and none of the SVGs.`,
+    PACKAGES_STATUS && `${PACKAGES_STATUS}.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
 
 // The React, Vue and Svelte tabs: one component from the framework
 // packages for the mark the other tabs show. `key` is what finds it (a code
@@ -110,7 +138,7 @@ export function usageComponentTabs(
         {
           label: 'Install',
           code: `npm install ${pkg}`,
-          result: `// ${PACKAGES_STATUS}`,
+          result: PACKAGES_STATUS ? `// ${PACKAGES_STATUS}` : undefined,
         },
         {
           label: 'Use',
@@ -130,6 +158,7 @@ export function usageComponentTabs(
           ]),
         },
       ].filter((item) => !!item),
+      link: packageReadmeLink(id, label),
     }
   })
 }

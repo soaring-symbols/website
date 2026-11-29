@@ -21,7 +21,7 @@
     <!-- The same marks and data in code: package, components, CDN and API -->
     <UPageSection
       title="In your project"
-      :description="`Use ${airline.name}’s marks and data in your own code, four ways. None needs a key or an account.`"
+      :description="`Use ${airline.name}’s marks and data in your own code. None of it needs a key or an account.`"
       orientation="horizontal"
       :features="usageFeatures"
       :links="[
@@ -161,8 +161,7 @@ const usageFeatures = [
   },
   {
     title: 'React, Vue and Svelte',
-    description:
-      'A component that finds the airline by code and renders its mark: in color, in one color, or the version for dark backgrounds. In development, not on npm yet.',
+    description: packagesFeature('finds the airline by code or name'),
     icon: 'solar:widget-4-bold',
   },
   {
