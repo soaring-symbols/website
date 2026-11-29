@@ -97,9 +97,19 @@ export const FRAMEWORKS = [
   },
 ]
 
-// The packages aren't on npm yet, which their install lines and the usage
-// blocks say until they are: empty it once they're out
-export const PACKAGES_STATUS = 'In development: not on npm yet'
+// The packages are in beta, on npm's beta dist-tag: their install lines
+// name it, and the usage blocks and the ecosystem page say so. Set it to
+// false once they're stable (the checklist in docs/RELEASING.md of
+// soaring-symbols).
+export const PACKAGES_BETA = true
+
+export const PACKAGES_STATUS = PACKAGES_BETA
+  ? 'In beta: props may still change'
+  : ''
+
+// What to install for a package: its beta while in beta
+export const packageInstall = (pkg: string) =>
+  `npm install ${pkg}${PACKAGES_BETA ? '@beta' : ''}`
 
 // The usage blocks' line on the framework packages, the same on airline and
 // alliance pages but for what finds the entry
@@ -137,7 +147,7 @@ export function usageComponentTabs(
       items: [
         {
           label: 'Install',
-          code: `npm install ${pkg}`,
+          code: packageInstall(pkg),
           result: PACKAGES_STATUS ? `// ${PACKAGES_STATUS}` : undefined,
         },
         {

@@ -1,5 +1,10 @@
 import { version } from 'soaring-symbols/package.json'
-import { FRAMEWORKS, packageReadmeLink } from '~/utils/usage'
+import {
+  FRAMEWORKS,
+  PACKAGES_BETA,
+  packageInstall,
+  packageReadmeLink,
+} from '~/utils/usage'
 
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
@@ -8,9 +13,10 @@ const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 
 // Places outside the npm package where the marks can be used, from raw
 // files and data to apps built on them. A shipped entry offers a link, a
-// one-line snippet to copy, or both; one that hasn't shipped yet carries a
-// status (still being built, or waiting for a store's review) and links to
-// its source until its store page is public.
+// one-line snippet to copy, or both; one that hasn't shipped yet, or not
+// as stable, carries a status (still being built, waiting for a store's
+// review, or out as a beta) and links to its source until its store page is
+// public.
 //
 // The homepage shows each entry as a small tile linking to /ecosystem#<id>.
 // The ecosystem page gives every entry, in either group, the same row: its
@@ -40,7 +46,7 @@ export interface EcosystemEntry {
   source?: string
   // One line, such as a URL
   snippet?: { label: string; code: string }
-  status?: 'In development' | 'In review'
+  status?: 'In development' | 'In review' | 'Beta'
 }
 
 export interface EcosystemDetail {
@@ -151,14 +157,14 @@ function frameworkPackage({
     icon: FRAMEWORK_ICONS[id]!,
     group: 'packages',
     description: FRAMEWORK_DESCRIPTIONS[id]!,
-    status: 'In development',
+    status: PACKAGES_BETA ? 'Beta' : undefined,
     details: PACKAGE_DETAILS,
     examples: [
       {
         id: 'usage',
         label: 'Usage',
         items: [
-          { label: 'Install', code: `npm install ${pkg}` },
+          { label: 'Install', code: packageInstall(pkg) },
           {
             label: 'Use',
             code: file(`import { AirlineLogo, AllianceLogo } from '${pkg}'`, [
