@@ -7,7 +7,7 @@
       :items="items"
       variant="link"
       aria-label="How to use it"
-      :ui="tabsUi"
+      :ui="ui"
     >
       <template #content="{ item: tab }">
         <div class="flex flex-col divide-y divide-white/10">
@@ -42,6 +42,17 @@
               />
             </div>
           </div>
+          <!-- Where the rest is, such as a package's README -->
+          <div v-if="tab.link" class="py-3 ps-5 pe-3">
+            <ULink
+              :to="tab.link.to"
+              target="_blank"
+              class="inline-flex items-center gap-1 text-xs font-semibold text-flap-ink/70 underline decoration-white/25 underline-offset-4 hover:text-flap-ink hover:decoration-current"
+            >
+              {{ tab.link.label }}
+              <UIcon name="solar:arrow-right-up-linear" class="size-3.5" />
+            </ULink>
+          </div>
         </div>
       </template>
     </UTabs>
@@ -50,7 +61,7 @@
 
 <script setup>
 const props = defineProps({
-  // [{ id, label, items: [{ label, code, result? }] }]
+  // [{ id, label, items: [{ label, code, result? }], link?: { label, to } }]
   tabs: { type: Array, required: true },
 })
 
@@ -61,6 +72,11 @@ const tabsUi = {
   list: `${BOARD_TABS_UI.list} overflow-x-auto [scrollbar-width:none]`,
   trigger: `${BOARD_TABS_UI.trigger} shrink-0`,
 }
+
+// A single tab has nothing to switch to: its code shows without the bar
+const ui = computed(() =>
+  props.tabs.length > 1 ? tabsUi : { ...tabsUi, list: 'hidden' },
+)
 
 const current = ref(props.tabs[0]?.id)
 const items = computed(() =>
