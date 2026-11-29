@@ -24,6 +24,7 @@
       :description="group.description"
       :ui="{
         container: 'px-0 sm:px-0 lg:px-0 py-12 sm:py-16 lg:py-16',
+        // Over the theme's one column: cards hold no long lines
         features: 'gap-4 sm:grid-cols-2 lg:grid-cols-3',
       }"
     >
@@ -39,11 +40,7 @@
 
     <!-- How to use one entry (its snippet, examples and details), opened
          from its button beside the page -->
-    <USlideover
-      v-model:open="detailOpen"
-      :title="active ? `How to use ${active.name}` : 'How to use'"
-      :ui="{ content: 'sm:max-w-2xl' }"
-    >
+    <USlideover v-model:open="detailOpen" :ui="{ content: 'sm:max-w-2xl' }">
       <!-- Its pictogram beside the title, in the header the close button
            shares -->
       <template #title>

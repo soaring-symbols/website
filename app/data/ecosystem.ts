@@ -19,9 +19,9 @@ const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 // public.
 //
 // The homepage shows each entry as a small tile linking to /ecosystem#<id>.
-// The ecosystem page gives every entry, in any group, the same feature, two
-// to a row: its name, description and buttons, with its snippet, examples
-// and details, if any, in a slideover its How to use button opens. A new
+// The ecosystem page gives every entry, in any group, the same card in a
+// grid: its name, description and buttons, with its snippet, examples and
+// details, if any, in a slideover its How to use button opens. A new
 // entry only fills in these fields; the page lays it out.
 export interface EcosystemEntry {
   id: string

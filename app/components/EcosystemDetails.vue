@@ -1,6 +1,6 @@
 <template>
   <!-- How to use one entry of ~/data/ecosystem, in the body of the
-       slideover its row opens (the header names it): the line to copy, the
+       slideover its card opens (the header names it): the line to copy, the
        examples, then every path and option, stacked to fit the panel -->
   <div class="flex flex-col gap-6">
     <!-- The snippet, its copy button inside the box at the end of the

@@ -5,7 +5,6 @@
   <UPageFeature
     :id="entry.id"
     as="li"
-    :title="entry.name"
     orientation="vertical"
     class="scroll-mt-24"
     :ui="{
@@ -23,18 +22,12 @@
         <UBadge
           v-if="entry.status"
           :label="entry.status"
-          color="neutral"
           variant="subtle"
           size="sm"
         />
         <!-- Made outside the project: who made it, with a link to them -->
         <template v-if="entry.author">
-          <UBadge
-            label="Community"
-            color="neutral"
-            variant="outline"
-            size="sm"
-          />
+          <UBadge label="Community" variant="outline" size="sm" />
           <span class="text-sm font-normal text-muted">
             by
             <ULink
