@@ -1,5 +1,6 @@
 import type { Airline, Alliance } from 'soaring-symbols'
 import { listAirlines, listAlliances } from 'soaring-symbols'
+import { PACKAGES_BETA, packageInstall } from '../../app/utils/usage'
 
 // /llms.txt and /llms-full.txt (https://llmstxt.org): what the site, its
 // API, the MCP server and the package offer, for AI assistants that read the
@@ -24,9 +25,10 @@ Each airline has a slug, its name in lowercase with hyphens (vietnam-airlines). 
 - [JSON API](${url('/api/airlines/VN')}): \`/api/airlines/<code>\` finds one airline by IATA or ICAO code, slug or name and returns its data with links to every SVG; \`/api/airlines\` lists all, \`?code=SL\` every airline holding a code, \`?cargo=true\` the cargo ones; \`/api/alliances\` and \`/api/alliances/<slug>\` for alliances. Open to any site, no key needed.
 - [Image API](${url('/api/airlines/VN/icon.png')}): \`/api/airlines/<code>/<file>\`, where file is logo, logo-stacked, icon or tail, with -mono or -dark, ending in .svg or .png. \`?color=fff\` tints a monochrome mark, \`?dark=\` sets its color in dark mode (SVG), \`?size=\` the PNG width (16 to 1024), \`?viewbox=auto\` crops the canvas to the drawing. Alliances at \`/api/alliances/<slug>/<file>\`.
 - [jsDelivr CDN](https://www.jsdelivr.com/package/npm/soaring-symbols): \`https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/<slug>/logo.svg\`, older marks under \`<slug>/history/<year>/\`, alliances under \`dist/alliances/<slug>/\`. unpkg serves the same paths.
-- [npm package](https://www.npmjs.com/package/soaring-symbols): the SVGs, \`airlines.json\` and \`alliances.json\`, and a small JavaScript API (\`getAirline\`, \`findAirlines\`, \`listAirlines\`, \`getAssetPath\`, \`getAlliance\`).
+- [npm package](https://www.npmjs.com/package/soaring-symbols): the SVGs, \`airlines.json\` and \`alliances.json\`, and a small JavaScript API (\`getAirline\`, \`findAirlines\`, \`listAirlines\`, \`getAssetPath\`, \`getAssetUrl\`, \`getAlliance\`).
+- [React, Vue and Svelte packages](${url('/ecosystem#packages')}): \`@soaring-symbols/react\`, \`@soaring-symbols/vue\` and \`@soaring-symbols/svelte\`${PACKAGES_BETA ? ', in beta' : ''} (\`${packageInstall('@soaring-symbols/vue')}\`). \`<AirlineLogo airline="VN" />\` finds an airline by IATA or ICAO code, slug or name and shows its mark as an image from jsDelivr; \`<AllianceLogo alliance="SkyTeam" />\` does the same for an alliance.
 - [API reference](${REPO}/blob/main/API.md): every function of the package and the fields of its data.
-- [Ecosystem](${url('/ecosystem')}): every integration, from the CDNs and the API to the Raycast extension and the Figma, Framer, Webflow and Miro apps, with each parameter and setup step.
+- [Ecosystem](${url('/ecosystem')}): every integration, from the CDNs, the API and the React, Vue and Svelte packages to the Raycast extension and the Figma, Framer, Webflow and Miro apps, with each parameter and setup step.
 
 ## Browse
 

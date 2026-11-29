@@ -287,7 +287,7 @@ const usageFeatures = [
   allianceMark(alliance) && {
     title: 'React, Vue and Svelte',
     description: packagesFeature('finds the alliance by name'),
-    icon: 'solar:widget-4-bold',
+    icon: PACKAGES_ICON,
   },
   allianceMark(alliance) && {
     title: 'CDN',

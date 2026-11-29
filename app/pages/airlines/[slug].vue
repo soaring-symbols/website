@@ -162,7 +162,7 @@ const usageFeatures = [
   {
     title: 'React, Vue and Svelte',
     description: packagesFeature('finds the airline by code or name'),
-    icon: 'solar:widget-4-bold',
+    icon: PACKAGES_ICON,
   },
   {
     title: 'CDN',

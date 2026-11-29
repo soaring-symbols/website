@@ -111,6 +111,9 @@ export const PACKAGES_STATUS = PACKAGES_BETA
 export const packageInstall = (pkg: string) =>
   `npm install ${pkg}${PACKAGES_BETA ? '@beta' : ''}`
 
+// The framework packages' icon, wherever they are named together
+export const PACKAGES_ICON = 'solar:widget-4-bold'
+
 // The usage blocks' line on the framework packages, the same on airline and
 // alliance pages but for what finds the entry
 export function packagesFeature(findsBy: string) {

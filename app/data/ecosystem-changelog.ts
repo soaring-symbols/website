@@ -7,9 +7,11 @@
 // Only what users notice: a new app, or a feature in one, never small fixes
 // or polish. Newest first, one entry per app and change; `app` is an
 // ecosystem entry's id (app/data/ecosystem.ts), such as 'json-api' or
-// 'image-api' for the website's APIs, or 'website' for its pages. A change
-// that reaches both gets an entry for each. Text in backticks shows as code.
+// 'image-api' for the website's APIs, 'website' for its pages, or
+// 'packages' for the framework packages together. A change that reaches
+// both gets an entry for each. Text in backticks shows as code.
 import { ecosystem } from './ecosystem'
+import { PACKAGES_ICON } from '~/utils/usage'
 
 interface EcosystemChange {
   date: string
@@ -18,6 +20,11 @@ interface EcosystemChange {
 }
 
 const changes: EcosystemChange[] = [
+  {
+    date: '2026-11-29',
+    app: 'packages',
+    text: 'Out in beta for React, Vue and Svelte: `<AirlineLogo airline="VN" />` shows an airline\'s mark by code, slug or name, and `<AllianceLogo>` an alliance\'s. Install `@soaring-symbols/react@beta`, or the vue or svelte one.',
+  },
   {
     date: '2026-11-27',
     app: 'miro',
@@ -125,9 +132,18 @@ const changes: EcosystemChange[] = [
   },
 ]
 
-// The website isn't an ecosystem entry: it is where they are listed
+// The website isn't an ecosystem entry: it is where they are listed. The
+// framework packages, released together, share one entry as their group
 const apps = new Map([
   ['website', { name: 'Website', icon: 'solar:global-linear', to: '/' }],
+  [
+    'packages',
+    {
+      name: 'Framework packages',
+      icon: PACKAGES_ICON,
+      to: '/ecosystem#packages',
+    },
+  ],
   ...ecosystem.map(
     (entry) =>
       [

@@ -182,10 +182,8 @@ function frameworkPackage({
         link: packageReadmeLink(id, label),
       },
     ],
-    link: {
-      label: 'View on GitHub',
-      to: `https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/${id}`,
-    },
+    link: { label: 'View on npm', to: `https://www.npmjs.com/package/${pkg}` },
+    source: `https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/${id}`,
   }
 }
 
