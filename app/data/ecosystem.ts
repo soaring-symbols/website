@@ -640,6 +640,17 @@ export const ecosystem: EcosystemEntry[] = [
       'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/drawio',
   },
   {
+    id: 'aria-icons',
+    name: 'Aria Icons',
+    author: { name: 'LeulAria', to: 'https://github.com/LeulAria' },
+    icon: 'solar:widget-4-linear',
+    group: 'apps',
+    description:
+      'Search over a million SVG icons, the airline icons and logos among them, on its website or from an AI assistant through its MCP server.',
+    link: { label: 'Open Aria Icons', to: 'https://icons.leularia.com' },
+    source: 'https://github.com/LeulAria/Aria-Icons',
+  },
+  {
     id: 'home-assistant',
     name: 'Home Assistant',
     author: { name: 'Springvar', to: 'https://github.com/Springvar' },
