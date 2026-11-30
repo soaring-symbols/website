@@ -38,15 +38,15 @@
       </template>
     </UPageSection>
 
-    <!-- How to use one entry (its snippet, examples and details), opened
-         from its button beside the page -->
+    <!-- How to install one entry (its steps) or use it (its snippet,
+         examples and details), opened from its button beside the page -->
     <USlideover v-model:open="detailOpen" :ui="{ content: 'sm:max-w-2xl' }">
       <!-- Its pictogram beside the title, in the header the close button
            shares -->
       <template #title>
         <span class="flex items-center gap-3">
           <EcosystemPictogram v-if="active" :icon="active.icon" />
-          How to use {{ active?.name }}
+          How to {{ active?.install ? 'install' : 'use' }} {{ active?.name }}
         </span>
       </template>
       <template #body>

@@ -57,8 +57,18 @@
         variant="outline"
         :ui="{ label: 'block' }"
       />
+      <!-- Its install steps, for an app with no store to install it from -->
       <UButton
-        v-if="hasMore"
+        v-if="entry.install"
+        label="How to install"
+        icon="solar:download-minimalistic-linear"
+        variant="outline"
+        aria-haspopup="dialog"
+        :ui="{ label: 'block' }"
+        @click="$emit('open', entry)"
+      />
+      <UButton
+        v-else-if="hasMore"
         label="How to use"
         icon="solar:code-linear"
         color="neutral"

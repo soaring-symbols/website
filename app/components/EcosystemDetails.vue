@@ -1,8 +1,61 @@
 <template>
-  <!-- How to use one entry of ~/data/ecosystem, in the body of the
-       slideover its card opens (the header names it): the line to copy, the
-       examples, then every path and option, stacked to fit the panel -->
+  <!-- How to install or use one entry of ~/data/ecosystem, in the body of
+       the slideover its card opens (the header names it): the install steps,
+       the line to copy, the examples, then every path and option, stacked to
+       fit the panel -->
   <div class="flex flex-col gap-6">
+    <!-- What the install needs, then each step numbered, its commands in a
+         block of the departure board with a copy button, and the full guide
+         under them -->
+    <div v-if="entry.install" class="flex flex-col gap-5 text-sm">
+      <p v-if="entry.install.intro" class="text-toned">
+        {{ entry.install.intro }}
+      </p>
+      <ol class="flex flex-col gap-5">
+        <li
+          v-for="(step, i) in entry.install.steps"
+          :key="step.text"
+          class="flex gap-3"
+        >
+          <span
+            class="flex size-6 shrink-0 items-center justify-center rounded-full bg-board font-mono text-xs font-semibold text-flap-ink dark:text-signal-500"
+            aria-hidden="true"
+            >{{ i + 1 }}</span
+          >
+          <div class="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">
+            <p class="text-highlighted">{{ step.text }}</p>
+            <div
+              v-if="step.code"
+              class="flex items-start gap-3 rounded-lg bg-board py-3 ps-4 pe-2 text-flap-ink"
+            >
+              <pre
+                class="min-w-0 flex-1 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"
+              ><code>{{ step.code }}</code></pre>
+              <UButton
+                :icon="
+                  copied === step.code
+                    ? 'solar:check-linear'
+                    : 'solar:copy-linear'
+                "
+                :aria-label="copied === step.code ? 'Copied' : 'Copy commands'"
+                variant="ghost"
+                size="sm"
+                class="shrink-0 text-flap-ink hover:bg-white/10"
+                @click="copy(step.code)"
+              />
+            </div>
+          </div>
+        </li>
+      </ol>
+      <ULink
+        :to="entry.install.link.to"
+        target="_blank"
+        class="inline-flex items-center gap-1 self-start text-toned underline decoration-accented underline-offset-4 hover:decoration-current"
+      >
+        {{ entry.install.link.label }}
+        <UIcon name="solar:arrow-right-up-linear" class="size-4" />
+      </ULink>
+    </div>
     <!-- The snippet, its copy button inside the box at the end of the
          line -->
     <div

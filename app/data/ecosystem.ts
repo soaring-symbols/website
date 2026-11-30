@@ -20,9 +20,10 @@ const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 //
 // The homepage shows each entry as a small tile linking to /ecosystem#<id>.
 // The ecosystem page gives every entry, in any group, the same card in a
-// grid: its name, description and buttons, with its snippet, examples and
-// details, if any, in a slideover its How to use button opens. A new
-// entry only fills in these fields; the page lays it out.
+// grid: its name, description and buttons, with its install steps, or its
+// snippet, examples and details, if any, in a slideover its How to install
+// or How to use button opens. A new entry only fills in these fields; the
+// page lays it out.
 export interface EcosystemEntry {
   id: string
   name: string
@@ -46,6 +47,8 @@ export interface EcosystemEntry {
   source?: string
   // One line, such as a URL
   snippet?: { label: string; code: string }
+  // How to install an app with no store page to install it from yet
+  install?: EcosystemInstall
   status?: 'In development' | 'In review' | 'Beta'
 }
 
@@ -61,6 +64,14 @@ export interface EcosystemExample {
   label: string
   items: { label: string; code: string }[]
   link?: { label: string; to: string }
+}
+
+// What an install needs, then each step in a sentence with, where it takes
+// one, the commands to copy, and a link under them to the full guide
+export interface EcosystemInstall {
+  intro?: string
+  steps: { text: string; code?: string }[]
+  link: { label: string; to: string }
 }
 
 export type EcosystemGroup = 'data' | 'packages' | 'apps'
@@ -438,10 +449,28 @@ export const ecosystem: EcosystemEntry[] = [
     description:
       'Click or drag marks onto the canvas in Figma or FigJam as editable vector layers, with monochrome marks in any color.',
     status: 'In review',
-    link: {
-      label: 'View on GitHub',
-      to: 'https://github.com/soaring-symbols/figma',
+    // Until it is approved, it runs only when built and imported into Figma
+    install: {
+      intro:
+        'Until the plugin is approved on the Figma Community, build it and import it into the Figma desktop app. You need Node 22.18 or newer.',
+      steps: [
+        {
+          text: 'Build the plugin.',
+          code: 'git clone https://github.com/soaring-symbols/figma.git\ncd figma\nnpm install\nnpm run build',
+        },
+        {
+          text: 'In the Figma desktop app, choose Plugins → Development → Import plugin from manifest… and pick manifest.json in that folder.',
+        },
+        {
+          text: 'Run it from Plugins → Development → Soaring Symbols, in Figma or FigJam.',
+        },
+      ],
+      link: {
+        label: 'The plugin’s README',
+        to: 'https://github.com/soaring-symbols/figma#development',
+      },
     },
+    source: 'https://github.com/soaring-symbols/figma',
   },
   {
     id: 'framer',
@@ -463,10 +492,31 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'apps',
     description:
       'Select an element in the Designer and click a mark: it goes in as an image, uploaded to the site’s assets with alt text. Not on the Webflow Marketplace, whose review asks for a demo video on Loom or YouTube: add it to your workspace as a private app, or offer a video in an issue on GitHub to help bring it there.',
-    link: {
-      label: 'Setup on GitHub',
-      to: 'https://github.com/soaring-symbols/webflow#add-it-to-your-workspace',
+    install: {
+      intro:
+        'Add it to your workspace as a private app. You need Node 22.18 or newer, and a Webflow account that is an admin of the workspace with two-factor authentication on, which Webflow asks for before it takes an extension upload.',
+      steps: [
+        {
+          text: 'Build the extension, which writes bundle.zip.',
+          code: 'git clone https://github.com/soaring-symbols/webflow.git\ncd webflow\nnpm install\nnpm run bundle',
+        },
+        {
+          text: 'In Webflow, open Workspace settings → Apps & Integrations → Develop and create an app: name it Soaring Symbols, upload store/icon.png as its icon, and turn on the Designer Extension building block. It needs no Data API scopes.',
+        },
+        {
+          text: 'In the app, choose Publish extension version and upload bundle.zip.',
+        },
+        { text: 'Install the app on a site from the same page.' },
+        {
+          text: 'Open the site in the Designer, press E for the Apps panel, choose Soaring Symbols and Launch App.',
+        },
+      ],
+      link: {
+        label: 'The app’s README',
+        to: 'https://github.com/soaring-symbols/webflow#add-it-to-your-workspace',
+      },
     },
+    source: 'https://github.com/soaring-symbols/webflow',
   },
   {
     id: 'miro',
