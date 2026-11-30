@@ -121,7 +121,7 @@
       :ui="{ body: 'mt-6' }"
     >
       <template #body>
-        <div class="rounded-lg bg-board text-flap-ink">
+        <div class="rounded-lg bg-code text-code-ink">
           <UTabs
             v-model="packageManager"
             :items="packageManagerTabs"
@@ -140,7 +140,7 @@
                   :icon="copied ? 'solar:check-linear' : 'solar:copy-linear'"
                   :aria-label="copied ? 'Copied' : 'Copy install command'"
                   variant="ghost"
-                  class="text-flap-ink hover:bg-white/10"
+                  class="text-code-ink hover:bg-code-ink/10"
                   @click="copy(installCommand)"
                 />
               </div>
@@ -163,11 +163,11 @@
       </template>
 
       <pre
-        class="overflow-x-auto rounded-xl bg-board p-5 font-mono text-[0.8125rem] leading-relaxed text-flap-ink"
-      ><code><span class="text-flap-ink/50">import</span> { getAirline, getAssetPath } <span class="text-flap-ink/50">from</span> 'soaring-symbols'
+        class="overflow-x-auto rounded-xl bg-code p-5 font-mono text-[0.8125rem] leading-relaxed text-code-ink"
+      ><code><span class="text-code-ink/50">import</span> { getAirline, getAssetPath } <span class="text-code-ink/50">from</span> 'soaring-symbols'
 
 getAirline('VN')
-<span class="text-flap-ink/50">// {
+<span class="text-code-ink/50">// {
 //   name: 'Vietnam Airlines',
 //   iata: 'VN',
 //   icao: 'HVN',
@@ -177,7 +177,7 @@ getAirline('VN')
 // }</span>
 
 getAssetPath('VN', 'logo')
-<span class="text-flap-ink/50">// 'soaring-symbols/airlines/vietnam-airlines/logo.svg'</span></code></pre>
+<span class="text-code-ink/50">// 'soaring-symbols/airlines/vietnam-airlines/logo.svg'</span></code></pre>
     </UPageSection>
 
     <!-- Other tools that ship the same marks, in full on /ecosystem -->

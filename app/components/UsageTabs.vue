@@ -1,7 +1,7 @@
 <template>
   <!-- Lines of code in tabs, each with a copy button: the shell of an
        airline's or an alliance's ways to use its marks and data -->
-  <div class="overflow-hidden rounded-xl bg-board text-flap-ink">
+  <div class="overflow-hidden rounded-xl bg-code text-code-ink">
     <!-- Only the bar: every tab's lines are laid out below, on top of one
          another, so the tallest sets the height and switching tabs moves
          nothing around them. The hidden ones keep their place, invisible. -->
@@ -20,7 +20,7 @@
         :key="tab.id"
         :role="tab.id === current ? 'tabpanel' : undefined"
         :aria-label="tabs.length > 1 ? tab.label : undefined"
-        class="col-start-1 row-start-1 flex flex-col divide-y divide-white/10"
+        class="col-start-1 row-start-1 flex flex-col divide-y divide-code-ink/10"
         :class="{ invisible: tab.id !== current }"
       >
         <div
@@ -28,14 +28,14 @@
           :key="item.label"
           class="flex flex-col gap-1.5 py-4 ps-5 pe-3"
         >
-          <p class="text-xs font-semibold text-flap-ink/55">
+          <p class="text-xs font-semibold text-code-ink/55">
             {{ item.label }}
           </p>
           <div class="flex items-start gap-3">
             <pre
               class="min-w-0 flex-1 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"
             ><code>{{ item.code }}<template v-if="item.result">
-<span class="text-flap-ink/50">{{ item.result }}</span></template></code></pre>
+<span class="text-code-ink/50">{{ item.result }}</span></template></code></pre>
             <UButton
               :icon="
                 copied === item.code
@@ -49,7 +49,7 @@
               "
               variant="ghost"
               size="sm"
-              class="-mt-1 shrink-0 text-flap-ink hover:bg-white/10"
+              class="-mt-1 shrink-0 text-code-ink hover:bg-code-ink/10"
               @click="copy(item.code)"
             />
           </div>
@@ -59,7 +59,7 @@
           <ULink
             :to="tab.link.to"
             :target="tab.link.to.startsWith('http') ? '_blank' : undefined"
-            class="inline-flex items-center gap-1 text-xs font-semibold text-flap-ink/70 underline decoration-white/25 underline-offset-4 hover:text-flap-ink hover:decoration-current"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-code-ink/70 underline decoration-code-ink/25 underline-offset-4 hover:text-code-ink hover:decoration-current"
           >
             {{ tab.link.label }}
             <UIcon name="solar:arrow-right-up-linear" class="size-3.5" />

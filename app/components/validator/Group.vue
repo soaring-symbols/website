@@ -68,10 +68,10 @@
             <div
               v-for="command in check.commands"
               :key="command.label"
-              class="mt-1.5 flex items-center gap-2 rounded-md bg-elevated py-1 pr-1 pl-2.5"
+              class="mt-1.5 flex items-center gap-2 rounded-md bg-code py-1 pr-1 pl-2.5 text-code-ink"
             >
-              <span class="shrink-0 text-dimmed">{{ command.label }}</span>
-              <code class="min-w-0 flex-1 break-all font-mono text-default">{{
+              <span class="shrink-0 text-code-ink/55">{{ command.label }}</span>
+              <code class="min-w-0 flex-1 font-mono break-all">{{
                 command.code
               }}</code>
               <UButton
@@ -83,9 +83,9 @@
                 :aria-label="
                   copied === command.code ? 'Copied' : 'Copy the command'
                 "
-                color="neutral"
                 variant="ghost"
                 size="xs"
+                class="text-code-ink hover:bg-code-ink/10"
                 @click="copy(command.code)"
               />
             </div>

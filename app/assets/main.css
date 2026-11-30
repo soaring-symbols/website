@@ -45,6 +45,8 @@
   --color-surface: var(--surface);
   --color-tile: var(--tile);
   --color-tile-dark: var(--tile-dark);
+  --color-code: var(--code);
+  --color-code-ink: var(--code-ink);
 }
 
 :root {
@@ -60,6 +62,10 @@
   /* The dark ground for a mark's -dark.svg, in either theme: the gray the
      package checks dark marks against */
   --tile-dark: #1e1e1e;
+  /* Blocks of code to copy: a light gray in the page's ink here, the
+     departure board in dark mode */
+  --code: #e6eaee;
+  --code-ink: #1f242b;
 }
 
 .dark {
@@ -76,6 +82,8 @@
      and give each a faint edge */
   --color-flap: #38404b;
   --flap-edge: rgb(255 255 255 / 0.08);
+  --code: var(--color-board);
+  --code-ink: var(--color-flap-ink);
 }
 
 body {
