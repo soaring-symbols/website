@@ -99,6 +99,7 @@ const pageItems = [
     to: '/ecosystem#apps',
     icon: 'solar:widget-add-linear',
   },
+  { label: 'Used by', to: '/used-by', icon: 'solar:star-shine-linear' },
   { label: 'Changelog', to: '/changelog', icon: 'solar:history-linear' },
   { label: 'Brand', to: '/brand', icon: 'solar:pallete-2-linear' },
 ]

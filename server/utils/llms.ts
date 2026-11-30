@@ -35,6 +35,7 @@ Each airline has a slug, its name in lowercase with hyphens (vietnam-airlines). 
 - [Airlines](${url('/airlines')}): every airline, with its marks, codes, hubs and history
 - [Alliances](${url('/alliances')}): each alliance's marks and members
 - [Changelog](${url('/changelog')}): what each release added
+- [Used by](${url('/used-by')}): apps and sites that show airlines with these marks
 
 ## Contribute
 

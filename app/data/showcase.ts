@@ -1,0 +1,114 @@
+import type { EcosystemEntry } from '~/data/ecosystem'
+
+// Projects outside this one, open source or not, that show airlines with
+// its marks and credit it where people can see it, listed on the Used by
+// page by name, the featured ones first; one that stopped using them is
+// dropped. Unlike the ecosystem's community entries, they are not ways to use
+// the marks but things made with them: each gets the same card, with its
+// site if it has one, its source if open, and no slideover. A project is
+// listed once its README, notices or credits page names Soaring Symbols and
+// it is still being worked on.
+export type ShowcaseEntry = Pick<
+  EcosystemEntry,
+  'id' | 'name' | 'author' | 'icon' | 'description' | 'link' | 'source'
+> & {
+  // Shown on the homepage too, beside a link to the whole list; keep it to
+  // two or four, so the homepage's two columns come out even
+  featured?: boolean
+}
+
+export const showcase: ShowcaseEntry[] = [
+  {
+    id: 'airtrail',
+    featured: true,
+    name: 'AirTrail',
+    author: { name: 'johanohly', to: 'https://github.com/johanohly' },
+    icon: 'solar:routing-2-linear',
+    description:
+      'A self-hosted personal flight tracker: log every flight and see them on a map and in statistics, with Soaring Symbols’ icons for the airlines.',
+    link: { label: 'Website', to: 'https://airtrail.johan.ohly.dk/' },
+    source: 'https://github.com/johanohly/AirTrail',
+  },
+  {
+    id: 'flightdesk',
+    name: 'FlightDesk',
+    author: { name: 'BadWasabeee', to: 'https://github.com/BadWasabeee' },
+    icon: 'solar:monitor-linear',
+    description:
+      'A native macOS desktop widget showing the aircraft flying overhead, with Soaring Symbols’ icons first and the only logos in its App Store build.',
+    source: 'https://github.com/BadWasabeee/flightdesk',
+  },
+  {
+    id: 'flyprint',
+    featured: true,
+    name: 'flyprint',
+    author: { name: 'billpwchan', to: 'https://github.com/billpwchan' },
+    icon: 'solar:globus-linear',
+    description:
+      'Every flight you’ve taken on one photographed globe, from screenshots, e-tickets or a Flighty export, showing airlines with Soaring Symbols’ marks first.',
+    link: { label: 'Website', to: 'https://flyprint.billpwchan.art/' },
+    source: 'https://github.com/billpwchan/flyprint',
+  },
+  {
+    id: 'keepraw-fly',
+    name: 'Keepraw Fly',
+    author: { name: 'keepraw', to: 'https://github.com/keepraw' },
+    icon: 'solar:passport-linear',
+    description:
+      'An open-source, local-first flight logbook and passport, bundling the airline icons from the soaring-symbols package.',
+    link: { label: 'Demo', to: 'https://fly.keepraw.com' },
+    source: 'https://github.com/keepraw/Keepraw-Fly',
+  },
+  {
+    id: 't100',
+    name: 'T100',
+    author: { name: 'blech', to: 'https://github.com/blech' },
+    icon: 'solar:chart-2-linear',
+    description:
+      'US air traffic from 1990 on, from the T100 flight segment data, browsable in Datasette with each carrier shown by its mark.',
+    link: { label: 'Website', to: 'https://t100.husk.org/' },
+    source: 'https://github.com/blech/t100-datasette',
+  },
+  {
+    id: 'travelmo',
+    name: 'travelmo',
+    author: { name: 'mikelward', to: 'https://github.com/mikelward' },
+    icon: 'solar:suitcase-linear',
+    description:
+      'A trip planner that turns booking emails into trips, for the web and Android, showing each flight’s airline by its icon.',
+    source: 'https://github.com/mikelward/travelmo',
+  },
+  {
+    id: 'travstats',
+    featured: true,
+    name: 'TravStats',
+    author: { name: 'Abrechen2', to: 'https://github.com/Abrechen2' },
+    icon: 'solar:notebook-linear',
+    description:
+      'A self-hosted travel logbook that bundles the airline logos, so an instance shows them with no API key and no outside request.',
+    link: { label: 'Website', to: 'https://travstats.de' },
+    source: 'https://github.com/Abrechen2/TravStats',
+  },
+  {
+    id: 'wingbits',
+    featured: true,
+    name: 'Wingbits',
+    icon: 'solar:radar-linear',
+    description:
+      'A flight tracking network that sells live and historical flight data, with many of its airline marks from Soaring Symbols.',
+    link: { label: 'Website', to: 'https://wingbits.com' },
+  },
+  {
+    id: 'xingji',
+    name: 'Xingji (行迹)',
+    author: { name: 'cagfriend', to: 'https://github.com/cagfriend' },
+    icon: 'solar:map-point-wave-linear',
+    description:
+      'A local flight log for Android with offline route maps and statistics, bundling the airline marks in the app.',
+    link: {
+      label: 'Download',
+      to: 'https://github.com/cagfriend/xingji/releases/latest',
+    },
+    source: 'https://github.com/cagfriend/xingji',
+  },
+]

@@ -170,6 +170,7 @@ export default defineNuxtConfig({
         '/airlines',
         '/validate',
         '/ecosystem',
+        '/used-by',
         '/brand',
         '/changelog',
         '/alliances',

@@ -201,6 +201,64 @@ getAssetPath('VN', 'logo')
       </template>
 
       <EcosystemGroups />
+
+      <!-- The featured projects made with the marks, each linking to its own
+           site; /used-by lists them all. Its columns line up with the
+           panel's above -->
+      <div
+        id="used-by"
+        class="mt-6 grid gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-6 lg:px-5"
+      >
+        <div class="flex flex-col items-start gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-highlighted">Used by</h3>
+            <p class="mt-2 text-sm text-muted text-pretty">
+              Apps and sites that show their airlines with these marks.
+              <ULink
+                :to="DISCUSSIONS_URL"
+                target="_blank"
+                class="font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+                >Tell us about yours</ULink
+              >.
+            </p>
+          </div>
+          <UButton
+            to="/used-by"
+            label="See them all"
+            trailing-icon="solar:arrow-right-linear"
+            variant="outline"
+            color="neutral"
+            :ui="{ label: 'block' }"
+          />
+        </div>
+
+        <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <li
+            v-for="entry in featured"
+            :key="entry.id"
+            class="flex flex-col gap-2 border-t border-default pt-4"
+          >
+            <div class="flex items-baseline justify-between gap-3">
+              <h4 class="font-semibold text-highlighted">{{ entry.name }}</h4>
+              <span v-if="entry.author" class="truncate text-xs text-muted">
+                by {{ entry.author.name }}
+              </span>
+            </div>
+            <p class="text-sm text-toned text-pretty">
+              {{ entry.description }}
+            </p>
+            <ULink
+              :to="entry.link.to"
+              target="_blank"
+              :aria-label="`${entry.name}: ${hostname(entry.link.to)}`"
+              class="mt-auto inline-flex w-fit items-center gap-1 text-sm font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+            >
+              <span class="cap-center">{{ hostname(entry.link.to) }}</span>
+              <UIcon name="solar:arrow-right-up-linear" class="size-4" />
+            </ULink>
+          </li>
+        </ul>
+      </div>
     </UPageSection>
 
     <!-- Contributing -->
@@ -237,6 +295,18 @@ getAssetPath('VN', 'logo')
 </template>
 
 <script setup>
+import { showcase } from '~/data/showcase'
+
+// The projects made with the marks that the homepage shows
+const featured = showcase.filter((entry) => entry.featured)
+
+// Where to ask for a project to be listed under Used by
+const DISCUSSIONS_URL =
+  'https://github.com/soaring-symbols/soaring-symbols/discussions'
+
+// A project's site as people would type it
+const hostname = (url) => new URL(url).hostname.replace(/^www\./, '')
+
 const { airlines, stats } = useAirlines()
 
 defineOgImage('Site')

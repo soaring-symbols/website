@@ -318,6 +318,7 @@ const mobileNav = computed(() =>
 // Pages the header has no room for; the rest are a click away up there
 const footerLinks = [
   { label: 'Brand', to: '/brand' },
+  { label: 'Used by', to: '/used-by' },
   { label: 'Contributing', to: CONTRIBUTING_URL, target: '_blank' },
   {
     label: 'Sponsor',

@@ -11,6 +11,7 @@ export default defineEventHandler((event) => {
     '/airlines',
     '/validate',
     '/ecosystem',
+    '/used-by',
     '/brand',
     '/changelog',
     '/alliances',

@@ -27,9 +27,15 @@
           variant="subtle"
           size="sm"
         />
-        <!-- Made outside the project: who made it, with a link to them -->
+        <!-- Made outside the project: who made it, with a link to them,
+             marked Community unless its whole section is -->
         <template v-if="entry.author">
-          <UBadge label="Community" variant="outline" size="sm" />
+          <UBadge
+            v-if="community"
+            label="Community"
+            variant="outline"
+            size="sm"
+          />
           <span class="text-sm font-normal text-muted">
             by
             <ULink
@@ -97,6 +103,9 @@
 const props = defineProps({
   // An entry of ~/data/ecosystem
   entry: { type: Object, required: true },
+  // Mark an entry with an author as made by the community: off in a section
+  // of only such entries, such as Used by
+  community: { type: Boolean, default: true },
 })
 
 defineEmits(['open'])
