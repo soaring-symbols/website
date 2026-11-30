@@ -489,7 +489,8 @@ export const ecosystem: EcosystemEntry[] = [
     description:
       'Open every mark as a shape library in draw.io (diagrams.net), find an airline in its shape search, and recolor the monochrome marks for light and dark diagrams.',
     link: { label: 'Open in draw.io', to: drawioUrl() },
-    source: 'https://github.com/soaring-symbols/drawio',
+    source:
+      'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/drawio',
   },
   {
     id: 'home-assistant',
