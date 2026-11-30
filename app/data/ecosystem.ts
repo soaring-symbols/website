@@ -41,7 +41,10 @@ export interface EcosystemEntry {
   // Longer code to copy, such as a config to paste into another app, in
   // tabs when there's more than one way to set it up
   examples?: EcosystemExample[]
-  link?: { label: string; to: string }
+  // Its main link. One to a site everyone knows, such as npm or draw.io,
+  // takes the site's name and icon in place of the arrow, and the neutral
+  // color of the Source button beside it
+  link?: { label: string; to: string; icon?: string }
   // The project's own repository for an app whose main link is a store, so
   // users can report a problem or fix one; shown as a GitHub button beside
   // the link
@@ -97,7 +100,9 @@ export const ecosystemGroups: {
   id: EcosystemGroup
   title: string
   description: string
-  // The group's pictogram, beside its name on the homepage
+  // A line under its name in the header's phone menu
+  summary: string
+  // The group's pictogram, on the homepage, in the menu and in search
   icon: string
   sortByName?: boolean
 }[] = [
@@ -105,7 +110,8 @@ export const ecosystemGroups: {
     id: 'code',
     title: 'In your code',
     description:
-      'The npm package and components for React, Vue and Svelte, or the files and data over the web, from a CDN or the JSON and image API, with no key.',
+      'Alongside the npm package: components for React, Vue and Svelte, or the files and data over the web, from a CDN or the JSON and image API, with no key.',
+    summary: 'Components, CDNs and the JSON and image API.',
     icon: 'solar:code-square-linear',
   },
   {
@@ -113,6 +119,7 @@ export const ecosystemGroups: {
     title: 'In your designs',
     description:
       'Find an airline by name or code and place its marks, alliance marks and earlier logos included, without leaving the design and diagram tools you work in.',
+    summary: 'Figma, Framer, Webflow, Miro and draw.io.',
     icon: 'solar:pen-new-square-linear',
     sortByName: true,
   },
@@ -121,6 +128,7 @@ export const ecosystemGroups: {
     title: 'In your apps and AI tools',
     description:
       'Look an airline up from an AI assistant, a launcher or a dashboard, and get its marks there.',
+    summary: 'The MCP server, Raycast and more.',
     icon: 'solar:widget-2-linear',
     sortByName: true,
   },
@@ -218,7 +226,11 @@ function frameworkPackage({
         link: packageReadmeLink(id, label),
       },
     ],
-    link: { label: 'View on npm', to: `https://www.npmjs.com/package/${pkg}` },
+    link: {
+      label: 'npm',
+      icon: 'simple-icons:npm',
+      to: `https://www.npmjs.com/package/${pkg}`,
+    },
     source: `https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/${id}`,
   }
 }
@@ -241,20 +253,6 @@ const DRAWIO_COLOR = DRAWIO_LIBRARIES.map((library) => library.file)
 const DRAWIO_DIST = `https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@${RELEASE_LINE}/dist/`
 
 export const ecosystem: EcosystemEntry[] = [
-  {
-    id: 'npm',
-    name: 'npm package',
-    icon: 'simple-icons:npm',
-    group: 'code',
-    description:
-      'Every SVG with each airline’s codes, callsign, country, alliance, hubs, founding year and brand colors, and a small JavaScript API to look an airline up by IATA or ICAO code or name.',
-    snippet: { label: 'Install', code: 'npm install soaring-symbols' },
-    link: {
-      label: 'View on npm',
-      to: 'https://www.npmjs.com/package/soaring-symbols',
-    },
-    source: 'https://github.com/soaring-symbols/soaring-symbols',
-  },
   ...FRAMEWORKS.map(frameworkPackage),
   {
     id: 'jsdelivr',
@@ -628,7 +626,11 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'design',
     description:
       'Open every mark as a shape library in draw.io (diagrams.net), find an airline in its shape search, and recolor the monochrome marks for light and dark diagrams.',
-    link: { label: 'Open in draw.io', to: drawioUrl(DRAWIO_COLOR) },
+    link: {
+      label: 'draw.io',
+      icon: 'simple-icons:diagramsdotnet',
+      to: drawioUrl(DRAWIO_COLOR),
+    },
     files: DRAWIO_LIBRARIES.map((library) => ({
       name: library.name,
       text: library.text,
@@ -739,10 +741,7 @@ export const ecosystem: EcosystemEntry[] = [
         ],
       },
     ],
-    link: {
-      label: 'View on GitHub',
-      to: 'https://github.com/Springvar/home-assistant-flightradar24-card',
-    },
+    source: 'https://github.com/Springvar/home-assistant-flightradar24-card',
   },
 ]
 

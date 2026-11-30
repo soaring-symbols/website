@@ -6,11 +6,12 @@
 //
 // Only what users notice: a new app, or a feature in one, never small fixes
 // or polish. A launch says in one short sentence what the app does; how to
-// install it is on the ecosystem page, which the app's name links to. Newest first, one entry per app and change; `app` is an
-// ecosystem entry's id (app/data/ecosystem.ts), such as 'json-api' or
-// 'image-api' for the website's APIs, 'website' for its pages, or
-// 'packages' for the framework packages together. A change that reaches
-// both gets an entry for each. Text in backticks shows as code.
+// install it is on the ecosystem page, which the app's name links to.
+// Newest first, one entry per app and change; `app` is an ecosystem entry's
+// id (app/data/ecosystem.ts), such as 'json-api' or 'image-api' for the
+// website's APIs, 'website' for its pages, or 'packages' for the framework
+// packages together. A change that reaches both gets an entry for each.
+// Text in backticks shows as code.
 //
 // Most apps change rarely once out: later releases mostly follow the
 // package's, which the Package tab covers. So the tab lists each app once,
@@ -153,7 +154,7 @@ const apps = new Map([
     {
       name: 'Framework packages',
       icon: PACKAGES_ICON,
-      to: '/ecosystem#react',
+      to: '/ecosystem#code',
     },
   ],
   ...ecosystem.map(

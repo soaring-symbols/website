@@ -260,29 +260,13 @@ const nav = computed(() => [
     icon: 'solar:widget-add-linear',
     slot: 'ecosystem',
     active: under('/ecosystem'),
-    children: [
-      {
-        label: 'In your code',
-        description: 'The npm package, components, CDNs and the API.',
-        to: '/ecosystem#code',
-        icon: 'solar:code-square-linear',
-        active: at('/ecosystem', '#code'),
-      },
-      {
-        label: 'In your designs',
-        description: 'Figma, Framer, Webflow, Miro and draw.io.',
-        to: '/ecosystem#design',
-        icon: 'solar:pen-new-square-linear',
-        active: at('/ecosystem', '#design'),
-      },
-      {
-        label: 'In your apps and AI tools',
-        description: 'The MCP server, Raycast and more.',
-        to: '/ecosystem#apps',
-        icon: 'solar:widget-2-linear',
-        active: at('/ecosystem', '#apps'),
-      },
-    ],
+    children: ecosystemGroups.map((group) => ({
+      label: group.title,
+      description: group.summary,
+      to: `/ecosystem#${group.id}`,
+      icon: group.icon,
+      active: at('/ecosystem', `#${group.id}`),
+    })),
   },
   { label: 'Changelog', to: '/changelog', icon: 'solar:history-linear' },
 ])

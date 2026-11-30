@@ -52,18 +52,10 @@
     <template #description>
       {{ entry.description }}
     </template>
-    <!-- Its main link first, then how to use it and its source, all
-         outlined, the main link in the site's color -->
+    <!-- How to install or use it, on this page, first; then its main link,
+         in the site's color unless it names a site by its icon; then its
+         source. All outlined -->
     <template #footer>
-      <UButton
-        v-if="entry.link"
-        :to="entry.link.to"
-        target="_blank"
-        :label="entry.link.label"
-        trailing-icon="solar:arrow-right-up-linear"
-        variant="outline"
-        :ui="{ label: 'block' }"
-      />
       <!-- Its install steps, for an app with no store to install it from -->
       <UButton
         v-if="entry.install"
@@ -84,18 +76,33 @@
         :ui="{ label: 'block' }"
         @click="$emit('open', entry)"
       />
-      <!-- The source, for an app the main link takes to a store -->
       <UButton
-        v-if="entry.source"
-        :to="entry.source"
+        v-if="entry.link"
+        :to="entry.link.to"
         target="_blank"
-        label="Source"
-        icon="simple-icons:github"
-        color="neutral"
+        :label="entry.link.label"
+        :icon="entry.link.icon"
+        :trailing-icon="
+          entry.link.icon ? undefined : 'solar:arrow-right-up-linear'
+        "
+        :aria-label="`${entry.name}: ${entry.link.label}`"
+        :color="entry.link.icon ? 'neutral' : 'primary'"
         variant="outline"
-        :aria-label="`${entry.name} source on GitHub`"
         :ui="{ label: 'block' }"
       />
+      <!-- The source, for an app the main link takes to a store: GitHub's
+           icon alone, so three buttons fit on one row in a card as narrow
+           as a phone's or a third of a laptop's -->
+      <UTooltip v-if="entry.source" text="Source on GitHub">
+        <UButton
+          :to="entry.source"
+          target="_blank"
+          icon="simple-icons:github"
+          color="neutral"
+          variant="outline"
+          :aria-label="`${entry.name} source on GitHub`"
+        />
+      </UTooltip>
     </template>
   </UPageCard>
 </template>

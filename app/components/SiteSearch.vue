@@ -44,6 +44,8 @@
 </template>
 
 <script setup>
+import { ecosystemGroups } from '~/data/ecosystem'
+
 const { open, term } = useSiteSearch()
 
 const { airlines } = useAirlines()
@@ -89,21 +91,11 @@ const pageItems = [
     icon: 'solar:users-group-rounded-linear',
   },
   { label: 'Validate', to: '/validate', icon: 'solar:check-circle-linear' },
-  {
-    label: 'In your code',
-    to: '/ecosystem#code',
-    icon: 'solar:code-square-linear',
-  },
-  {
-    label: 'In your designs',
-    to: '/ecosystem#design',
-    icon: 'solar:pen-new-square-linear',
-  },
-  {
-    label: 'In your apps and AI tools',
-    to: '/ecosystem#apps',
-    icon: 'solar:widget-2-linear',
-  },
+  ...ecosystemGroups.map((group) => ({
+    label: group.title,
+    to: `/ecosystem#${group.id}`,
+    icon: group.icon,
+  })),
   { label: 'Used by', to: '/used-by', icon: 'solar:star-shine-linear' },
   { label: 'Changelog', to: '/changelog', icon: 'solar:history-linear' },
   { label: 'Brand', to: '/brand', icon: 'solar:pallete-2-linear' },
