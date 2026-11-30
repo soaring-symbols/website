@@ -54,6 +54,11 @@ const changes: EcosystemChange[] = [
   },
   {
     date: '2026-11-21',
+    app: 'drawio',
+    text: 'Every mark as a shape library in draw.io, found by name or code in its shape search.',
+  },
+  {
+    date: '2026-11-21',
     app: 'website',
     text: 'The validate page compares two SVGs by shape alone, and zooms into previews with a pinch or drag.',
   },
