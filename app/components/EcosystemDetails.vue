@@ -50,7 +50,7 @@
       <ULink
         :to="entry.install.link.to"
         target="_blank"
-        class="inline-flex items-center gap-1 self-start text-toned underline decoration-accented underline-offset-4 hover:decoration-current"
+        class="inline-flex items-center gap-1 self-start text-toned link-underline"
       >
         {{ entry.install.link.label }}
         <UIcon name="solar:arrow-right-up-linear" class="size-4" />

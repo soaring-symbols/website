@@ -173,7 +173,7 @@
             <ULink
               :to="CONTRIBUTING_URL"
               target="_blank"
-              class="font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+              class="font-semibold text-highlighted link-underline"
             >
               Contribute one
             </ULink>

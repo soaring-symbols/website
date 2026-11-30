@@ -143,7 +143,7 @@
         <ULink
           to="https://fonts.google.com/specimen/Overpass"
           target="_blank"
-          class="font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+          class="font-semibold text-highlighted link-underline"
           >Overpass</ULink
         >
         ExtraBold, which descends from Highway Gothic, the lettering of road and

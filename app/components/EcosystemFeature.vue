@@ -42,7 +42,7 @@
             <ULink
               :to="entry.author.to"
               target="_blank"
-              class="text-toned underline decoration-accented underline-offset-4 hover:decoration-current"
+              class="text-toned link-underline"
               >{{ entry.author.name }}</ULink
             >
           </span>

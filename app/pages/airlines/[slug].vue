@@ -82,7 +82,7 @@
             <template #alliance-cell="{ row }">
               <ULink
                 :to="`/alliances/${row.original.slug}`"
-                class="font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+                class="font-semibold text-highlighted link-underline"
               >
                 {{ row.original.alliance }}
               </ULink>

@@ -19,7 +19,9 @@
         <span class="cap-center">{{ group.title }}</span>
       </NuxtLink>
 
-      <ul class="grid grid-cols-2 gap-1 sm:grid-cols-3 xl:grid-cols-5">
+      <ul
+        class="grid grid-cols-2 gap-x-3 gap-y-1 sm:grid-cols-3 xl:grid-cols-4"
+      >
         <li v-for="entry in group.entries" :key="entry.id">
           <NuxtLink
             :to="`/ecosystem#${entry.id}`"

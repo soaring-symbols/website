@@ -140,7 +140,7 @@
                 :to="airline.website"
                 target="_blank"
                 raw
-                class="text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+                class="text-highlighted link-underline"
               >
                 {{ cleanUrl(airline.website) }}
               </ULink>
@@ -181,7 +181,7 @@
                 :label="`${hiddenCount} more`"
                 variant="link"
                 size="xs"
-                class="font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:text-highlighted hover:decoration-current"
+                class="font-semibold text-highlighted link-underline hover:text-highlighted"
                 :ui="{ label: 'block' }"
                 @click="showAllColors = true"
               />
@@ -216,6 +216,5 @@ const {
   copyColor: copy,
 } = useAirlineProfile(() => props.airline)
 
-const linkClass =
-  'text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current'
+const linkClass = 'text-highlighted link-underline'
 </script>

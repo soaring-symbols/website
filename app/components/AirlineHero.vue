@@ -119,7 +119,7 @@
             :to="airline.website"
             target="_blank"
             raw
-            class="inline-flex w-fit max-w-full items-center gap-1.5 text-sm font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+            class="inline-flex w-fit max-w-full items-center gap-1.5 text-sm font-semibold text-highlighted link-underline"
           >
             <UIcon name="solar:global-bold-duotone" class="size-4 shrink-0" />
             <span class="cap-center truncate">{{
@@ -215,7 +215,7 @@
               :label="showAllColors ? 'Show less' : `${hiddenCount} more`"
               variant="link"
               size="xs"
-              class="font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:text-highlighted hover:decoration-current"
+              class="font-semibold text-highlighted link-underline hover:text-highlighted"
               :ui="{ label: 'block' }"
               :aria-expanded="showAllColors"
               @click="showAllColors = !showAllColors"
@@ -273,8 +273,7 @@ const {
 
 const chipClass =
   'flex items-center gap-1.5 rounded-full bg-accented/70 py-1 ps-2 pe-3 font-semibold text-highlighted dark:bg-elevated'
-const linkClass =
-  'text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current'
+const linkClass = 'text-highlighted link-underline'
 
 const RELATION_ICONS = {
   'Part of': 'solar:buildings-bold-duotone',

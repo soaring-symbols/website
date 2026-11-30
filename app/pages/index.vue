@@ -153,7 +153,7 @@
             <ULink
               :to="link.to"
               target="_blank"
-              class="inline-flex items-center gap-1.5 text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+              class="inline-flex items-center gap-1.5 text-highlighted link-underline"
             >
               <UIcon :name="link.icon" class="size-4" />
               {{ link.label }}
@@ -217,7 +217,7 @@ getAssetPath('VN', 'logo')
               <ULink
                 :to="DISCUSSIONS_URL"
                 target="_blank"
-                class="font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+                class="font-semibold text-highlighted link-underline"
                 >Tell us about yours</ULink
               >.
             </p>
@@ -251,7 +251,7 @@ getAssetPath('VN', 'logo')
               :to="entry.link.to"
               target="_blank"
               :aria-label="`${entry.name}: ${hostname(entry.link.to)}`"
-              class="mt-auto inline-flex w-fit items-center gap-1 text-sm font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+              class="mt-auto inline-flex w-fit items-center gap-1 text-sm font-semibold text-highlighted link-underline"
             >
               <span class="cap-center">{{ hostname(entry.link.to) }}</span>
               <UIcon name="solar:arrow-right-up-linear" class="size-4" />
@@ -283,7 +283,7 @@ getAssetPath('VN', 'logo')
             <ULink
               :to="step.to"
               :target="step.external ? '_blank' : undefined"
-              class="mt-3 inline-block font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+              class="mt-3 inline-block font-semibold text-highlighted link-underline"
             >
               {{ step.action }}
             </ULink>

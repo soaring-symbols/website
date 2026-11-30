@@ -68,7 +68,7 @@
           :to="alliance.website"
           target="_blank"
           raw
-          class="inline-flex w-fit max-w-full items-center gap-1.5 text-sm font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current"
+          class="inline-flex w-fit max-w-full items-center gap-1.5 text-sm font-semibold text-highlighted link-underline"
         >
           <UIcon name="solar:global-bold-duotone" class="size-4 shrink-0" />
           <span class="cap-center truncate">{{
@@ -271,8 +271,7 @@ const filesUi = {
 
 const chipClass =
   'flex items-center gap-1.5 rounded-full bg-accented/70 py-1 ps-2 pe-3 font-semibold text-highlighted dark:bg-elevated'
-const linkClass =
-  'font-semibold text-highlighted underline decoration-accented underline-offset-4 hover:decoration-current'
+const linkClass = 'font-semibold text-highlighted link-underline'
 const memberClass =
   'flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary'
 
