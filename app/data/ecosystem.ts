@@ -62,6 +62,8 @@ export interface EcosystemDetail {
 export interface EcosystemExample {
   id: string
   label: string
+  // Beside the label in the tab, such as the app's brand icon
+  icon?: string
   items: { label: string; code: string }[]
   link?: { label: string; to: string }
 }
@@ -362,29 +364,40 @@ export const ecosystem: EcosystemEntry[] = [
     ],
     examples: [
       {
-        id: 'claude-code',
-        label: 'Claude Code',
+        id: 'claude',
+        label: 'Claude',
+        icon: 'simple-icons:claude',
         items: [
           {
-            label: 'Run in a terminal',
+            label: 'Claude Code: run in a terminal',
             code: 'claude mcp add --transport http soaring-symbols https://soaringsymbols.org/mcp',
+          },
+          {
+            label:
+              'Claude apps: in Settings, Connectors, add a custom connector with this URL',
+            code: 'https://soaringsymbols.org/mcp',
           },
         ],
       },
       {
-        id: 'claude',
-        label: 'Claude',
+        id: 'codex',
+        label: 'Codex',
+        icon: 'simple-icons:openai',
         items: [
           {
-            label:
-              'In Settings, Connectors, add a custom connector with this URL',
-            code: 'https://soaringsymbols.org/mcp',
+            label: 'Run in a terminal',
+            code: 'codex mcp add soaring-symbols --url https://soaringsymbols.org/mcp',
+          },
+          {
+            label: 'Or in ~/.codex/config.toml',
+            code: '[mcp_servers.soaring-symbols]\nurl = "https://soaringsymbols.org/mcp"',
           },
         ],
       },
       {
         id: 'vscode',
         label: 'VS Code',
+        icon: 'simple-icons:visualstudiocode',
         items: [
           {
             label: 'In .vscode/mcp.json',
@@ -406,6 +419,7 @@ export const ecosystem: EcosystemEntry[] = [
       {
         id: 'cursor',
         label: 'Cursor',
+        icon: 'simple-icons:cursor',
         items: [
           {
             label: 'In .cursor/mcp.json',
@@ -413,6 +427,28 @@ export const ecosystem: EcosystemEntry[] = [
               {
                 mcpServers: {
                   'soaring-symbols': { url: 'https://soaringsymbols.org/mcp' },
+                },
+              },
+              null,
+              2,
+            ),
+          },
+        ],
+      },
+      {
+        id: 'antigravity',
+        label: 'Antigravity',
+        icon: 'thesvg:antigravity-google',
+        items: [
+          {
+            label:
+              'In mcp_config.json, from the agent panel’s MCP servers: Manage MCP Servers, then View raw config',
+            code: JSON.stringify(
+              {
+                mcpServers: {
+                  'soaring-symbols': {
+                    serverUrl: 'https://soaringsymbols.org/mcp',
+                  },
                 },
               },
               null,
