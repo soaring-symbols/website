@@ -90,14 +90,19 @@ const pageItems = [
   },
   { label: 'Validate', to: '/validate', icon: 'solar:check-circle-linear' },
   {
-    label: 'Files and APIs',
-    to: '/ecosystem#data',
+    label: 'In your code',
+    to: '/ecosystem#code',
     icon: 'solar:code-square-linear',
   },
   {
-    label: 'Apps and plugins',
+    label: 'In your designs',
+    to: '/ecosystem#design',
+    icon: 'solar:pen-new-square-linear',
+  },
+  {
+    label: 'In your apps and AI tools',
     to: '/ecosystem#apps',
-    icon: 'solar:widget-add-linear',
+    icon: 'solar:widget-2-linear',
   },
   { label: 'Used by', to: '/used-by', icon: 'solar:star-shine-linear' },
   { label: 'Changelog', to: '/changelog', icon: 'solar:history-linear' },

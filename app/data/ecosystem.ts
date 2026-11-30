@@ -18,7 +18,8 @@ const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 // review, or out as a beta) and links to its source until its store page is
 // public.
 //
-// The homepage shows each entry as a small tile linking to /ecosystem#<id>.
+// The homepage lists each entry under its group's name, linking to
+// /ecosystem#<id>.
 // The ecosystem page gives every entry, in any group, the same card in a
 // grid: its name, description and buttons, with its install steps, or its
 // snippet, examples and details, if any, in a slideover its How to install
@@ -86,7 +87,9 @@ export interface EcosystemFile {
   links: { label: string; to: string }[]
 }
 
-export type EcosystemGroup = 'data' | 'packages' | 'apps'
+// Where people use the marks: in code, in design tools, or in apps and AI
+// tools that look an airline up for them
+export type EcosystemGroup = 'code' | 'design' | 'apps'
 
 // Each group lists its entries in the order written below, or by name,
 // so a long list needs no place picked for each new entry
@@ -99,25 +102,26 @@ export const ecosystemGroups: {
   sortByName?: boolean
 }[] = [
   {
-    id: 'data',
-    title: 'Files and APIs',
-    icon: 'solar:cloud-download-linear',
+    id: 'code',
+    title: 'In your code',
     description:
-      'Load the marks and airline data over the web, from any language or app, with no key and nothing to install.',
+      'The npm package and components for React, Vue and Svelte, or the files and data over the web, from a CDN or the JSON and image API, with no key.',
+    icon: 'solar:code-square-linear',
   },
   {
-    id: 'packages',
-    title: 'Framework packages',
-    icon: 'solar:box-linear',
+    id: 'design',
+    title: 'In your designs',
     description:
-      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and show its mark as an image from jsDelivr, pinned to the release they come with: your bundle gets the airline data but none of the SVGs.',
+      'Find an airline by name or code and place its marks, alliance marks and earlier logos included, without leaving the design and diagram tools you work in.',
+    icon: 'solar:pen-new-square-linear',
+    sortByName: true,
   },
   {
     id: 'apps',
-    title: 'Apps and plugins',
-    icon: 'solar:widget-2-linear',
+    title: 'In your apps and AI tools',
     description:
-      'Find an airline by name or code and use its marks, alliance marks and earlier logos included, without leaving the tools you work in.',
+      'Look an airline up from an AI assistant, a launcher or a dashboard, and get its marks there.',
+    icon: 'solar:widget-2-linear',
     sortByName: true,
   },
 ]
@@ -162,7 +166,11 @@ const FRAMEWORK_ICONS: Record<string, string> = {
   svelte: 'simple-icons:svelte',
 }
 
-// What sets each package apart; what they share is the group's description
+// What the packages share, ahead of what sets each apart
+const FRAMEWORK_LEAD =
+  'AirlineLogo and AllianceLogo components that find an airline by code, slug or name and show its mark from jsDelivr: your bundle gets the airline data but none of the SVGs.'
+
+// What sets each package apart
 const FRAMEWORK_DESCRIPTIONS: Record<string, string> = {
   react:
     'For React 18 or later, rendered on the server as in the browser, so it works in Next.js and Remix too.',
@@ -183,8 +191,8 @@ function frameworkPackage({
     id,
     name: label,
     icon: FRAMEWORK_ICONS[id]!,
-    group: 'packages',
-    description: FRAMEWORK_DESCRIPTIONS[id]!,
+    group: 'code',
+    description: `${FRAMEWORK_LEAD} ${FRAMEWORK_DESCRIPTIONS[id]!}`,
     status: PACKAGES_BETA ? 'Beta' : undefined,
     details: PACKAGE_DETAILS,
     examples: [
@@ -234,10 +242,25 @@ const DRAWIO_DIST = `https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@${RELE
 
 export const ecosystem: EcosystemEntry[] = [
   {
+    id: 'npm',
+    name: 'npm package',
+    icon: 'simple-icons:npm',
+    group: 'code',
+    description:
+      'Every SVG with each airline’s codes, callsign, country, alliance, hubs, founding year and brand colors, and a small JavaScript API to look an airline up by IATA or ICAO code or name.',
+    snippet: { label: 'Install', code: 'npm install soaring-symbols' },
+    link: {
+      label: 'View on npm',
+      to: 'https://www.npmjs.com/package/soaring-symbols',
+    },
+    source: 'https://github.com/soaring-symbols/soaring-symbols',
+  },
+  ...FRAMEWORKS.map(frameworkPackage),
+  {
     id: 'jsdelivr',
     name: 'jsDelivr CDN',
     icon: 'simple-icons:jsdelivr',
-    group: 'data',
+    group: 'code',
     description:
       'Link any mark straight from the npm package, with nothing to install. The slug is the airline’s name in lowercase with hyphens, like vietnam-airlines.',
     details: [
@@ -271,7 +294,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'unpkg',
     name: 'unpkg CDN',
     icon: 'simple-icons:unpkg',
-    group: 'data',
+    group: 'code',
     description:
       'The same files from the npm package on another CDN, at the same paths, so either one can stand in for the other.',
     details: [
@@ -297,7 +320,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'json-api',
     name: 'JSON API',
     icon: 'simple-icons:json',
-    group: 'data',
+    group: 'code',
     description:
       'Look up an airline and get its codes, callsign, hubs, brand colors, history and links to every SVG, or an alliance and its marks. Open to any site, no key needed.',
     details: [
@@ -335,7 +358,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'image-api',
     name: 'Image API',
     icon: 'simple-icons:svg',
-    group: 'data',
+    group: 'code',
     description:
       'Load any airline’s mark by IATA or ICAO code, or an alliance’s by name, as SVG or as PNG for apps that can’t render SVG, with monochrome marks in the color you pick.',
     details: [
@@ -373,7 +396,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'mcp',
     name: 'MCP server',
     icon: 'simple-icons:modelcontextprotocol',
-    group: 'data',
+    group: 'apps',
     description:
       'Let an AI assistant such as Claude, Cursor or VS Code look up airlines and fetch their marks, as SVG source for your code or as images it can see. A remote server over Streamable HTTP, with no key and nothing to install.',
     details: [
@@ -495,7 +518,6 @@ export const ecosystem: EcosystemEntry[] = [
       code: 'https://soaringsymbols.org/mcp',
     },
   },
-  ...FRAMEWORKS.map(frameworkPackage),
   {
     id: 'raycast',
     name: 'Raycast extension',
@@ -513,7 +535,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'figma',
     name: 'Figma plugin',
     icon: 'simple-icons:figma',
-    group: 'apps',
+    group: 'design',
     description:
       'Click or drag marks onto the canvas in Figma or FigJam as editable vector layers, with monochrome marks in any color.',
     status: 'In review',
@@ -544,7 +566,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'framer',
     name: 'Framer plugin',
     icon: 'simple-icons:framer',
-    group: 'apps',
+    group: 'design',
     description:
       'Click or drag marks onto the Framer canvas as SVG layers, with monochrome marks in any color or the airline’s own.',
     link: {
@@ -557,7 +579,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'webflow',
     name: 'Webflow app',
     icon: 'simple-icons:webflow',
-    group: 'apps',
+    group: 'design',
     description:
       'Select an element in the Designer and click a mark: it goes in as an image, uploaded to the site’s assets with alt text. Not on the Webflow Marketplace, whose review asks for a demo video on Loom or YouTube: add it to your workspace as a private app, or offer a video in an issue on GitHub to help bring it there.',
     install: {
@@ -590,7 +612,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'miro',
     name: 'Miro app',
     icon: 'simple-icons:miro',
-    group: 'apps',
+    group: 'design',
     description:
       'Click a mark to add it to the middle of your view, or drag it where it goes on the board. Not on the Miro Marketplace yet, which lists apps once many teams use them: install it from its link.',
     link: {
@@ -603,7 +625,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'drawio',
     name: 'draw.io libraries',
     icon: 'simple-icons:diagramsdotnet',
-    group: 'apps',
+    group: 'design',
     description:
       'Open every mark as a shape library in draw.io (diagrams.net), find an airline in its shape search, and recolor the monochrome marks for light and dark diagrams.',
     link: { label: 'Open in draw.io', to: drawioUrl(DRAWIO_COLOR) },
@@ -725,8 +747,8 @@ export const ecosystem: EcosystemEntry[] = [
 ]
 
 // One group's entries in the order the pages show them (see
-// ecosystemGroups): files and APIs as listed above, simplest first; packages
-// as listed; apps by name, easy to scan in a long list
+// ecosystemGroups): code as listed above, the packages before the files and
+// APIs, simplest first; design tools and apps by name, easy to scan
 export function ecosystemEntries(group: EcosystemGroup) {
   const entries = ecosystem.filter((entry) => entry.group === group)
   if (!ecosystemGroups.find((g) => g.id === group)?.sortByName) return entries

@@ -18,7 +18,7 @@
 // CHANGELOG.md (useRaycastChangelog), which replaces its updates here once
 // read; its entries below stay as the fallback.
 import { ecosystem } from './ecosystem'
-import { PACKAGES_ICON } from '~/utils/usage'
+import { PACKAGES_BETA, PACKAGES_ICON } from '~/utils/usage'
 
 interface EcosystemChange {
   date: string
@@ -153,7 +153,7 @@ const apps = new Map([
     {
       name: 'Framework packages',
       icon: PACKAGES_ICON,
-      to: '/ecosystem#packages',
+      to: '/ecosystem#react',
     },
   ],
   ...ecosystem.map(
@@ -207,18 +207,12 @@ const upcoming: EcosystemLog[] = ecosystem
     updates: [],
   }))
 
-const betas = new Set(
-  ecosystem.filter((entry) => entry.status === 'Beta').map((e) => e.group),
-)
-
 export const ecosystemLogs: EcosystemLog[] = [
   ...upcoming,
   ...[...logs.values()]
     .map((log) =>
       // The framework packages are in beta together
-      log.id === 'packages' && betas.has('packages')
-        ? { ...log, status: 'Beta' }
-        : log,
+      log.id === 'packages' && PACKAGES_BETA ? { ...log, status: 'Beta' } : log,
     )
     .reverse(),
 ]

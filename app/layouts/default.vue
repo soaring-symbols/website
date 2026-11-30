@@ -222,12 +222,12 @@ const under = (...paths) =>
   paths.some((p) => route.path === p || route.path.startsWith(`${p}/`))
 
 // Whether the current page is the given section of a page, e.g.
-// /ecosystem#data. The router matches links without their hash, so two
+// /ecosystem#code. The router matches links without their hash, so two
 // sections of one page would both be lit otherwise
 const at = (path, hash) => route.path === path && route.hash === hash
 
 // Browse opens the two halves of the collection, airlines and alliances, and
-// Ecosystem its two groups (on phones; the header lists every entry, from
+// Ecosystem its three groups (on phones; the header lists every entry, from
 // ecosystemMenu); each stays lit on any page below it
 const nav = computed(() => [
   {
@@ -262,17 +262,24 @@ const nav = computed(() => [
     active: under('/ecosystem'),
     children: [
       {
-        label: 'Files and APIs',
-        description: 'CDN links and a JSON and image API.',
-        to: '/ecosystem#data',
+        label: 'In your code',
+        description: 'The npm package, components, CDNs and the API.',
+        to: '/ecosystem#code',
         icon: 'solar:code-square-linear',
-        active: at('/ecosystem', '#data'),
+        active: at('/ecosystem', '#code'),
       },
       {
-        label: 'Apps and plugins',
-        description: 'Raycast, Figma and more.',
+        label: 'In your designs',
+        description: 'Figma, Framer, Webflow, Miro and draw.io.',
+        to: '/ecosystem#design',
+        icon: 'solar:pen-new-square-linear',
+        active: at('/ecosystem', '#design'),
+      },
+      {
+        label: 'In your apps and AI tools',
+        description: 'The MCP server, Raycast and more.',
         to: '/ecosystem#apps',
-        icon: 'solar:widget-add-linear',
+        icon: 'solar:widget-2-linear',
         active: at('/ecosystem', '#apps'),
       },
     ],

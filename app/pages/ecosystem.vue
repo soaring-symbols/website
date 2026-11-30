@@ -62,7 +62,7 @@ import { ecosystemEntries, ecosystemGroups } from '~/data/ecosystem'
 const meta = {
   title: 'Ecosystem',
   description:
-    'Beyond the npm package, the same marks and airline data come as files on a CDN, a JSON and image API, and apps and plugins for the tools you already use.',
+    'The marks and airline data wherever you use them: in your code, in your design tools, and in apps and AI tools that look an airline up for you.',
 }
 
 useSeoMeta({
