@@ -1,11 +1,11 @@
 <template>
   <!-- How to install or use one entry of ~/data/ecosystem, in the body of
        the slideover its card opens (the header names it): the install steps,
-       the line to copy, the examples, then every path and option, stacked to
-       fit the panel -->
+       the files, the line to copy, the examples, then every path and
+       option, stacked to fit the panel -->
   <div class="flex flex-col gap-6">
     <!-- What the install needs, then each step numbered, its commands in a
-         block of the departure board with a copy button, and the full guide
+         block of code with a copy button, and the full guide
          under them -->
     <div v-if="entry.install" class="flex flex-col gap-5 text-sm">
       <p v-if="entry.install.intro" class="text-toned">
@@ -26,7 +26,7 @@
             <p class="text-highlighted">{{ step.text }}</p>
             <div
               v-if="step.code"
-              class="flex items-start gap-3 rounded-lg bg-board py-3 ps-4 pe-2 text-flap-ink"
+              class="flex items-start gap-3 rounded-lg bg-code py-3 ps-4 pe-2 text-code-ink"
             >
               <pre
                 class="min-w-0 flex-1 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"
@@ -40,7 +40,7 @@
                 :aria-label="copied === step.code ? 'Copied' : 'Copy commands'"
                 variant="ghost"
                 size="sm"
-                class="shrink-0 text-flap-ink hover:bg-white/10"
+                class="shrink-0 text-code-ink hover:bg-code-ink/10"
                 @click="copy(step.code)"
               />
             </div>
@@ -56,25 +56,68 @@
         <UIcon name="solar:arrow-right-up-linear" class="size-4" />
       </ULink>
     </div>
-    <!-- The snippet, its copy button inside the box at the end of the
-         line -->
+    <!-- Each file on a row, what it holds under its name, and a button
+         opening each version of it -->
+    <ul
+      v-if="entry.files?.length"
+      class="divide-y divide-default rounded-lg border border-default text-sm"
+    >
+      <li
+        v-for="file in entry.files"
+        :key="file.name"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3"
+      >
+        <div class="min-w-0">
+          <p class="font-semibold text-highlighted">{{ file.name }}</p>
+          <p class="text-muted">{{ file.text }}</p>
+        </div>
+        <div class="flex gap-2">
+          <UButton
+            v-for="link in file.links"
+            :key="link.label"
+            :to="link.to"
+            target="_blank"
+            :label="link.label"
+            :aria-label="`Open ${file.name} (${link.label}) in a new tab`"
+            trailing-icon="solar:arrow-right-up-linear"
+            color="neutral"
+            variant="outline"
+            size="sm"
+          />
+        </div>
+      </li>
+    </ul>
+    <!-- The snippet in a block like every other block of code, with its
+         label above it and its copy button at the end of the line -->
     <div
       v-if="entry.snippet"
-      class="flex w-full items-center rounded-md border border-accented bg-elevated"
+      class="flex flex-col gap-1.5 rounded-xl bg-code py-4 ps-5 pe-3 text-code-ink"
     >
-      <code
-        class="min-w-0 flex-1 overflow-x-auto px-3 py-2 font-mono text-xs whitespace-nowrap text-highlighted"
-        >{{ entry.snippet.code }}</code
-      >
-      <UButton
-        :icon="copied ? 'solar:check-linear' : 'solar:copy-linear'"
-        :aria-label="copied ? 'Copied' : entry.snippet.label"
-        color="neutral"
-        variant="ghost"
-        size="sm"
-        class="me-1 shrink-0"
-        @click="copy(entry.snippet.code)"
-      />
+      <p class="text-xs font-semibold text-code-ink/55">
+        {{ entry.snippet.label }}
+      </p>
+      <div class="flex items-start gap-3">
+        <code
+          class="min-w-0 flex-1 font-mono text-[0.8125rem] leading-relaxed [overflow-wrap:anywhere]"
+          >{{ entry.snippet.code }}</code
+        >
+        <UButton
+          :icon="
+            copied === entry.snippet.code
+              ? 'solar:check-linear'
+              : 'solar:copy-linear'
+          "
+          :aria-label="
+            copied === entry.snippet.code
+              ? 'Copied'
+              : `Copy ${entry.snippet.label.toLowerCase()}`
+          "
+          variant="ghost"
+          size="sm"
+          class="-mt-1 shrink-0 text-code-ink hover:bg-code-ink/10"
+          @click="copy(entry.snippet.code)"
+        />
+      </div>
     </div>
 
     <UsageTabs v-if="entry.examples?.length" :tabs="entry.examples" />

@@ -45,10 +45,13 @@ export interface EcosystemEntry {
   // users can report a problem or fix one; shown as a GitHub button beside
   // the link
   source?: string
-  // One line, such as a URL
+  // One line, such as a URL, with a label above it saying what it is
   snippet?: { label: string; code: string }
   // How to install an app with no store page to install it from yet
   install?: EcosystemInstall
+  // Files opened one at a time, such as each draw.io library: a row each,
+  // with a button for each version of it
+  files?: EcosystemFile[]
   status?: 'In development' | 'In review' | 'Beta'
 }
 
@@ -74,6 +77,13 @@ export interface EcosystemInstall {
   intro?: string
   steps: { text: string; code?: string }[]
   link: { label: string; to: string }
+}
+
+// One file, what it holds, and a link for each version of it
+export interface EcosystemFile {
+  name: string
+  text: string
+  links: { label: string; to: string }[]
 }
 
 export type EcosystemGroup = 'data' | 'packages' | 'apps'
@@ -200,6 +210,23 @@ function frameworkPackage({
   }
 }
 
+// The draw.io libraries, each also as a -mono file: the card opens the
+// color ones together, its slideover each on its own
+const DRAWIO_LIBRARIES = [
+  { file: 'icons', name: 'Airline Icons', text: 'Every airline’s icon' },
+  {
+    file: 'logos',
+    name: 'Airline Logos',
+    text: 'Every airline’s logo, and stacked logo where it has one',
+  },
+  { file: 'tails', name: 'Airline Tails', text: 'Every tail' },
+  { file: 'alliances', name: 'Alliances', text: 'The alliance marks' },
+]
+const DRAWIO_COLOR = DRAWIO_LIBRARIES.map((library) => library.file)
+// Where they are on jsDelivr, from the release line of
+// @soaring-symbols/drawio, which shares the package's version
+const DRAWIO_DIST = `https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@${RELEASE_LINE}/dist/`
+
 export const ecosystem: EcosystemEntry[] = [
   {
     id: 'jsdelivr',
@@ -231,7 +258,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
     ],
     snippet: {
-      label: 'Copy URL',
+      label: 'An airline’s logo, by its slug',
       code: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/<slug>/logo.svg',
     },
   },
@@ -257,7 +284,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
     ],
     snippet: {
-      label: 'Copy URL',
+      label: 'An airline’s logo, by its slug',
       code: 'https://unpkg.com/soaring-symbols/dist/airlines/<slug>/logo.svg',
     },
   },
@@ -295,7 +322,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
     ],
     snippet: {
-      label: 'Copy URL',
+      label: 'Vietnam Airlines, by its IATA code',
       code: 'https://soaringsymbols.org/api/airlines/VN',
     },
   },
@@ -333,7 +360,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
     ],
     snippet: {
-      label: 'Copy URL',
+      label: 'Vietnam Airlines’ mono icon, in white, as a 128 px PNG',
       code: 'https://soaringsymbols.org/api/airlines/VN/icon-mono.png?color=fff&size=128',
     },
   },
@@ -459,7 +486,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
     ],
     snippet: {
-      label: 'Copy URL',
+      label: 'The server’s URL',
       code: 'https://soaringsymbols.org/mcp',
     },
   },
@@ -574,7 +601,41 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'apps',
     description:
       'Open every mark as a shape library in draw.io (diagrams.net), find an airline in its shape search, and recolor the monochrome marks for light and dark diagrams.',
-    link: { label: 'Open in draw.io', to: drawioUrl() },
+    link: { label: 'Open in draw.io', to: drawioUrl(DRAWIO_COLOR) },
+    files: DRAWIO_LIBRARIES.map((library) => ({
+      name: library.name,
+      text: library.text,
+      links: [
+        { label: 'Color', to: drawioUrl([library.file]) },
+        { label: 'Mono', to: drawioUrl([`${library.file}-mono`]) },
+      ],
+    })),
+    examples: [
+      {
+        id: 'url',
+        label: 'Library URL',
+        items: [
+          {
+            label: 'Airline Icons, for File > Open Library from > URL',
+            code: `${DRAWIO_DIST}icons.xml`,
+          },
+        ],
+      },
+    ],
+    details: [
+      {
+        term: 'URL',
+        text: 'Swap icons for logos, tails or alliances, and add -mono for a mono library (icons-mono.xml). For draw.io desktop, download the file and open it with File > Open Library.',
+      },
+      {
+        term: 'Shape search',
+        text: 'Finds an airline by its name, code or former name.',
+      },
+      {
+        term: 'Mono',
+        text: 'Change Fill in the Style panel to paint a mark any color.',
+      },
+    ],
     source:
       'https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/drawio',
   },
@@ -676,13 +737,9 @@ function haCard(logo: string[]) {
   ].join('\n')
 }
 
-// app.diagrams.net with the four color libraries open, from the release line
-// of @soaring-symbols/drawio, which shares the package's version
-function drawioUrl() {
-  const libraries = ['icons', 'logos', 'tails', 'alliances'].map(
-    (name) =>
-      `Uhttps://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@${RELEASE_LINE}/dist/${name}.xml`,
-  )
+// app.diagrams.net with these libraries open
+function drawioUrl(files: string[]) {
+  const libraries = files.map((file) => `U${DRAWIO_DIST}${file}.xml`)
 
   return `https://app.diagrams.net/?clibs=${libraries.join(';')}`
 }

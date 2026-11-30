@@ -101,9 +101,11 @@ const props = defineProps({
 
 defineEmits(['open'])
 
-// How to use it, beyond the feature: a line to copy, details or examples
+// How to use it, beyond the feature: files, a line to copy, details or
+// examples
 const hasMore = computed(
   () =>
+    !!props.entry.files?.length ||
     !!props.entry.snippet ||
     !!props.entry.details?.length ||
     !!props.entry.examples?.length,
