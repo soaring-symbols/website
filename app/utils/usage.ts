@@ -53,3 +53,125 @@ export function usageCssTab(
     ].filter((item) => !!item),
   }
 }
+
+// Where each usage tab's rest is, linked under its lines: the package's API
+// reference, a framework package's README, the ecosystem page's entry
+const REPO = 'https://github.com/soaring-symbols/soaring-symbols/blob/main'
+export const USAGE_LINKS = {
+  npm: { label: 'The full reference in API.md', to: `${REPO}/API.md` },
+  cdn: { label: 'More on the ecosystem page', to: '/ecosystem#jsdelivr' },
+  api: { label: 'More on the ecosystem page', to: '/ecosystem#json-api' },
+}
+
+export function packageReadmeLink(id: string, label: string) {
+  return {
+    label: `More in the ${label} README`,
+    to: `${REPO}/packages/${id}/README.md`,
+  }
+}
+
+// The framework packages and how each writes a component in sample code:
+// `attr` a number prop (Vue binds it), `file` the imports and markup as a
+// component file
+export const FRAMEWORKS = [
+  {
+    id: 'react',
+    label: 'React',
+    attr: (name: string, n: number) => `${name}={${n}}`,
+    file: (imports: string, markup: string[]) =>
+      `${imports}\n\n${markup.join('\n')}`,
+  },
+  {
+    id: 'vue',
+    label: 'Vue',
+    attr: (name: string, n: number) => `:${name}="${n}"`,
+    file: (imports: string, markup: string[]) =>
+      `<script setup>\n${imports}\n</script>\n\n<template>\n${markup.map((line) => `  ${line}`).join('\n')}\n</template>`,
+  },
+  {
+    id: 'svelte',
+    label: 'Svelte',
+    attr: (name: string, n: number) => `${name}={${n}}`,
+    file: (imports: string, markup: string[]) =>
+      `<script>\n  ${imports}\n</script>\n\n${markup.join('\n')}`,
+  },
+]
+
+// The packages are in beta, on npm's beta dist-tag: their install lines
+// name it, and the usage blocks and the ecosystem page say so. Set it to
+// false once they're stable (the checklist in docs/RELEASING.md of
+// soaring-symbols).
+export const PACKAGES_BETA = true
+
+export const PACKAGES_STATUS = PACKAGES_BETA
+  ? 'In beta: props may still change'
+  : ''
+
+// What to install for a package: its beta while in beta
+export const packageInstall = (pkg: string) =>
+  `npm install ${pkg}${PACKAGES_BETA ? '@beta' : ''}`
+
+// The framework packages' icon, wherever they are named together
+export const PACKAGES_ICON = 'solar:widget-4-bold'
+
+// The usage blocks' line on the framework packages, the same on airline and
+// alliance pages but for what finds the entry
+export function packagesFeature(findsBy: string) {
+  return [
+    `A component that ${findsBy} and shows the mark you pick, with the data in your bundle and none of the SVGs.`,
+    PACKAGES_STATUS && `${PACKAGES_STATUS}.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
+// The React, Vue and Svelte tabs: one component from the framework
+// packages for the mark the other tabs show. `key` is what finds it (a code
+// or slug), `type` its first mark; `dark` adds the dark-background line when
+// there's a file for dark backgrounds, `older` a line for its oldest mark.
+export function usageComponentTabs(
+  component: 'AirlineLogo' | 'AllianceLogo',
+  key: string,
+  type: string,
+  options: { dark?: boolean; older?: { type: string; since: number } } = {},
+) {
+  const prop = component === 'AirlineLogo' ? 'airline' : 'alliance'
+  // The default type, icon, goes without saying
+  const typeAttrs = (t: string) => (t === 'icon' ? [] : [`type="${t}"`])
+  const tag = (attrs: string[]) =>
+    `<${component} ${[`${prop}="${key}"`, ...attrs].join(' ')} />`
+
+  return FRAMEWORKS.map(({ id, label, attr, file }) => {
+    const pkg = `@soaring-symbols/${id}`
+
+    return {
+      id,
+      label,
+      items: [
+        {
+          label: 'Install',
+          code: packageInstall(pkg),
+          result: PACKAGES_STATUS ? `// ${PACKAGES_STATUS}` : undefined,
+        },
+        {
+          label: 'Use',
+          code: file(`import { ${component} } from '${pkg}'`, [
+            tag([...typeAttrs(type), attr('size', 48)]),
+          ]),
+        },
+        options.dark && {
+          label: 'On a dark background',
+          code: tag([...typeAttrs(type), 'variant="dark"']),
+        },
+        options.older && {
+          label: `An older ${options.older.type}`,
+          code: tag([
+            ...typeAttrs(options.older.type),
+            attr('since', options.older.since),
+          ]),
+        },
+      ].filter((item) => !!item),
+      link: packageReadmeLink(id, label),
+    }
+  })
+}

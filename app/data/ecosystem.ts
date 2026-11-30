@@ -1,4 +1,10 @@
 import { version } from 'soaring-symbols/package.json'
+import {
+  FRAMEWORKS,
+  PACKAGES_BETA,
+  packageInstall,
+  packageReadmeLink,
+} from '~/utils/usage'
 
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
@@ -7,15 +13,16 @@ const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 
 // Places outside the npm package where the marks can be used, from raw
 // files and data to apps built on them. A shipped entry offers a link, a
-// one-line snippet to copy, or both; one that hasn't shipped yet carries a
-// status (still being built, or waiting for a store's review) and links to
-// its source until its store page is public.
+// one-line snippet to copy, or both; one that hasn't shipped yet, or not
+// as stable, carries a status (still being built, waiting for a store's
+// review, or out as a beta) and links to its source until its store page is
+// public.
 //
 // The homepage shows each entry as a small tile linking to /ecosystem#<id>.
-// The ecosystem page gives every entry, in either group, the same row: its
-// name and main action on one line, its description under it, then its
-// snippet, details and examples, if any. A new entry only fills in these
-// fields; the page lays it out.
+// The ecosystem page gives every entry, in any group, the same card in a
+// grid: its name, description and buttons, with its snippet, examples and
+// details, if any, in a slideover its How to use button opens. A new
+// entry only fills in these fields; the page lays it out.
 export interface EcosystemEntry {
   id: string
   name: string
@@ -39,7 +46,7 @@ export interface EcosystemEntry {
   source?: string
   // One line, such as a URL
   snippet?: { label: string; code: string }
-  status?: 'In development' | 'In review'
+  status?: 'In development' | 'In review' | 'Beta'
 }
 
 export interface EcosystemDetail {
@@ -47,14 +54,16 @@ export interface EcosystemDetail {
   text: string
 }
 
-// One tab of examples: each item a block of code with a label above it
+// One tab of examples: each item a block of code with a label above it, and
+// a link under them to the rest, such as a package's README
 export interface EcosystemExample {
   id: string
   label: string
   items: { label: string; code: string }[]
+  link?: { label: string; to: string }
 }
 
-export type EcosystemGroup = 'data' | 'apps'
+export type EcosystemGroup = 'data' | 'packages' | 'apps'
 
 // Each group lists its entries in the order written below, or by name,
 // so a long list needs no place picked for each new entry
@@ -71,6 +80,12 @@ export const ecosystemGroups: {
       'Load the marks and airline data over the web, from any language or app, with no key and nothing to install.',
   },
   {
+    id: 'packages',
+    title: 'Framework packages',
+    description:
+      'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and show its mark as an image from jsDelivr, pinned to the release they come with: your bundle gets the airline data but none of the SVGs.',
+  },
+  {
     id: 'apps',
     title: 'Apps and plugins',
     description:
@@ -78,6 +93,99 @@ export const ecosystemGroups: {
     sortByName: true,
   },
 ]
+
+// The props the React, Vue and Svelte packages share
+const PACKAGE_DETAILS: EcosystemDetail[] = [
+  {
+    term: 'airline, alliance',
+    text: 'An IATA or ICAO code, slug or name, current or former, or another name it goes by; an alliance by name or slug.',
+  },
+  {
+    term: 'type',
+    text: 'icon (the default), logo, logo-stacked or tail.',
+  },
+  {
+    term: 'variant',
+    text: 'The file to show: color (the default), mono, or dark for dark backgrounds. Which suits the background behind the mark is yours to pick.',
+  },
+  {
+    term: 'since',
+    text: 'An older logo, by the year it came in.',
+  },
+  {
+    term: 'color',
+    text: 'Paints a mono mark in any CSS color, currentColor for the text’s.',
+  },
+  {
+    term: 'fallback',
+    text: 'Shown when the airline or the mark doesn’t exist, instead of a broken image.',
+  },
+  {
+    term: 'size, baseUrl',
+    text: 'Its size, and files served from your own site or another CDN: the README, linked under the examples, has every prop.',
+  },
+]
+
+// The ecosystem entry of a framework package, its sample in that
+// framework's syntax
+const FRAMEWORK_ICONS: Record<string, string> = {
+  react: 'simple-icons:react',
+  vue: 'simple-icons:vuedotjs',
+  svelte: 'simple-icons:svelte',
+}
+
+// What sets each package apart; what they share is the group's description
+const FRAMEWORK_DESCRIPTIONS: Record<string, string> = {
+  react:
+    'For React 18 or later, rendered on the server as in the browser, so it works in Next.js and Remix too.',
+  vue: 'For Vue 3.3 or later, rendered on the server as in the browser, so it works in Nuxt too, which can serve the marks from the package itself.',
+  svelte:
+    'For Svelte 5 or later, rendered on the server as in the browser, so it works in SvelteKit too.',
+}
+
+function frameworkPackage({
+  id,
+  label,
+  attr,
+  file,
+}: (typeof FRAMEWORKS)[number]): EcosystemEntry {
+  const pkg = `@soaring-symbols/${id}`
+
+  return {
+    id,
+    name: label,
+    icon: FRAMEWORK_ICONS[id]!,
+    group: 'packages',
+    description: FRAMEWORK_DESCRIPTIONS[id]!,
+    status: PACKAGES_BETA ? 'Beta' : undefined,
+    details: PACKAGE_DETAILS,
+    examples: [
+      {
+        id: 'usage',
+        label: 'Usage',
+        items: [
+          { label: 'Install', code: packageInstall(pkg) },
+          {
+            label: 'Use',
+            code: file(`import { AirlineLogo, AllianceLogo } from '${pkg}'`, [
+              '<AirlineLogo airline="VN" />',
+              `<AirlineLogo airline="vietnam-airlines" type="logo" ${attr('size', 64)} />`,
+              '<AllianceLogo alliance="SkyTeam" />',
+            ]),
+          },
+          {
+            // Sun PhuQuoc Airways' first logo, used from 2025 until its 2026 one
+            label: 'An older logo, by the year it came in',
+            code: `<AirlineLogo airline="9G" type="logo" ${attr('since', 2025)} />`,
+          },
+        ],
+        link: packageReadmeLink(id, label),
+      },
+    ],
+    link: { label: 'View on npm', to: `https://www.npmjs.com/package/${pkg}` },
+    source: `https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/${id}`,
+  }
+}
 
 export const ecosystem: EcosystemEntry[] = [
   {
@@ -308,6 +416,7 @@ export const ecosystem: EcosystemEntry[] = [
       code: 'https://soaringsymbols.org/mcp',
     },
   },
+  ...FRAMEWORKS.map(frameworkPackage),
   {
     id: 'raycast',
     name: 'Raycast extension',
@@ -316,7 +425,7 @@ export const ecosystem: EcosystemEntry[] = [
     description:
       'From your launcher: see an airline’s codes, hubs and history, and grab its SVGs. Also runs in Vicinae, SuperCmd and Tinycast, which run Raycast extensions.',
     link: {
-      label: 'Open in Raycast Store',
+      label: 'Open in Raycast',
       to: 'https://www.raycast.com/anhthang/soaring-symbols',
     },
     source: 'https://github.com/soaring-symbols/raycast',
@@ -342,7 +451,7 @@ export const ecosystem: EcosystemEntry[] = [
     description:
       'Click or drag marks onto the Framer canvas as SVG layers, with monochrome marks in any color or the airline’s own.',
     link: {
-      label: 'Open in Framer Marketplace',
+      label: 'Open in Framer',
       to: 'https://www.framer.com/marketplace/plugins/soaring-symbols/',
     },
     source: 'https://github.com/soaring-symbols/framer',
@@ -354,20 +463,6 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'apps',
     description:
       'Select an element in the Designer and click a mark: it goes in as an image, uploaded to the site’s assets with alt text. Not on the Webflow Marketplace, whose review asks for a demo video on Loom or YouTube: add it to your workspace as a private app, or offer a video in an issue on GitHub to help bring it there.',
-    details: [
-      {
-        term: 'npm run bundle',
-        text: 'Builds bundle.zip from the repository, with Node 22.18 or newer.',
-      },
-      {
-        term: 'Apps & Integrations → Develop',
-        text: 'In your workspace settings, create an app with the Designer Extension building block, upload bundle.zip as an extension version and install the app on a site.',
-      },
-      {
-        term: 'Apps panel → Launch App',
-        text: 'In the Designer, select an element, then click a mark in the panel to insert it.',
-      },
-    ],
     link: {
       label: 'Setup on GitHub',
       to: 'https://github.com/soaring-symbols/webflow#add-it-to-your-workspace',
@@ -466,8 +561,8 @@ export const ecosystem: EcosystemEntry[] = [
 ]
 
 // One group's entries in the order the pages show them (see
-// ecosystemGroups): files and APIs as listed above, simplest first; apps by
-// name, easy to scan in a long list
+// ecosystemGroups): files and APIs as listed above, simplest first; packages
+// as listed; apps by name, easy to scan in a long list
 export function ecosystemEntries(group: EcosystemGroup) {
   const entries = ecosystem.filter((entry) => entry.group === group)
   if (!ecosystemGroups.find((g) => g.id === group)?.sortByName) return entries

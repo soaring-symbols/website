@@ -18,10 +18,10 @@
       <MarkFileRows :entry="airline" />
     </UPageSection>
 
-    <!-- The same marks and data in code: package, CDN and API -->
+    <!-- The same marks and data in code: package, components, CDN and API -->
     <UPageSection
       title="In your project"
-      :description="`Use ${airline.name}’s marks and data in your own code, three ways. None needs a key or an account.`"
+      :description="`Use ${airline.name}’s marks and data in your own code. None of it needs a key or an account.`"
       orientation="horizontal"
       :features="usageFeatures"
       :links="[
@@ -158,6 +158,11 @@ const usageFeatures = [
     description:
       'Every SVG with the airline’s data, typed, for Node and the browser. Look it up by code or name and get file paths to bundle.',
     icon: 'simple-icons:npm',
+  },
+  {
+    title: 'React, Vue and Svelte',
+    description: packagesFeature('finds the airline by code or name'),
+    icon: PACKAGES_ICON,
   },
   {
     title: 'CDN',

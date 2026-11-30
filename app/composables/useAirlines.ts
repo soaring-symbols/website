@@ -87,8 +87,8 @@ export function hasAsset(
   return Boolean(suffix ? asset?.[suffix] : asset?.color)
 }
 
-// The tile class a mark needs behind <MarkImg>: dark in dark mode when the
-// package ships its -dark.svg, the light tile otherwise
+// The tile class a mark needs behind its <ThemedMark>: dark in dark mode
+// when the package ships its -dark.svg, the light tile otherwise
 export function darkTile(
   entry: MarkEntry,
   variant: string,

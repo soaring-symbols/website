@@ -1,6 +1,7 @@
 <template>
-  <!-- Ways to use one airline's marks and data in code: the npm package, a
-       CDN link and the site's API, each line ready to copy -->
+  <!-- Ways to use one airline's marks and data in code: the npm package,
+       the React, Vue and Svelte components, a CDN link and the site's API,
+       each line ready to copy -->
   <UsageTabs :tabs="tabs" />
 </template>
 
@@ -61,7 +62,12 @@ const tabs = computed(() => {
           result: `// '${packagePath(airline, olderVariant, older)}'`,
         },
       ].filter(Boolean),
+      link: USAGE_LINKS.npm,
     },
+    ...usageComponentTabs('AirlineLogo', key.value, variant, {
+      dark: hasAsset(airline, `${variant}-dark`),
+      older: olderVariant && { type: olderVariant, since: older.since },
+    }),
     {
       id: 'cdn',
       label: 'CDN',
@@ -76,6 +82,7 @@ const tabs = computed(() => {
           code: `<img src="${cdnUrl(airline, variant)}" alt="${airline.name} ${variant}" height="48">`,
         },
       ],
+      link: USAGE_LINKS.cdn,
     },
     usageCssTab(
       `${airline.slug}-${variant}`,
@@ -118,6 +125,7 @@ const tabs = computed(() => {
           code: `${api}/${mono}.svg?color=${brand}`,
         },
       ].filter(Boolean),
+      link: USAGE_LINKS.api,
     },
   ]
 })

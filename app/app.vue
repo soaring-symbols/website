@@ -32,6 +32,8 @@ useHead({
     // From exports/web in soaring-symbols/brand, like the manifest's icons
     { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     { rel: 'manifest', href: '/manifest.webmanifest' },
+    // The marks load from jsDelivr
+    { rel: 'preconnect', href: 'https://cdn.jsdelivr.net' },
     { rel: 'canonical', href: canonical },
   ],
 })

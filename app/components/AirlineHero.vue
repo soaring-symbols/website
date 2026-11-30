@@ -21,10 +21,14 @@
           :class="darkTile(airline, 'logo')"
           :style="{ backgroundImage: logoTint }"
         >
-          <MarkImg
-            :entry="airline"
-            variant="logo"
+          <!-- Named, though the h1 beside it says the same: image search
+               reads the alt to tie the airline's main logo to its name -->
+          <ThemedMark
+            :airline="airline"
+            type="logo"
             :alt="`${airline.name} logo`"
+            loading="eager"
+            class="size-full object-contain"
           />
         </div>
 
@@ -85,7 +89,7 @@
                 :to="`/alliances/${alliance.slug}`"
                 :class="[chipClass, 'transition-colors hover:bg-accented']"
               >
-                <AllianceMark :alliance="alliance" decorative class="size-4" />
+                <AllianceMark :alliance="alliance" class="size-4" />
                 <span class="cap-center">{{ alliance.name }}</span>
               </ULink>
             </li>

@@ -132,10 +132,10 @@
                 :class="darkTile(airline, firstVariant(airline) ?? 'logo')"
                 :style="{ backgroundImage: brandTint(airline) }"
               >
-                <MarkImg
-                  :entry="airline"
-                  :variant="firstVariant(airline) ?? 'logo'"
-                  loading="lazy"
+                <ThemedMark
+                  :airline="airline"
+                  :type="firstVariant(airline) ?? 'logo'"
+                  class="size-full object-contain"
                 />
               </span>
               <span class="min-w-0">
@@ -283,6 +283,11 @@ const usageFeatures = [
     description:
       'The alliance’s data and marks, typed, for Node and the browser. Look it up by name or slug and get file paths to bundle.',
     icon: 'simple-icons:npm',
+  },
+  allianceMark(alliance) && {
+    title: 'React, Vue and Svelte',
+    description: packagesFeature('finds the alliance by name'),
+    icon: PACKAGES_ICON,
   },
   allianceMark(alliance) && {
     title: 'CDN',

@@ -10,10 +10,11 @@
         :class="darkTile(airline, 'logo')"
         :style="{ backgroundImage: tint }"
       >
-        <MarkImg
-          :entry="airline"
-          variant="logo"
-          :alt="`${airline.name} logo`"
+        <ThemedMark
+          :airline="airline"
+          type="logo"
+          loading="eager"
+          class="size-full object-contain"
         />
       </div>
 
@@ -45,10 +46,11 @@
             :class="darkTile(airline, 'icon')"
             :style="{ backgroundImage: tint }"
           >
-            <MarkImg
-              :entry="airline"
-              variant="icon"
-              :alt="`${airline.name} icon`"
+            <ThemedMark
+              :airline="airline"
+              type="icon"
+              loading="eager"
+              class="size-full object-contain"
             />
           </div>
         </div>

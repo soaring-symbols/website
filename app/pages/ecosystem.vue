@@ -14,24 +14,45 @@
       ]"
     />
 
-    <EcosystemIndex :groups="groups" class="mt-8" />
-
+    <!-- Each group's entries as a grid of cards, three to a row on wide
+         screens -->
     <UPageSection
       v-for="group in groups"
       :id="group.id"
       :key="group.id"
       :title="group.title"
       :description="group.description"
-      :ui="{ container: 'px-0 sm:px-0 lg:px-0 py-12 sm:py-16 lg:py-16' }"
+      :ui="{
+        container: 'px-0 sm:px-0 lg:px-0 py-12 sm:py-16 lg:py-16',
+        // Over the theme's one column: cards hold no long lines
+        features: 'gap-4 sm:grid-cols-2 lg:grid-cols-3',
+      }"
     >
-      <ul class="divide-y divide-default">
-        <EcosystemRow
+      <template #features>
+        <EcosystemFeature
           v-for="entry in group.entries"
           :key="entry.id"
           :entry="entry"
+          @open="show"
         />
-      </ul>
+      </template>
     </UPageSection>
+
+    <!-- How to use one entry (its snippet, examples and details), opened
+         from its button beside the page -->
+    <USlideover v-model:open="detailOpen" :ui="{ content: 'sm:max-w-2xl' }">
+      <!-- Its pictogram beside the title, in the header the close button
+           shares -->
+      <template #title>
+        <span class="flex items-center gap-3">
+          <EcosystemPictogram v-if="active" :icon="active.icon" />
+          How to use {{ active?.name }}
+        </span>
+      </template>
+      <template #body>
+        <EcosystemDetails v-if="active" :entry="active" />
+      </template>
+    </USlideover>
   </div>
 </template>
 
@@ -57,4 +78,13 @@ const groups = ecosystemGroups.map((group) => ({
   ...group,
   entries: ecosystemEntries(group.id),
 }))
+
+type Entry = (typeof groups)[number]['entries'][number]
+const active = ref<Entry>()
+const detailOpen = ref(false)
+
+function show(entry: Entry) {
+  active.value = entry
+  detailOpen.value = true
+}
 </script>

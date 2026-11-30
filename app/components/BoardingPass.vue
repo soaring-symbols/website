@@ -25,11 +25,11 @@
           :class="darkTile(airline, 'logo')"
           :style="{ backgroundImage: tint }"
         >
-          <MarkImg
-            :entry="airline"
-            variant="logo"
-            :alt="`${airline.name} logo`"
-            img-class="absolute inset-0 size-full object-contain p-5"
+          <ThemedMark
+            :airline="airline"
+            type="logo"
+            class="absolute inset-0 size-full object-contain p-5"
+            loading="eager"
           />
         </div>
 
