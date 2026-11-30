@@ -94,23 +94,28 @@ export const ecosystemGroups: {
   id: EcosystemGroup
   title: string
   description: string
+  // The group's pictogram, beside its name on the homepage
+  icon: string
   sortByName?: boolean
 }[] = [
   {
     id: 'data',
     title: 'Files and APIs',
+    icon: 'solar:cloud-download-linear',
     description:
       'Load the marks and airline data over the web, from any language or app, with no key and nothing to install.',
   },
   {
     id: 'packages',
     title: 'Framework packages',
+    icon: 'solar:box-linear',
     description:
       'AirlineLogo and AllianceLogo components that find an airline by IATA or ICAO code, slug or name and show its mark as an image from jsDelivr, pinned to the release they come with: your bundle gets the airline data but none of the SVGs.',
   },
   {
     id: 'apps',
     title: 'Apps and plugins',
+    icon: 'solar:widget-2-linear',
     description:
       'Find an airline by name or code and use its marks, alliance marks and earlier logos included, without leaving the tools you work in.',
     sortByName: true,

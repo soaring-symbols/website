@@ -200,27 +200,7 @@ getAssetPath('VN', 'logo')
         />
       </template>
 
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        <li v-for="entry in ecosystemTiles" :key="entry.id">
-          <NuxtLink
-            :to="`/ecosystem#${entry.id}`"
-            class="flex h-full items-center gap-3 rounded-lg bg-surface p-4 ring ring-default hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            <UIcon :name="entry.icon" class="size-6 shrink-0 text-primary" />
-            <span class="flex flex-col gap-1">
-              <span class="font-semibold text-highlighted">{{
-                entry.name
-              }}</span>
-              <span
-                v-if="entry.status || entry.author"
-                class="text-xs text-muted"
-              >
-                {{ entry.status ?? 'Community' }}
-              </span>
-            </span>
-          </NuxtLink>
-        </li>
-      </ul>
+      <EcosystemGroups />
     </UPageSection>
 
     <!-- Contributing -->
@@ -257,13 +237,6 @@ getAssetPath('VN', 'logo')
 </template>
 
 <script setup>
-import { ecosystemEntries, ecosystemGroups } from '~/data/ecosystem'
-
-// The ecosystem's tiles, each group in the order the ecosystem page lists it
-const ecosystemTiles = ecosystemGroups.flatMap((group) =>
-  ecosystemEntries(group.id),
-)
-
 const { airlines, stats } = useAirlines()
 
 defineOgImage('Site')
