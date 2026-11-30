@@ -31,7 +31,6 @@
           v-for="entry in featured"
           :key="entry.id"
           :entry="entry"
-          :community="false"
         />
       </template>
     </UPageSection>
@@ -49,19 +48,14 @@
           v-for="entry in others"
           :key="entry.id"
           :entry="entry"
-          :community="false"
         />
       </template>
     </UPageSection>
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { showcase } from '~/data/showcase'
-
-// Where to ask for a project to be listed
-const DISCUSSIONS_URL =
-  'https://github.com/soaring-symbols/soaring-symbols/discussions'
 
 const featured = showcase.filter((entry) => entry.featured)
 const others = showcase.filter((entry) => !entry.featured)

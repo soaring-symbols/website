@@ -7,7 +7,7 @@
     <section
       v-for="group in groups"
       :key="group.id"
-      class="grid gap-4 p-4 sm:p-5 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-6"
+      class="grid gap-4 p-4 sm:p-5 lg:grid-cols-rail lg:gap-6"
       :aria-labelledby="`ecosystem-${group.id}`"
     >
       <NuxtLink
@@ -35,8 +35,11 @@
               >
               <!-- Beta, In review, or Community for one made outside the
                    project -->
-              <span v-if="entry.note" class="truncate text-xs text-muted">
-                {{ entry.note }}
+              <span
+                v-if="entry.status || entry.author"
+                class="truncate text-xs text-muted"
+              >
+                {{ entry.status ?? 'Community' }}
               </span>
             </span>
           </NuxtLink>
@@ -51,9 +54,6 @@ import { ecosystemEntries, ecosystemGroups } from '~/data/ecosystem'
 
 const groups = ecosystemGroups.map((group) => ({
   ...group,
-  entries: ecosystemEntries(group.id).map((entry) => ({
-    ...entry,
-    note: entry.status ?? (entry.author ? 'Community' : undefined),
-  })),
+  entries: ecosystemEntries(group.id),
 }))
 </script>

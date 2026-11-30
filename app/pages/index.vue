@@ -207,7 +207,7 @@ getAssetPath('VN', 'logo')
            panel's above -->
       <div
         id="used-by"
-        class="mt-6 grid gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-6 lg:px-5"
+        class="mt-6 grid gap-8 lg:grid-cols-rail lg:gap-6 lg:px-5"
       >
         <div class="flex flex-col items-start gap-4">
           <div>
@@ -299,10 +299,6 @@ import { showcase } from '~/data/showcase'
 
 // The projects made with the marks that the homepage shows
 const featured = showcase.filter((entry) => entry.featured)
-
-// Where to ask for a project to be listed under Used by
-const DISCUSSIONS_URL =
-  'https://github.com/soaring-symbols/soaring-symbols/discussions'
 
 // A project's site as people would type it
 const hostname = (url) => new URL(url).hostname.replace(/^www\./, '')
