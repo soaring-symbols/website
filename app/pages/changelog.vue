@@ -45,52 +45,135 @@
         <FlightPathIndicator />
       </template>
 
-      <!-- One version per day: a day with one change names its app in the
-           title, a day with more lists them, an app to a line -->
+      <!-- Each app once, by launch: most change rarely after it, and their
+           later releases mostly follow the package's. An app not out yet
+           has no date, so its flaps stay blank -->
       <template v-if="tab === 'ecosystem'">
         <UChangelogVersion
-          v-for="day in days"
-          :id="day.date"
-          :key="day.date"
-          :date="day.date"
+          v-for="log in logs"
+          :id="log.id"
+          :key="log.id"
+          :date="log.launch?.date ?? log.status"
+          :badge="
+            log.status
+              ? {
+                  label: log.status,
+                  color: log.status === 'Beta' ? 'primary' : 'neutral',
+                  variant: 'subtle',
+                }
+              : undefined
+          "
           :ui="{ container: 'max-w-2xl' }"
         >
+          <template #date>
+            <FlapText
+              :text="log.launch ? ticketDate(log.launch.date) : ''"
+              :length="5"
+              class="date-flaps"
+              :class="{ 'opacity-60': !log.launch }"
+            />
+          </template>
+
           <template #title>
             <ULink
-              v-if="day.only"
-              :to="day.only.to"
+              :to="log.to"
               class="inline-flex items-center gap-2 text-highlighted hover:text-primary"
             >
-              <UIcon :name="day.only.icon" class="size-5 shrink-0" />
-              <span class="cap-center">{{ day.only.name }}</span>
+              <UIcon :name="log.icon" class="size-5 shrink-0" />
+              <span class="cap-center">{{ log.name }}</span>
             </ULink>
-            <template v-else>{{ day.title }}</template>
           </template>
 
-          <template v-if="day.only" #description>
-            <CodeText :text="day.only.text" />
+          <template v-if="log.launch" #description>
+            <CodeText :text="log.launch.text" />
           </template>
 
-          <template v-else #body>
-            <ul class="mt-4 flex flex-col gap-3">
-              <li
-                v-for="(change, index) in day.changes"
-                :key="index"
-                class="flex gap-2.5 text-muted"
-              >
-                <UIcon
-                  :name="change.icon"
-                  class="mt-[0.2em] size-4 shrink-0 text-highlighted"
-                />
-                <p>
-                  <ULink
-                    :to="change.to"
-                    class="font-semibold text-highlighted hover:text-primary"
-                    >{{ change.name }}</ULink>:
-                  <CodeText :text="change.text" />
-                </p>
-              </li>
-            </ul>
+          <template v-if="log.updates.length" #body>
+            <UCollapsible
+              v-if="log.updates.length"
+              v-model:open="opened[log.id]"
+              class="mt-4"
+            >
+              <UButton
+                :label="updatesLabel(log)"
+                trailing-icon="solar:alt-arrow-down-linear"
+                color="neutral"
+                variant="link"
+                class="group -mx-2.5 font-semibold"
+                :ui="{
+                  label: 'block',
+                  trailingIcon:
+                    'size-4 transition-transform group-data-[state=open]:rotate-180',
+                }"
+              />
+
+              <template #content>
+                <!-- The website's and its APIs' updates, a line each -->
+                <ol
+                  v-if="!log.source"
+                  class="mt-2 flex flex-col gap-2 border-l-2 border-default pl-5"
+                >
+                  <li
+                    v-for="update in log.updates"
+                    :key="update.date + update.text"
+                    class="grid grid-cols-[3.75rem_1fr] gap-x-3"
+                  >
+                    <time
+                      :datetime="update.date"
+                      :title="longDate(update.date)"
+                      class="text-sm leading-6 text-dimmed tabular-nums"
+                    >
+                      {{ shortDate(update.date) }}
+                    </time>
+                    <p class="text-muted">
+                      <CodeText :text="update.text" />
+                    </p>
+                  </li>
+                </ol>
+
+                <!-- Releases from an app's own changelog, by name -->
+                <ol
+                  v-else
+                  class="mt-3 flex flex-col gap-5 border-l-2 border-default pl-5"
+                >
+                  <li
+                    v-for="update in log.updates"
+                    :key="update.date + update.text"
+                  >
+                    <p class="flex flex-wrap items-baseline gap-x-2">
+                      <span
+                        v-if="update.title"
+                        class="font-semibold text-highlighted"
+                      >
+                        {{ update.title }}
+                      </span>
+                      <time
+                        :datetime="update.date"
+                        class="text-sm text-dimmed tabular-nums"
+                      >
+                        {{ longDate(update.date) }}
+                      </time>
+                    </p>
+                    <ul
+                      class="mt-1.5 flex list-disc flex-col gap-1.5 pl-5 text-muted marker:text-dimmed"
+                    >
+                      <li v-for="(item, i) in update.items" :key="i">
+                        <CodeText :text="item" />
+                      </li>
+                    </ul>
+                  </li>
+                </ol>
+                <ULink
+                  v-if="log.source"
+                  :to="log.source"
+                  target="_blank"
+                  class="mt-4 ml-5 inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-highlighted"
+                >
+                  <UIcon name="simple-icons:github" class="size-4" />
+                  <span class="cap-center">The full changelog on GitHub</span>
+                </ULink>
+              </template>
+            </UCollapsible>
           </template>
         </UChangelogVersion>
       </template>
@@ -118,6 +201,15 @@
             title: 'font-mono',
           }"
         >
+          <!-- The release date as a ticket prints it, 29NOV, on the flaps -->
+          <template #date>
+            <FlapText
+              :text="ticketDate(release.date)"
+              :length="5"
+              class="date-flaps"
+            />
+          </template>
+
           <template #body>
             <!-- GitHub renders and sanitizes the notes -->
             <!-- eslint-disable-next-line vue/no-v-html -->
@@ -146,7 +238,7 @@
 </template>
 
 <script setup>
-import { ecosystemChanges } from '~/data/ecosystem-changelog'
+import { ecosystemLogs } from '~/data/ecosystem-changelog'
 
 const meta = {
   title: 'Changelog',
@@ -183,26 +275,62 @@ const tab = computed({
 // The releases, read again in the browser only once the Package tab shows
 const releases = useReleases(() => tab.value === 'package')
 
-// The changes grouped by day, newest first as the data lists them: a day
-// with one change shows it alone, a day with several is titled with their
-// apps, each named once
-const listFormat = new Intl.ListFormat('en', { type: 'conjunction' })
+// The Raycast extension's releases come from its own changelog, read once
+// the Ecosystem tab shows; until then, or if GitHub doesn't answer, its
+// hand-written entries stand in
+const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
 
-const byDate = new Map()
-for (const change of ecosystemChanges) {
-  if (!byDate.has(change.date)) byDate.set(change.date, [])
-  byDate.get(change.date).push(change)
+const logs = computed(() =>
+  ecosystemLogs.map((log) => {
+    if (log.id !== 'raycast' || !raycastReleases.value?.length) return log
+    return {
+      ...log,
+      source: RAYCAST_CHANGELOG_URL,
+      updates: raycastReleases.value
+        .filter((release) => release.date > log.launch.date)
+        .map((release) => ({
+          title: release.name,
+          date: release.date,
+          items: release.items,
+        })),
+    }
+  }),
+)
+
+const updatesLabel = (log) => {
+  const count = log.updates.length
+  const noun = log.source ? 'release' : 'update'
+  return `${count} ${noun}${count === 1 ? '' : 's'} since launch`
 }
 
-const days = [...byDate].map(([date, changes]) =>
-  changes.length === 1
-    ? { date, only: changes[0] }
-    : {
-        date,
-        title: listFormat.format([...new Set(changes.map((c) => c.name))]),
-        changes,
-      },
-)
+// A link to /changelog?tab=ecosystem#raycast opens that app's updates
+// once mounted: the prerendered page has no hash
+const opened = reactive({})
+onMounted(() => {
+  if (route.hash) opened[route.hash.slice(1)] = true
+})
+
+const MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
+
+// 2026-11-29 as a ticket prints it: 29NOV
+const ticketDate = (date) =>
+  date.slice(8, 10) + MONTHS[Number(date.slice(5, 7)) - 1]
+
+// 2026-11-21 as 21 Nov, for an update under its app's launch
+const shortDate = (date) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  })
+
+const longDate = (date) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
 
 // Who makes the releases: the maintainer, with Claude Code
 const authors = [
@@ -294,5 +422,11 @@ const authors = [
 .release-notes :deep(strong) {
   font-weight: 700;
   color: var(--ui-text-highlighted);
+}
+
+/* Dates sit on smaller flaps than the homepage board */
+.date-flaps {
+  --flap: 1.05rem;
+  --flap-gap: 1.5px;
 }
 </style>

@@ -5,11 +5,18 @@
 // not while in review) rather than by a package version.
 //
 // Only what users notice: a new app, or a feature in one, never small fixes
-// or polish. Newest first, one entry per app and change; `app` is an
+// or polish. A launch says in one short sentence what the app does; how to
+// install it is on the ecosystem page, which the app's name links to. Newest first, one entry per app and change; `app` is an
 // ecosystem entry's id (app/data/ecosystem.ts), such as 'json-api' or
 // 'image-api' for the website's APIs, 'website' for its pages, or
 // 'packages' for the framework packages together. A change that reaches
 // both gets an entry for each. Text in backticks shows as code.
+//
+// Most apps change rarely once out: later releases mostly follow the
+// package's, which the Package tab covers. So the tab lists each app once,
+// by launch, with its updates under it. The Raycast extension keeps its own
+// CHANGELOG.md (useRaycastChangelog), which replaces its updates here once
+// read; its entries below stay as the fallback.
 import { ecosystem } from './ecosystem'
 import { PACKAGES_ICON } from '~/utils/usage'
 
@@ -23,27 +30,27 @@ const changes: EcosystemChange[] = [
   {
     date: '2026-11-29',
     app: 'packages',
-    text: 'Out in beta for React, Vue and Svelte: `<AirlineLogo airline="VN" />` shows an airline\'s mark by code, slug or name, and `<AllianceLogo>` an alliance\'s. Install `@soaring-symbols/react@beta`, or the vue or svelte one.',
+    text: 'AirlineLogo and AllianceLogo components for React, Vue and Svelte, in beta.',
   },
   {
     date: '2026-11-27',
     app: 'miro',
-    text: 'Out now: search airlines on a Miro board and click or drag their marks onto it. Install it from its link on the ecosystem page.',
+    text: 'Search airlines on a Miro board and click or drag their marks onto it.',
   },
   {
     date: '2026-11-27',
     app: 'mcp',
-    text: 'Out now: AI assistants such as Claude, Cursor and VS Code search airlines and fetch their marks as SVG or PNG. Add `https://soaringsymbols.org/mcp` to any MCP client.',
+    text: 'AI assistants such as Claude, Cursor and VS Code search airlines and fetch their marks.',
   },
   {
     date: '2026-11-26',
     app: 'webflow',
-    text: 'Out now: search airlines in the Webflow Designer and insert their marks as images with alt text. Add it to your workspace as a private app.',
+    text: 'Insert marks into the Webflow Designer as images with alt text.',
   },
   {
     date: '2026-11-25',
     app: 'framer',
-    text: 'Out on the Framer Marketplace: search airlines by name or code and drop their marks into Framer as SVG layers.',
+    text: 'Drop marks onto the Framer canvas as SVG layers, from the Framer Marketplace.',
   },
   {
     date: '2026-11-21',
@@ -108,7 +115,7 @@ const changes: EcosystemChange[] = [
   {
     date: '2026-11-07',
     app: 'image-api',
-    text: 'Out now: any mark as SVG or PNG by code, like `/api/airlines/VN/logo.svg`, with monochrome marks in any color.',
+    text: 'Any mark as SVG or PNG by code, like `/api/airlines/VN/logo.svg`.',
   },
   {
     date: '2026-11-07',
@@ -118,17 +125,17 @@ const changes: EcosystemChange[] = [
   {
     date: '2026-11-05',
     app: 'json-api',
-    text: 'Out now: every airline at `/api/airlines`, or one by code, slug or name at `/api/airlines/VN`.',
+    text: 'Every airline at `/api/airlines`, or one at `/api/airlines/VN`.',
   },
   {
     date: '2026-11-04',
     app: 'website',
-    text: 'Out now at soaringsymbols.org: browse and search the collection, with a page per airline and an SVG validator.',
+    text: 'Browse and search the collection, with a page per airline and an SVG validator.',
   },
   {
     date: '2026-06-03',
     app: 'raycast',
-    text: 'Out on the Raycast Store: browse and search the logos, icons and tails from Raycast.',
+    text: 'Browse and search the marks from Raycast, on the Raycast Store.',
   },
 ]
 
@@ -153,11 +160,60 @@ const apps = new Map([
   ),
 ])
 
-// Each change with its app's name, icon and link. An id that names no app
-// fails the build rather than showing under the wrong one.
-export const ecosystemChanges = changes.map((change) => {
+// One log per app, newest launch first: its first change is its launch, the
+// rest its updates, newest first. Entries not out yet, which have no
+// changes, come first, as the next launches. An id that names no app fails
+// the build rather than showing under the wrong one.
+export interface EcosystemLog {
+  id: string
+  name: string
+  icon: string
+  to: string
+  status?: string
+  launch?: { date: string; text: string }
+  updates: { date: string; text: string }[]
+}
+
+const logs = new Map<string, EcosystemLog>()
+for (const change of [...changes].reverse()) {
   const app = apps.get(change.app)
   if (!app)
     throw new Error(`Unknown app in the ecosystem changelog: ${change.app}`)
-  return { date: change.date, text: change.text, ...app }
-})
+  const log = logs.get(change.app)
+  if (log) log.updates.unshift({ date: change.date, text: change.text })
+  else
+    logs.set(change.app, {
+      id: change.app,
+      ...app,
+      launch: { date: change.date, text: change.text },
+      updates: [],
+    })
+}
+
+const upcoming: EcosystemLog[] = ecosystem
+  .filter((entry) => entry.status && entry.status !== 'Beta')
+  .filter((entry) => !logs.has(entry.id))
+  .map((entry) => ({
+    id: entry.id,
+    name: entry.name,
+    icon: entry.icon,
+    to: `/ecosystem#${entry.id}`,
+    status: entry.status,
+    updates: [],
+  }))
+
+const betas = new Set(
+  ecosystem.filter((entry) => entry.status === 'Beta').map((e) => e.group),
+)
+
+export const ecosystemLogs: EcosystemLog[] = [
+  ...upcoming,
+  ...[...logs.values()]
+    .map((log) =>
+      // The framework packages are in beta together
+      log.id === 'packages' && betas.has('packages')
+        ? { ...log, status: 'Beta' }
+        : log,
+    )
+    .reverse(),
+]
