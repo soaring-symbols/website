@@ -114,18 +114,38 @@
             </li>
           </ul>
 
-          <ULink
-            v-if="airline.website"
-            :to="airline.website"
-            target="_blank"
-            raw
-            class="inline-flex w-fit max-w-full items-center gap-1.5 text-sm font-semibold text-highlighted link-underline"
+          <!-- Its website, and its brand guidelines when the catalog links
+               them: the source of its marks and colors -->
+          <div
+            v-if="airline.website || airline.branding?.guidelines"
+            class="flex flex-wrap items-center gap-x-5 gap-y-2"
           >
-            <UIcon name="solar:global-bold-duotone" class="size-4 shrink-0" />
-            <span class="cap-center truncate">{{
-              cleanUrl(airline.website)
-            }}</span>
-          </ULink>
+            <ULink
+              v-if="airline.website"
+              :to="airline.website"
+              target="_blank"
+              raw
+              :class="externalLinkClass"
+            >
+              <UIcon name="solar:global-bold-duotone" class="size-4 shrink-0" />
+              <span class="cap-center truncate">{{
+                cleanUrl(airline.website)
+              }}</span>
+            </ULink>
+            <ULink
+              v-if="airline.branding?.guidelines"
+              :to="airline.branding.guidelines"
+              target="_blank"
+              raw
+              :class="externalLinkClass"
+            >
+              <UIcon
+                name="solar:book-bookmark-bold-duotone"
+                class="size-4 shrink-0"
+              />
+              <span class="cap-center truncate">Brand guidelines</span>
+            </ULink>
+          </div>
 
           <!-- One way down to everything it was before: names and codes,
              alliances and logos, in the History section of the page. A
@@ -274,6 +294,8 @@ const {
 const chipClass =
   'flex items-center gap-1.5 rounded-full bg-accented/70 py-1 ps-2 pe-3 font-semibold text-highlighted dark:bg-elevated'
 const linkClass = 'text-highlighted link-underline'
+const externalLinkClass =
+  'inline-flex w-fit max-w-full items-center gap-1.5 text-sm font-semibold text-highlighted link-underline'
 
 const RELATION_ICONS = {
   'Part of': 'solar:buildings-bold-duotone',

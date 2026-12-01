@@ -13,7 +13,7 @@ Instructions for AI coding agents working on the Soaring Symbols website. `READM
 - Use Nuxt UI components for every UI element rather than custom HTML; they are auto-imported. Site-wide component styles live in `app/app.config.ts`, theme tokens and utilities in `app/assets/main.css`. The Nuxt UI MCP server (`.mcp.json`) has the component docs.
 - Icons: Solar's linear style (`solar:*-linear`), `simple-icons:*` for brand logos. Another set only where Solar has nothing fitting (e.g. `carbon:plane`, an aircraft), with a comment saying why.
 - Every component works in light and dark mode: use Nuxt UI's color tokens (`text-muted`, `bg-default`, `var(--ui-primary)`) rather than fixed colors.
-- Vue files use `<script setup>` in plain JavaScript (no `lang="ts"`), blocks in the order `<template>`, `<script setup>`, `<style scoped>`.
+- Vue files use `<script setup>`, in plain JavaScript by default, with blocks in the order `<template>`, `<script setup>`, `<style scoped>`. `lang="ts"` is fine where types help a caller, such as a component's props or the OgImage templates; nothing type-checks `.vue` files, so types there only help the editor.
 
 ### Line up text with `cap-center`
 
