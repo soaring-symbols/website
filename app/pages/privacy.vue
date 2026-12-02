@@ -42,10 +42,10 @@
 
       <h2>The apps and plugins</h2>
       <p>
-        The Webflow and Miro apps, the Figma, Framer and Penpot plugins, the
-        Raycast extension and the draw.io libraries load the airline lists and
-        the marks from the soaring-symbols package on jsDelivr. They have no
-        server of ours behind them and send us nothing.
+        The apps and plugins on the
+        <NuxtLink to="/ecosystem">ecosystem page</NuxtLink> load the airline
+        lists and the marks from the soaring-symbols package on jsDelivr. They
+        have no server of ours behind them and send us nothing.
       </p>
       <ul>
         <li>
@@ -71,8 +71,8 @@
           from your files is sent there.
         </li>
         <li>
-          The host app (Webflow, Miro, Figma, Framer, Penpot, Raycast, draw.io)
-          handles its own data under its own privacy policy.
+          The app each one runs in, such as a design tool or a launcher, handles
+          its own data under its own privacy policy.
         </li>
       </ul>
 

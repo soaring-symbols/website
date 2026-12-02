@@ -6,9 +6,9 @@
       <h2>What these terms cover</h2>
       <p>
         These terms cover soaringsymbols.org, its API, the soaring-symbols npm
-        package and the apps built on it: the Webflow and Miro apps, the Figma,
-        Framer and Penpot plugins, the Raycast extension and the draw.io
-        libraries. Using any of them means you accept these terms.
+        package and the apps and plugins built on it, listed on the
+        <NuxtLink to="/ecosystem">ecosystem page</NuxtLink>. Using any of them
+        means you accept these terms.
       </p>
 
       <h2>The code</h2>

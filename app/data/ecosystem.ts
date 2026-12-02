@@ -119,7 +119,7 @@ export const ecosystemGroups: {
     title: 'In your designs',
     description:
       'Find an airline by name or code and place its marks, alliance marks and earlier logos included, without leaving the design and diagram tools you work in.',
-    summary: 'Figma, Framer, Penpot, Webflow, Miro and draw.io.',
+    summary: 'Plugins for design, whiteboard and diagram tools.',
     icon: 'solar:pen-new-square-linear',
     sortByName: true,
   },
