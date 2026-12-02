@@ -28,22 +28,12 @@
             class="flex h-12 items-center gap-2.5 rounded-md px-2.5 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
           >
             <UIcon :name="entry.icon" class="size-5 shrink-0 text-primary" />
-            <!-- Every item the same height, with or without a note, so the
-                 rows stay level -->
-            <span class="flex min-w-0 flex-col">
-              <span
-                class="cap-center truncate text-sm font-semibold text-highlighted"
-                >{{ entry.name }}</span
-              >
-              <!-- Beta, In review, or Community for one made outside the
-                   project -->
-              <span
-                v-if="entry.status || entry.author"
-                class="truncate text-xs text-muted"
-              >
-                {{ entry.status ?? 'Community' }}
-              </span>
-            </span>
+            <!-- Only the name: an entry's status (Beta, In review) or
+                 Community is on its card on /ecosystem -->
+            <span
+              class="cap-center truncate text-sm font-semibold text-highlighted"
+              >{{ entry.name }}</span
+            >
           </NuxtLink>
         </li>
       </ul>
