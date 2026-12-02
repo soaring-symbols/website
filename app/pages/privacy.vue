@@ -42,10 +42,10 @@
 
       <h2>The apps and plugins</h2>
       <p>
-        The Webflow and Miro apps, the Figma and Framer plugins, the Raycast
-        extension and the draw.io libraries load the airline lists and the marks
-        from the soaring-symbols package on jsDelivr. They have no server of
-        ours behind them and send us nothing.
+        The Webflow and Miro apps, the Figma, Framer and Penpot plugins, the
+        Raycast extension and the draw.io libraries load the airline lists and
+        the marks from the soaring-symbols package on jsDelivr. They have no
+        server of ours behind them and send us nothing.
       </p>
       <ul>
         <li>
@@ -65,8 +65,14 @@
           and nothing from your boards is sent there.
         </li>
         <li>
-          The host app (Webflow, Miro, Figma, Framer, Raycast, draw.io) handles
-          its own data under its own privacy policy.
+          The Penpot plugin inserts the marks you pick into the file you have
+          open, through Penpot’s plugin API, and reads only your selection to
+          place them. It is served from penpot.soaringsymbols.org, and nothing
+          from your files is sent there.
+        </li>
+        <li>
+          The host app (Webflow, Miro, Figma, Framer, Penpot, Raycast, draw.io)
+          handles its own data under its own privacy policy.
         </li>
       </ul>
 
@@ -81,7 +87,7 @@
 </template>
 
 <script setup>
-const UPDATED = 'November 27, 2026'
+const UPDATED = 'December 2, 2026'
 const ISSUES_URL = 'https://github.com/soaring-symbols/soaring-symbols/issues'
 
 const meta = {

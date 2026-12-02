@@ -31,6 +31,11 @@ interface EcosystemChange {
 
 const changes: EcosystemChange[] = [
   {
+    date: '2026-12-02',
+    app: 'penpot',
+    text: 'Click marks to insert them into Penpot as vector layers. Until Penpot Hub lists it, install it from its manifest URL.',
+  },
+  {
     date: '2026-11-29',
     app: 'packages',
     text: 'AirlineLogo and AllianceLogo components for React, Vue and Svelte, in beta.',

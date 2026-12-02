@@ -28,7 +28,7 @@ Each airline has a slug, its name in lowercase with hyphens (vietnam-airlines). 
 - [npm package](https://www.npmjs.com/package/soaring-symbols): the SVGs, \`airlines.json\` and \`alliances.json\`, and a small JavaScript API (\`getAirline\`, \`findAirlines\`, \`listAirlines\`, \`getAssetPath\`, \`getAssetUrl\`, \`getAlliance\`).
 - [React, Vue and Svelte packages](${url('/ecosystem#code')}): \`@soaring-symbols/react\`, \`@soaring-symbols/vue\` and \`@soaring-symbols/svelte\`${PACKAGES_BETA ? ', in beta' : ''} (\`${packageInstall('@soaring-symbols/vue')}\`). \`<AirlineLogo airline="VN" />\` finds an airline by IATA or ICAO code, slug or name and shows its mark as an image from jsDelivr; \`<AllianceLogo alliance="SkyTeam" />\` does the same for an alliance.
 - [API reference](${REPO}/blob/main/API.md): every function of the package and the fields of its data.
-- [Ecosystem](${url('/ecosystem')}): every integration, from the CDNs, the API and the React, Vue and Svelte packages to the Raycast extension and the Figma, Framer, Webflow and Miro apps, with each parameter and setup step.
+- [Ecosystem](${url('/ecosystem')}): every integration, from the CDNs, the API and the React, Vue and Svelte packages to the Raycast extension and the Figma, Framer, Penpot, Webflow and Miro apps, with each parameter and setup step.
 
 ## Browse
 

@@ -119,7 +119,7 @@ export const ecosystemGroups: {
     title: 'In your designs',
     description:
       'Find an airline by name or code and place its marks, alliance marks and earlier logos included, without leaving the design and diagram tools you work in.',
-    summary: 'Figma, Framer, Webflow, Miro and draw.io.',
+    summary: 'Figma, Framer, Penpot, Webflow, Miro and draw.io.',
     icon: 'solar:pen-new-square-linear',
     sortByName: true,
   },
@@ -618,6 +618,38 @@ export const ecosystem: EcosystemEntry[] = [
       to: 'https://miro.com/app-install/?response_type=code&client_id=3458764691750850052&redirect_uri=%2Fapp-install%2Fconfirm%2F',
     },
     source: 'https://github.com/soaring-symbols/miro',
+  },
+  {
+    id: 'penpot',
+    name: 'Penpot plugin',
+    icon: 'simple-icons:penpot',
+    group: 'design',
+    description:
+      'Click a mark to insert it as vector layers at the center of your view or into the selected board, with monochrome marks in any color.',
+    status: 'In review',
+    // Until Penpot Hub lists it, it is installed from its manifest URL,
+    // which keeps serving it once listed
+    install: {
+      intro:
+        'Until Penpot Hub lists the plugin, install it from its manifest URL. Updates reach it without reinstalling.',
+      steps: [
+        {
+          text: 'In a Penpot file, open the Plugin Manager with Ctrl + Alt + P, or from Plugins in the main menu.',
+        },
+        {
+          text: 'Paste the manifest URL, choose Install and allow what it asks for: changing the file’s content, and keeping your size and color.',
+          code: 'https://penpot.soaringsymbols.org/manifest.json',
+        },
+        {
+          text: 'Open Soaring Symbols from the list.',
+        },
+      ],
+      link: {
+        label: 'The plugin’s README',
+        to: 'https://github.com/soaring-symbols/penpot#install',
+      },
+    },
+    source: 'https://github.com/soaring-symbols/penpot',
   },
   {
     id: 'drawio',
