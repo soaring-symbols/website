@@ -1,8 +1,10 @@
 // What changed around the package, for the changelog's Ecosystem tab: the
 // website and its API, the CDNs and the apps. The package's own releases come
 // from GitHub (useReleases); these happen on each app's schedule, so each is
-// dated by when users could have it (deployed, or published on its store,
-// not while in review) rather than by a package version.
+// dated by when users could have it (deployed, published on its store, or
+// ready to build and install by hand while its store reviews it) rather than
+// by a package version. One still in review keeps its ecosystem status as a
+// badge, and its launch says how to get it until then.
 //
 // Only what users notice: a new app, or a feature in one, never small fixes
 // or polish. A launch says in one short sentence what the app does; how to
@@ -119,6 +121,11 @@ const changes: EcosystemChange[] = [
     text: 'unpkg joins jsDelivr as a CDN for the marks and the library.',
   },
   {
+    date: '2026-11-09',
+    app: 'figma',
+    text: 'Click or drag marks onto the Figma or FigJam canvas as vector layers. Until the Figma Community approves it, build it and import it into the desktop app.',
+  },
+  {
     date: '2026-11-07',
     app: 'image-api',
     text: 'Any mark as SVG or PNG by code, like `/api/airlines/VN/logo.svg`.',
@@ -208,12 +215,21 @@ const upcoming: EcosystemLog[] = ecosystem
     updates: [],
   }))
 
+// An app out but still in review, or in beta, keeps its ecosystem status
+const statuses = new Map(
+  ecosystem
+    .filter((entry) => entry.status)
+    .map((entry) => [entry.id, entry.status]),
+)
+
 export const ecosystemLogs: EcosystemLog[] = [
   ...upcoming,
   ...[...logs.values()]
     .map((log) =>
       // The framework packages are in beta together
-      log.id === 'packages' && PACKAGES_BETA ? { ...log, status: 'Beta' } : log,
+      log.id === 'packages' && PACKAGES_BETA
+        ? { ...log, status: 'Beta' }
+        : { ...log, status: statuses.get(log.id) },
     )
     .reverse(),
 ]
