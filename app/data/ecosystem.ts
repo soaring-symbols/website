@@ -536,27 +536,9 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'design',
     description:
       'Click or drag marks onto the canvas in Figma or FigJam as editable vector layers, with monochrome marks in any color.',
-    status: 'In review',
-    // Until it is approved, it runs only when built and imported into Figma
-    install: {
-      intro:
-        'Until the plugin is approved on the Figma Community, build it and import it into the Figma desktop app. You need Node 22.18 or newer.',
-      steps: [
-        {
-          text: 'Build the plugin.',
-          code: 'git clone https://github.com/soaring-symbols/figma.git\ncd figma\nnpm install\nnpm run build',
-        },
-        {
-          text: 'In the Figma desktop app, choose Plugins → Development → Import plugin from manifest… and pick manifest.json in that folder.',
-        },
-        {
-          text: 'Run it from Plugins → Development → Soaring Symbols, in Figma or FigJam.',
-        },
-      ],
-      link: {
-        label: 'The plugin’s README',
-        to: 'https://github.com/soaring-symbols/figma#development',
-      },
+    link: {
+      label: 'Open in Figma',
+      to: 'https://www.figma.com/community/plugin/1701522206126108009',
     },
     source: 'https://github.com/soaring-symbols/figma',
   },

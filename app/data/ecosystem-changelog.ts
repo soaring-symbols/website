@@ -32,6 +32,11 @@ interface EcosystemChange {
 const changes: EcosystemChange[] = [
   {
     date: '2026-12-02',
+    app: 'figma',
+    text: 'On the Figma Community, to install in one click.',
+  },
+  {
+    date: '2026-12-02',
     app: 'penpot',
     text: 'Click marks to insert them into Penpot as vector layers. Until Penpot Hub lists it, install it from its manifest URL.',
   },
