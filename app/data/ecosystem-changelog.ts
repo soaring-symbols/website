@@ -31,6 +31,11 @@ interface EcosystemChange {
 
 const changes: EcosystemChange[] = [
   {
+    date: '2026-12-03',
+    app: 'sketch',
+    text: 'Click marks to insert them into Sketch as vector layers. Install it from its GitHub release.',
+  },
+  {
     date: '2026-12-02',
     app: 'figma',
     text: 'On the Figma Community, to install in one click.',

@@ -631,6 +631,38 @@ export const ecosystem: EcosystemEntry[] = [
     source: 'https://github.com/soaring-symbols/penpot',
   },
   {
+    id: 'sketch',
+    name: 'Sketch plugin',
+    icon: 'simple-icons:sketch',
+    group: 'design',
+    description:
+      'Click a mark to insert it as vector layers in the middle of your canvas or into the selected artboard, with monochrome marks in any color.',
+    status: 'Beta',
+    // Until the Sketch plugin directory lists it, it is installed from its
+    // GitHub release, which also serves the updates Sketch offers
+    install: {
+      intro:
+        'The plugin is in beta, installed from its GitHub release. It needs Sketch 97 or newer, and Sketch offers its updates from then on.',
+      steps: [
+        {
+          text: 'Download the plugin from its latest GitHub release.',
+          code: 'https://github.com/soaring-symbols/sketch/releases/latest/download/soaring-symbols.sketchplugin.zip',
+        },
+        {
+          text: 'Unzip it, if your browser hasn’t already, and double-click soaring-symbols.sketchplugin. Sketch installs it.',
+        },
+        {
+          text: 'Open it from Plugins → Soaring Symbols → Open Soaring Symbols, or with Control + Option + Command + A.',
+        },
+      ],
+      link: {
+        label: 'The plugin’s README',
+        to: 'https://github.com/soaring-symbols/sketch#install',
+      },
+    },
+    source: 'https://github.com/soaring-symbols/sketch',
+  },
+  {
     id: 'drawio',
     name: 'draw.io libraries',
     icon: 'simple-icons:diagramsdotnet',
