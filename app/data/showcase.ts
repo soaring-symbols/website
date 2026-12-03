@@ -39,6 +39,19 @@ export const showcase: ShowcaseEntry[] = [
     source: 'https://github.com/BadWasabeee/flightdesk',
   },
   {
+    id: 'fly-log',
+    name: 'fly-log',
+    author: {
+      name: 'FedericoTartarini',
+      to: 'https://github.com/FedericoTartarini',
+    },
+    icon: 'solar:point-on-map-linear',
+    description:
+      'A free, open-source flight tracker that maps your journeys and travel statistics, with Soaring Symbols’ icons first for each airline’s logo.',
+    link: { label: 'Website', to: 'https://fly-log.netlify.app/' },
+    source: 'https://github.com/FedericoTartarini/fly-log',
+  },
+  {
     id: 'flyprint',
     featured: true,
     name: 'flyprint',

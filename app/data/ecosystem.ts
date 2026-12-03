@@ -174,17 +174,14 @@ const FRAMEWORK_ICONS: Record<string, string> = {
   svelte: 'simple-icons:svelte',
 }
 
-// What the packages share, ahead of what sets each apart
-const FRAMEWORK_LEAD =
-  'AirlineLogo and AllianceLogo components that find an airline by code, slug or name and show its mark from jsDelivr: your bundle gets the airline data but none of the SVGs.'
-
-// What sets each package apart
+// What each package is, in a line, so the three cards side by side don't
+// repeat what they share
 const FRAMEWORK_DESCRIPTIONS: Record<string, string> = {
   react:
-    'For React 18 or later, rendered on the server as in the browser, so it works in Next.js and Remix too.',
-  vue: 'For Vue 3.3 or later, rendered on the server as in the browser, so it works in Nuxt too, which can serve the marks from the package itself.',
+    'AirlineLogo and AllianceLogo for React 18 or later, rendered on the server too, in Next.js or Remix.',
+  vue: 'AirlineLogo and AllianceLogo for Vue 3.3 or later, rendered on the server too, in Nuxt, which can serve the marks from the package itself.',
   svelte:
-    'For Svelte 5 or later, rendered on the server as in the browser, so it works in SvelteKit too.',
+    'AirlineLogo and AllianceLogo for Svelte 5 or later, rendered on the server too, in SvelteKit.',
 }
 
 function frameworkPackage({
@@ -200,7 +197,7 @@ function frameworkPackage({
     name: label,
     icon: FRAMEWORK_ICONS[id]!,
     group: 'code',
-    description: `${FRAMEWORK_LEAD} ${FRAMEWORK_DESCRIPTIONS[id]!}`,
+    description: FRAMEWORK_DESCRIPTIONS[id]!,
     status: PACKAGES_BETA ? 'Beta' : undefined,
     details: PACKAGE_DETAILS,
     examples: [
@@ -640,11 +637,7 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'design',
     description:
       'Open every mark as a shape library in draw.io (diagrams.net), find an airline in its shape search, and recolor the monochrome marks for light and dark diagrams.',
-    link: {
-      label: 'draw.io',
-      icon: 'simple-icons:diagramsdotnet',
-      to: drawioUrl(DRAWIO_COLOR),
-    },
+    link: { label: 'Open in draw.io', to: drawioUrl(DRAWIO_COLOR) },
     files: DRAWIO_LIBRARIES.map((library) => ({
       name: library.name,
       text: library.text,
