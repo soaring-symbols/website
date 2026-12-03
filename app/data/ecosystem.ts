@@ -76,18 +76,26 @@ export interface EcosystemExample {
 }
 
 // What an install needs, then each step in a sentence with, where it takes
-// one, the commands to copy, and a link under them to the full guide
+// one, the commands to copy or a file to download in one click, and a link
+// under them to the full guide
 export interface EcosystemInstall {
   intro?: string
-  steps: { text: string; code?: string }[]
+  steps: {
+    text: string
+    code?: string
+    download?: { label: string; to: string }
+  }[]
   link: { label: string; to: string }
 }
 
-// One file, what it holds, and a link for each version of it
+// One file, what it holds, a link for each version of it and, for an app
+// that opens it from disk, each version to download, saved under the URL's
+// file name
 export interface EcosystemFile {
   name: string
   text: string
   links: { label: string; to: string }[]
+  downloads?: { label: string; to: string }[]
 }
 
 // Where people use the marks: in code, in design tools, or in apps and AI
@@ -637,19 +645,28 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'design',
     description:
       'Click a mark to insert it as vector layers in the middle of your canvas or into the selected artboard, with monochrome marks in any color.',
-    status: 'Beta',
-    // Until the Sketch plugin directory lists it, it is installed from its
-    // GitHub release, which also serves the updates Sketch offers
+    // Submitted to the Sketch plugin directory in
+    // sketchplugins/plugin-directory#1473. The directory only lists it:
+    // it is installed from its GitHub release either way, which also serves
+    // the updates Sketch offers, so once listed only the status goes
+    status: 'In review',
     install: {
       intro:
-        'The plugin is in beta, installed from its GitHub release. It needs Sketch 97 or newer, and Sketch offers its updates from then on.',
+        'Install it from its GitHub release while the Sketch plugin directory reviews it. It needs Sketch 97 or newer, and Sketch offers its updates from then on.',
       steps: [
         {
           text: 'Download the plugin from its latest GitHub release.',
-          code: 'https://github.com/soaring-symbols/sketch/releases/latest/download/soaring-symbols.sketchplugin.zip',
+          download: {
+            label: 'soaring-symbols.sketchplugin.zip',
+            to: 'https://github.com/soaring-symbols/sketch/releases/latest/download/soaring-symbols.sketchplugin.zip',
+          },
         },
         {
           text: 'Unzip it, if your browser hasn’t already, and double-click soaring-symbols.sketchplugin. Sketch installs it.',
+        },
+        {
+          text: 'If Sketch doesn’t install it, copy it in yourself: in Finder, choose Go → Go to Folder (Shift + Command + G), paste this folder and move soaring-symbols.sketchplugin into it. Restart Sketch if Plugins doesn’t list it yet.',
+          code: '~/Library/Application Support/com.bohemiancoding.sketch3/Plugins',
         },
         {
           text: 'Open it from Plugins → Soaring Symbols → Open Soaring Symbols, or with Control + Option + Command + A.',
@@ -677,6 +694,16 @@ export const ecosystem: EcosystemEntry[] = [
         { label: 'Color', to: drawioUrl([library.file]) },
         { label: 'Mono', to: drawioUrl([`${library.file}-mono`]) },
       ],
+      downloads: [
+        {
+          label: `Color (${library.file}.xml)`,
+          to: `${DRAWIO_DIST}${library.file}.xml`,
+        },
+        {
+          label: `Mono (${library.file}-mono.xml)`,
+          to: `${DRAWIO_DIST}${library.file}-mono.xml`,
+        },
+      ],
     })),
     examples: [
       {
@@ -693,7 +720,7 @@ export const ecosystem: EcosystemEntry[] = [
     details: [
       {
         term: 'URL',
-        text: 'Swap icons for logos, tails or alliances, and add -mono for a mono library (icons-mono.xml). For draw.io desktop, download the file and open it with File > Open Library.',
+        text: 'Swap icons for logos, tails or alliances, and add -mono for a mono library (icons-mono.xml). For draw.io desktop, download a library from its row above and open it with File > Open Library.',
       },
       {
         term: 'Shape search',

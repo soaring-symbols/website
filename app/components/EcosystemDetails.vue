@@ -44,6 +44,17 @@
                 @click="copy(step.code)"
               />
             </div>
+            <!-- A file to download: the link starts the download itself -->
+            <UButton
+              v-if="step.download"
+              :to="step.download.to"
+              :label="step.download.label"
+              :aria-label="`Download ${step.download.label}`"
+              icon="solar:download-minimalistic-linear"
+              variant="subtle"
+              class="self-start"
+              :ui="{ label: 'break-all' }"
+            />
           </div>
         </li>
       </ol>
@@ -56,8 +67,8 @@
         <UIcon name="solar:arrow-right-up-linear" class="size-4" />
       </ULink>
     </div>
-    <!-- Each file on a row, what it holds under its name, and a button
-         opening each version of it -->
+    <!-- Each file on a row, what it holds under its name, a button
+         opening each version of it and a menu downloading each -->
     <ul
       v-if="entry.files?.length"
       class="divide-y divide-default rounded-lg border border-default text-sm"
@@ -84,6 +95,26 @@
             variant="outline"
             size="sm"
           />
+          <UDropdownMenu
+            v-if="file.downloads?.length"
+            :items="
+              file.downloads.map((download) => ({
+                label: download.label,
+                icon: 'solar:download-minimalistic-linear',
+                onSelect: () => save(download.to),
+              }))
+            "
+            :content="{ align: 'end' }"
+          >
+            <UButton
+              icon="solar:download-minimalistic-linear"
+              :loading="saving"
+              :aria-label="`Download ${file.name}`"
+              color="neutral"
+              variant="outline"
+              size="sm"
+            />
+          </UDropdownMenu>
         </div>
       </li>
     </ul>
@@ -148,4 +179,28 @@ defineProps({
 
 // The copy button shows a check for a moment, as in the usage tabs
 const { copy, copied } = useCopy()
+
+const toast = useToast()
+const saving = ref(false)
+
+// A file on another site, such as a library on jsDelivr, which a link would
+// open in the browser rather than download: fetched and saved under its
+// own name
+async function save(url) {
+  saving.value = true
+
+  try {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(`${url}: ${response.status}`)
+    saveBlob(await response.blob(), url.split('/').pop())
+  } catch {
+    toast.add({
+      title: 'Couldn’t download the file',
+      description: 'Check your connection and try again.',
+      color: 'error',
+    })
+  } finally {
+    saving.value = false
+  }
+}
 </script>
