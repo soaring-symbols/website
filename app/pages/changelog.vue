@@ -42,11 +42,7 @@
       class="py-12 sm:py-16"
     />
 
-    <UChangelogVersions
-      v-else-if="releases?.length"
-      class="py-12 sm:py-16"
-      :ui="{ indicator: 'overflow-visible z-10' }"
-    >
+    <UChangelogVersions v-else-if="releases?.length" class="py-12 sm:py-16">
       <template #indicator>
         <FlightPathIndicator />
       </template>
@@ -68,10 +64,7 @@
               }
             : undefined
         "
-        :ui="{
-          container: 'max-w-2xl',
-          title: 'font-mono',
-        }"
+        :ui="{ title: 'font-mono' }"
       >
         <!-- The release date as a ticket prints it, 29 NOV, on the flaps -->
         <template #date>
@@ -105,7 +98,7 @@
 </template>
 
 <script setup>
-import { ecosystemChanges } from '~/data/ecosystem-changelog'
+import { withAppReleases } from '~/data/ecosystem-changelog'
 
 const meta = {
   title: 'Changelog',
@@ -147,33 +140,10 @@ const releases = useReleases(() => tab.value === 'package')
 // hand-written entries stand in
 const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
 
-// Its hand-written updates give way to the releases in its changelog, each
-// an entry of its own
-const changes = computed(() => {
-  const releases = raycastReleases.value
-  if (!releases?.length) return ecosystemChanges
-  const launch = ecosystemChanges.find(
-    (change) => change.app.id === 'raycast' && change.launch,
-  )
-  const fromChangelog = releases
-    .filter((release) => release.date > launch.date)
-    .map((release) => ({
-      id: `raycast-${release.date}`,
-      app: launch.app,
-      date: release.date,
-      launch: false,
-      title: release.name,
-      items: release.items,
-      source: RAYCAST_CHANGELOG_URL,
-    }))
-  // Newest first, apps not out yet ahead of them all
-  return [
-    ...ecosystemChanges.filter(
-      (change) => change.app.id !== 'raycast' || change.launch,
-    ),
-    ...fromChangelog,
-  ].sort((a, b) => (b.date ?? '9').localeCompare(a.date ?? '9'))
-})
+// Its hand-written updates give way to the releases in its changelog
+const changes = computed(() =>
+  withAppReleases('raycast', raycastReleases.value, RAYCAST_CHANGELOG_URL),
+)
 
 // Who makes the releases: the maintainer, with Claude Code
 const authors = [

@@ -110,8 +110,17 @@ export default defineAppConfig({
         label: 'cap-center',
       },
     },
+    // The plane on the timeline (FlightPathIndicator) flies out of its
+    // track; each entry clears the sticky header when linked to
+    changelogVersions: {
+      slots: {
+        indicator: 'overflow-visible z-10',
+      },
+    },
     changelogVersion: {
       slots: {
+        root: 'scroll-mt-24',
+        container: 'max-w-2xl',
         date: 'cap-center',
       },
     },

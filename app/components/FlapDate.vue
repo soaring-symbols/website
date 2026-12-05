@@ -3,9 +3,9 @@
        the month in two runs with a gap between, like the columns of a
        departure board. A status, where there is one, colors the lettering
        as boards color theirs, and is read out and shown on hover with the
-       date. A date not set yet leaves its flaps blank -->
-  <time
-    :datetime="date || undefined"
+       date. A date not set yet leaves its flaps blank. The changelog entry
+       already sets the date in a <time> element, so this is a plain span -->
+  <span
     :title="label"
     class="flap-date inline-flex gap-1.5"
     :class="[tone && `tone-${tone}`, { 'opacity-60': !date }]"
@@ -17,12 +17,13 @@
       aria-hidden="true"
     />
     <FlapText :text="month" :length="3" aria-hidden="true" />
-  </time>
+  </span>
 </template>
 
 <script setup>
 const props = defineProps({
-  // 2026-11-29, or empty for a date not set yet
+  // 2026-11-29, or a timestamp starting with it, or empty for a date not
+  // set yet
   date: { type: String, default: '' },
   // Where the entry stands, such as Landed or Beta, if anywhere
   status: { type: String, default: '' },
@@ -36,15 +37,17 @@ const month = computed(() =>
   props.date ? MONTHS[Number(props.date.slice(5, 7)) - 1] : '',
 )
 
+const FORMAT = new Intl.DateTimeFormat('en', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
 // 29 November 2026, after the status where there is one
 const label = computed(() => {
   const date = props.date
-    ? new Date(`${props.date}T00:00:00Z`).toLocaleDateString('en', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC',
-      })
+    ? FORMAT.format(new Date(props.date))
     : 'Date not set yet'
   return props.status ? `${props.status}, ${date}` : date
 })

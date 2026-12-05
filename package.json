@@ -30,11 +30,11 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@nuxt/ui": "^4.13.1",
     "@resvg/resvg-wasm": "^2.6.2",
-    "@soaring-symbols/vue": "0.6.2-beta.0",
+    "@soaring-symbols/vue": "0.6.3-beta.0",
     "fflate": "^0.8.3",
     "nuxt": "^4.7.1",
-    "slugify": "^1.6.6",
-    "soaring-symbols": "^0.6.2",
+    "slugify": "^1.6.9",
+    "soaring-symbols": "^0.6.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -57,6 +57,6 @@
     "nuxt-og-image": "^7.3.1",
     "nuxtseo-devtools-host": "^1.0.3",
     "prettier": "^3.10.2",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   }
 }

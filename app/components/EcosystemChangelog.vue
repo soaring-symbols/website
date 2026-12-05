@@ -7,29 +7,28 @@
        together, such as the React, Vue and Svelte packages, share one entry
        on a day they all change, each in a row of its own set as an entry's
        title. Apps not out yet come first, with blank flaps -->
-  <UChangelogVersions :ui="{ indicator: 'overflow-visible z-10' }">
+  <UChangelogVersions>
     <template #indicator>
       <FlightPathIndicator />
     </template>
 
     <UChangelogVersion
-      v-for="{ id, date, head, state, change, members } in entries"
+      v-for="{ id, date, state, change, members } in entries"
       :id="id"
       :key="id"
       :date="date ?? state?.label"
-      :ui="{ root: 'scroll-mt-24', container: 'max-w-2xl' }"
     >
       <template #date>
         <FlapDate :date="date" :status="state?.label" :tone="state?.tone" />
       </template>
 
-      <template v-if="head" #title>
+      <template v-if="change" #title>
         <ULink
-          :to="head.to"
+          :to="change.app.to"
           class="inline-flex items-center gap-2 text-highlighted hover:text-primary"
         >
-          <UIcon :name="head.icon" class="size-5 shrink-0" />
-          <span class="cap-center">{{ head.name }}</span>
+          <UIcon :name="change.app.icon" class="size-5 shrink-0" />
+          <span class="cap-center">{{ change.app.name }}</span>
         </ULink>
       </template>
 
@@ -44,34 +43,29 @@
         <!-- Apps released together: a row each, set as an entry's title and
              description, its status only where it differs from the
              others' -->
-        <template v-if="members">
-          <ul class="flex flex-col gap-6">
-            <li v-for="member in members" :key="member.change.id">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <ULink
-                  :to="member.change.app.to"
-                  class="inline-flex items-center gap-2 text-xl font-semibold text-highlighted hover:text-primary"
-                >
-                  <UIcon
-                    :name="member.change.app.icon"
-                    class="size-5 shrink-0"
-                  />
-                  <span class="cap-center">{{ member.change.app.name }}</span>
-                </ULink>
-                <UBadge
-                  v-if="member.state"
-                  :label="member.state.label"
-                  :color="member.state.tone || 'neutral'"
-                  variant="subtle"
-                  size="sm"
-                />
-              </div>
-              <p v-if="member.change.text" class="mt-1 text-pretty text-muted">
-                <CodeText :text="member.change.text" />
-              </p>
-            </li>
-          </ul>
-        </template>
+        <ul v-if="members" class="flex flex-col gap-6">
+          <li v-for="member in members" :key="member.change.id">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <ULink
+                :to="member.change.app.to"
+                class="inline-flex items-center gap-2 text-xl font-semibold text-highlighted hover:text-primary"
+              >
+                <UIcon :name="member.change.app.icon" class="size-5 shrink-0" />
+                <span class="cap-center">{{ member.change.app.name }}</span>
+              </ULink>
+              <UBadge
+                v-if="member.state"
+                :label="member.state.label"
+                :color="member.state.tone || 'neutral'"
+                variant="subtle"
+                size="sm"
+              />
+            </div>
+            <p v-if="member.change.text" class="mt-1 text-pretty text-muted">
+              <CodeText :text="member.change.text" />
+            </p>
+          </li>
+        </ul>
 
         <!-- What an app did at launch, or a release from its own
              changelog: its changes, and the way to the rest -->
@@ -105,12 +99,10 @@ const props = defineProps({
   changes: { type: Array, required: true },
 })
 
-// Where an app stands, on its launch, in an arrivals board's words: landed
-// once out, held up while its store reviews it or while in beta, and
-// expected while still being built. Colored as boards color them: green for
+// A launch's status lights its date as boards light theirs: green for
 // landed, amber for held up, indigo for a private app, out but built and
-// added by each user rather than installed from a store, and the flaps' own
-// lettering for one expected. An update carries none: the app has arrived
+// added by each user rather than installed from a store, and unlit for one
+// expected. An update carries none: the app has arrived
 const TONES = {
   Landed: 'success',
   Beta: 'warning',
@@ -120,14 +112,9 @@ const TONES = {
 }
 
 function stateOf(change) {
-  if (!change.launch) return undefined
-  const label =
-    change.status && change.status !== 'In development'
-      ? change.status
-      : change.date
-        ? 'Landed'
-        : 'Expected'
-  return { label, tone: TONES[label] }
+  return change.status
+    ? { label: change.status, tone: TONES[change.status] }
+    : undefined
 }
 
 // One entry per change, but changes of one group on the same day, which
@@ -158,7 +145,6 @@ const entries = computed(() => {
         : {
             id: change.id,
             date: change.date,
-            head: change.app,
             state: stateOf(change),
             change,
           },

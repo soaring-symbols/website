@@ -277,14 +277,17 @@ export interface EcosystemChange {
   date?: string
   // The app's launch, rather than an update to it
   launch: boolean
-  // Where the app stands, on its launch only: its ecosystem status (In
-  // development, In review, Beta), or none once out and stable
+  // Where the app stands, on its launch only, in an arrivals board's
+  // words: Landed once out, In review, Beta or Private app while its
+  // ecosystem entry says so, and Expected while still being built
   status?: string
   text?: string
   // What it did at launch, or a release from the app's own changelog: its
   // name and changes
   title?: string
   items?: string[]
+  // Where the rest of a release's changes are
+  source?: string
 }
 
 // An app out but still in review, or in beta, keeps its ecosystem status
@@ -300,25 +303,35 @@ function appOf(id: string): EcosystemApp {
   return { id, ...app }
 }
 
-const launched = new Set<string>()
-const dated: EcosystemChange[] = [...changes]
-  .reverse()
-  .map((change) => {
-    const launch = !launched.has(change.app)
-    launched.add(change.app)
-    return {
-      id: `${change.app}-${change.date}`,
-      app: appOf(change.app),
-      group: change.group,
-      date: change.date,
-      launch,
-      status: launch ? statuses.get(change.app) : undefined,
-      text: change.text,
-      items: change.items,
-    }
-  })
-  .reverse()
+// A change's anchor on the page
+function changeId(app: string, date: string) {
+  return `${app}-${date}`
+}
 
+// Where an app stands on its launch: its ecosystem status once it can be
+// had, and otherwise Landed once dated
+function statusOf(id: string, date?: string) {
+  const status = statuses.get(id)
+  if (status && status !== 'In development') return status
+  return date ? 'Landed' : 'Expected'
+}
+
+// An app's first change is its launch: the last of its in the list
+const dated: EcosystemChange[] = changes.map((change) => {
+  const launch = changes.findLast((c) => c.app === change.app) === change
+  return {
+    id: changeId(change.app, change.date),
+    app: appOf(change.app),
+    group: change.group,
+    date: change.date,
+    launch,
+    status: launch ? statusOf(change.app, change.date) : undefined,
+    text: change.text,
+    items: change.items,
+  }
+})
+
+const launched = new Set(changes.map((change) => change.app))
 const upcoming: EcosystemChange[] = ecosystem
   .filter((entry) => entry.status && entry.status !== 'Beta')
   .filter((entry) => !launched.has(entry.id))
@@ -326,7 +339,39 @@ const upcoming: EcosystemChange[] = ecosystem
     id: entry.id,
     app: appOf(entry.id),
     launch: true,
-    status: entry.status,
+    status: statusOf(entry.id),
   }))
 
 export const ecosystemChanges: EcosystemChange[] = [...upcoming, ...dated]
+
+// The changes with an app's updates replaced by the releases in its own
+// changelog, each an entry of its own, in the same order: apps not out yet
+// first, then newest first. Without releases, the hand-written updates stay.
+export function withAppReleases(
+  appId: string,
+  releases: { name: string; date: string; items: string[] }[] | undefined,
+  source: string,
+): EcosystemChange[] {
+  if (!releases?.length) return ecosystemChanges
+  const launch = ecosystemChanges.find(
+    (change) => change.app.id === appId && change.launch,
+  )
+  if (!launch?.date) return ecosystemChanges
+  const fromChangelog = releases
+    .filter((release) => release.date > launch.date!)
+    .map((release) => ({
+      id: changeId(appId, release.date),
+      app: launch.app,
+      date: release.date,
+      launch: false,
+      title: release.name,
+      items: release.items,
+      source,
+    }))
+  return [
+    ...ecosystemChanges.filter(
+      (change) => change.app.id !== appId || change.launch,
+    ),
+    ...fromChangelog,
+  ].sort((a, b) => (b.date ?? '9').localeCompare(a.date ?? '9'))
+}
