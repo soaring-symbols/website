@@ -2,78 +2,142 @@
 // website and its API, the CDNs and the apps. The package's own releases come
 // from GitHub (useReleases); these happen on each app's schedule, so each is
 // dated by when users could have it (deployed, published on its store, or
-// ready to build and install by hand while its store reviews it) rather than
-// by a package version. One still in review keeps its ecosystem status as a
-// badge, and its launch says how to get it until then.
+// ready to install by hand, from a release file or a manifest URL, while its
+// store reviews it; never when only developers could build it) rather than
+// by a package version. One still in review keeps its ecosystem status, in
+// the color of its date, and its launch says how to get it until then. A
+// private app, which each user builds and adds to their own workspace while
+// no store lists it, counts from when that worked, and keeps its status too.
 //
 // Only what users notice: a new app, or a feature in one, never small fixes
-// or polish. A launch says in one short sentence what the app does; how to
-// install it is on the ecosystem page, which the app's name links to.
+// or polish. A launch says in one short sentence what the app does, and
+// lists in a few `items` what it did then, as its store listing or README
+// puts it, without what came later; how to install it is on the ecosystem
+// page, which the app's name links to.
 // Newest first, one entry per app and change; `app` is an ecosystem entry's
 // id (app/data/ecosystem.ts), such as 'json-api' or 'image-api' for the
-// website's APIs, 'website' for its pages, or 'packages' for the framework
-// packages together. A change that reaches both gets an entry for each.
+// website's APIs, 'website' for its pages, or 'react', 'vue' and 'svelte'
+// for the framework packages. A change that reaches both gets an entry for
+// each. Changes released together, such as the three framework packages,
+// share a `group`, any name for them: the page shows the ones on the same
+// day as one entry, each app in a row of its own.
 // Text in backticks shows as code.
 //
-// Most apps change rarely once out: later releases mostly follow the
-// package's, which the Package tab covers. So the tab lists each app once,
-// by launch, with its updates under it. The Raycast extension keeps its own
-// CHANGELOG.md (useRaycastChangelog), which replaces its updates here once
-// read; its entries below stay as the fallback.
+// The tab lists every change on its own, newest first, as an arrivals
+// board lists flights: an app's first change is its launch, which carries
+// where the app stands (landed, in review, in beta), the rest are its
+// updates. The Raycast extension keeps its own CHANGELOG.md
+// (useRaycastChangelog), whose releases replace its updates here once read;
+// its entries below stay as the fallback.
 import { ecosystem } from './ecosystem'
-import { PACKAGES_BETA, PACKAGES_ICON } from '~/utils/usage'
 
-interface EcosystemChange {
+const changes: {
   date: string
   app: string
+  group?: string
   text: string
-}
-
-const changes: EcosystemChange[] = [
+  items?: string[]
+}[] = [
   {
     date: '2026-12-03',
     app: 'sketch',
     text: 'Click marks to insert them into Sketch as vector layers. Install it from its GitHub release.',
+    items: [
+      'Search airlines and alliances by name, IATA or ICAO code, or callsign.',
+      'Marks go in the middle of your canvas, or into the selected artboard.',
+      'Paint monochrome marks in any color.',
+      'Sketch offers later versions in Settings → Plugins, with nothing to download again.',
+    ],
   },
+  // Counted from the Figma Community: before it, the plugin had to be built
+  // from its repository, which only developers would do
   {
     date: '2026-12-02',
     app: 'figma',
-    text: 'On the Figma Community, to install in one click.',
+    text: 'Click or drag marks onto the Figma or FigJam canvas as vector layers.',
+    items: [
+      'Search by name, IATA or ICAO code, callsign or a name the airline goes by, like SWISS; alliances too.',
+      'Click a mark to insert it, inside the selected frame if there is one, or drag it anywhere on the canvas.',
+      'Pick a size from 16 to 256 px, and paint monochrome marks in any color or the airline’s own.',
+      'Color, monochrome and dark-background versions side by side, and earlier logos under the years they were used.',
+    ],
   },
   {
     date: '2026-12-02',
     app: 'penpot',
     text: 'Click marks to insert them into Penpot as vector layers. Until Penpot Hub lists it, install it from its manifest URL.',
+    items: [
+      'Search airlines and alliances by name or code.',
+      'Marks go in at the center of your view, or into the selected board.',
+      'Paint monochrome marks in any color; Penpot keeps your size and color for next time.',
+    ],
   },
   {
     date: '2026-11-29',
-    app: 'packages',
-    text: 'AirlineLogo and AllianceLogo components for React, Vue and Svelte, in beta.',
+    app: 'react',
+    group: 'packages',
+    text: 'AirlineLogo and AllianceLogo for React 18 or later, in Next.js or Remix too.',
+  },
+  {
+    date: '2026-11-29',
+    app: 'vue',
+    group: 'packages',
+    text: 'AirlineLogo and AllianceLogo for Vue 3.3 or later, in Nuxt too.',
+  },
+  {
+    date: '2026-11-29',
+    app: 'svelte',
+    group: 'packages',
+    text: 'AirlineLogo and AllianceLogo for Svelte 5 or later, in SvelteKit too.',
   },
   {
     date: '2026-11-27',
     app: 'miro',
     text: 'Search airlines on a Miro board and click or drag their marks onto it.',
+    items: [
+      'Click a mark to add it to the middle of your view, or drag it where it goes on the board.',
+      'Install it from its link: the Miro Marketplace lists apps once many teams use them.',
+    ],
   },
   {
     date: '2026-11-27',
     app: 'mcp',
     text: 'AI assistants such as Claude, Cursor and VS Code search airlines and fetch their marks.',
+    items: [
+      '`search_airlines` finds airlines by name, code or callsign, filtered by country, alliance, hub, cargo or defunct.',
+      '`get_mark` returns a logo, icon or tail as SVG source for your code, or as a PNG the assistant can see.',
+      'A remote server over Streamable HTTP, with no key and nothing to install.',
+    ],
   },
   {
     date: '2026-11-26',
     app: 'webflow',
     text: 'Insert marks into the Webflow Designer as images with alt text.',
+    items: [
+      'Search airlines and alliances by name, or by IATA or ICAO code.',
+      'Select an element and click a mark: it is uploaded to the site’s assets and inserted with alt text.',
+      'Add it to your workspace as a private app while the Webflow Marketplace review waits on a demo video.',
+    ],
   },
   {
     date: '2026-11-25',
     app: 'framer',
     text: 'Drop marks onto the Framer canvas as SVG layers, from the Framer Marketplace.',
+    items: [
+      'Search by name, IATA or ICAO code, callsign or a name the airline goes by; alliances too.',
+      'Click a mark to insert it or to replace the selected SVG, or drag it onto the canvas.',
+      'Pick a size from 16 to 256 px, and paint monochrome marks in any color or the airline’s own.',
+    ],
   },
   {
     date: '2026-11-21',
     app: 'drawio',
     text: 'Every mark as a shape library in draw.io, found by name or code in its shape search.',
+    items: [
+      'A library each for logos, icons, tails and alliance marks, in color or mono.',
+      'Shape search finds an airline by its name, code or former name.',
+      'Change Fill in the Style panel to paint a mono mark any color, for light or dark diagrams.',
+    ],
   },
   {
     date: '2026-11-21',
@@ -131,19 +195,14 @@ const changes: EcosystemChange[] = [
     text: "Airline pages gain a history section and a globe of the airline's hubs, and this changelog page arrives.",
   },
   {
-    date: '2026-11-12',
-    app: 'unpkg',
-    text: 'unpkg joins jsDelivr as a CDN for the marks and the library.',
-  },
-  {
-    date: '2026-11-09',
-    app: 'figma',
-    text: 'Click or drag marks onto the Figma or FigJam canvas as vector layers. Until the Figma Community approves it, build it and import it into the desktop app.',
-  },
-  {
     date: '2026-11-07',
     app: 'image-api',
     text: 'Any mark as SVG or PNG by code, like `/api/airlines/VN/logo.svg`.',
+    items: [
+      'Logos, icons and tails, with `-mono` for the monochrome mark, ending in `.svg` or `.png`.',
+      '`?size=` sets the PNG width, from 16 to 1024 px.',
+      '`?color=` paints a monochrome mark, and `?dark=` gives the color an SVG switches to in dark mode.',
+    ],
   },
   {
     date: '2026-11-07',
@@ -154,11 +213,30 @@ const changes: EcosystemChange[] = [
     date: '2026-11-05',
     app: 'json-api',
     text: 'Every airline at `/api/airlines`, or one at `/api/airlines/VN`.',
+    items: [
+      'Each airline’s codes, country, brand colors and links to every SVG.',
+      'Find one by IATA code (VN), ICAO code (HVN), slug or name, in any case.',
+      'Open to any site, with no key.',
+    ],
   },
   {
     date: '2026-11-04',
     app: 'website',
     text: 'Browse and search the collection, with a page per airline and an SVG validator.',
+  },
+  // Both CDNs serve every package on npm on their own, so they count from
+  // 0.2.0, the package's first release out of alpha
+  {
+    date: '2026-11-04',
+    app: 'jsdelivr',
+    group: 'cdn',
+    text: 'Link any mark or the library straight from the npm package, with nothing to install.',
+  },
+  {
+    date: '2026-11-04',
+    app: 'unpkg',
+    group: 'cdn',
+    text: 'The same files at the same paths, so either CDN can stand in for the other.',
   },
   {
     date: '2026-06-03',
@@ -167,18 +245,9 @@ const changes: EcosystemChange[] = [
   },
 ]
 
-// The website isn't an ecosystem entry: it is where they are listed. The
-// framework packages, released together, share one entry as their group
+// The website isn't an ecosystem entry: it is where they are listed
 const apps = new Map([
   ['website', { name: 'Website', icon: 'solar:global-linear', to: '/' }],
-  [
-    'packages',
-    {
-      name: 'Framework packages',
-      icon: PACKAGES_ICON,
-      to: '/ecosystem#code',
-    },
-  ],
   ...ecosystem.map(
     (entry) =>
       [
@@ -188,63 +257,76 @@ const apps = new Map([
   ),
 ])
 
-// One log per app, newest launch first: its first change is its launch, the
-// rest its updates, newest first. Entries not out yet, which have no
-// changes, come first, as the next launches. An id that names no app fails
-// the build rather than showing under the wrong one.
-export interface EcosystemLog {
+// Every change, newest first, then each app not out yet ahead of them, as
+// the next to arrive. An id that names no app fails the build rather than
+// showing under the wrong one.
+export interface EcosystemApp {
   id: string
   name: string
   icon: string
   to: string
+}
+
+export interface EcosystemChange {
+  // The change's anchor on the page, such as figma-2026-12-02
+  id: string
+  app: EcosystemApp
+  // The name of the apps it was released with, if any, such as packages
+  group?: string
+  // Left out for an app not out yet
+  date?: string
+  // The app's launch, rather than an update to it
+  launch: boolean
+  // Where the app stands, on its launch only: its ecosystem status (In
+  // development, In review, Beta), or none once out and stable
   status?: string
-  launch?: { date: string; text: string }
-  updates: { date: string; text: string }[]
+  text?: string
+  // What it did at launch, or a release from the app's own changelog: its
+  // name and changes
+  title?: string
+  items?: string[]
 }
-
-const logs = new Map<string, EcosystemLog>()
-for (const change of [...changes].reverse()) {
-  const app = apps.get(change.app)
-  if (!app)
-    throw new Error(`Unknown app in the ecosystem changelog: ${change.app}`)
-  const log = logs.get(change.app)
-  if (log) log.updates.unshift({ date: change.date, text: change.text })
-  else
-    logs.set(change.app, {
-      id: change.app,
-      ...app,
-      launch: { date: change.date, text: change.text },
-      updates: [],
-    })
-}
-
-const upcoming: EcosystemLog[] = ecosystem
-  .filter((entry) => entry.status && entry.status !== 'Beta')
-  .filter((entry) => !logs.has(entry.id))
-  .map((entry) => ({
-    id: entry.id,
-    name: entry.name,
-    icon: entry.icon,
-    to: `/ecosystem#${entry.id}`,
-    status: entry.status,
-    updates: [],
-  }))
 
 // An app out but still in review, or in beta, keeps its ecosystem status
 const statuses = new Map(
   ecosystem
     .filter((entry) => entry.status)
-    .map((entry) => [entry.id, entry.status]),
+    .map((entry) => [entry.id, entry.status] as const),
 )
 
-export const ecosystemLogs: EcosystemLog[] = [
-  ...upcoming,
-  ...[...logs.values()]
-    .map((log) =>
-      // The framework packages are in beta together
-      log.id === 'packages' && PACKAGES_BETA
-        ? { ...log, status: 'Beta' }
-        : { ...log, status: statuses.get(log.id) },
-    )
-    .reverse(),
-]
+function appOf(id: string): EcosystemApp {
+  const app = apps.get(id)
+  if (!app) throw new Error(`Unknown app in the ecosystem changelog: ${id}`)
+  return { id, ...app }
+}
+
+const launched = new Set<string>()
+const dated: EcosystemChange[] = [...changes]
+  .reverse()
+  .map((change) => {
+    const launch = !launched.has(change.app)
+    launched.add(change.app)
+    return {
+      id: `${change.app}-${change.date}`,
+      app: appOf(change.app),
+      group: change.group,
+      date: change.date,
+      launch,
+      status: launch ? statuses.get(change.app) : undefined,
+      text: change.text,
+      items: change.items,
+    }
+  })
+  .reverse()
+
+const upcoming: EcosystemChange[] = ecosystem
+  .filter((entry) => entry.status && entry.status !== 'Beta')
+  .filter((entry) => !launched.has(entry.id))
+  .map((entry) => ({
+    id: entry.id,
+    app: appOf(entry.id),
+    launch: true,
+    status: entry.status,
+  }))
+
+export const ecosystemChanges: EcosystemChange[] = [...upcoming, ...dated]

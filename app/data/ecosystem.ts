@@ -15,8 +15,9 @@ const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 // files and data to apps built on them. A shipped entry offers a link, a
 // one-line snippet to copy, or both; one that hasn't shipped yet, or not
 // as stable, carries a status (still being built, waiting for a store's
-// review, or out as a beta) and links to its source until its store page is
-// public.
+// review, out as a beta, or a private app that each user builds and adds
+// to their own workspace, with no store page) and links to its source until
+// its store page is public.
 //
 // The homepage lists each entry under its group's name, linking to
 // /ecosystem#<id>.
@@ -56,7 +57,7 @@ export interface EcosystemEntry {
   // Files opened one at a time, such as each draw.io library: a row each,
   // with a button for each version of it
   files?: EcosystemFile[]
-  status?: 'In development' | 'In review' | 'Beta'
+  status?: 'In development' | 'In review' | 'Beta' | 'Private app'
 }
 
 export interface EcosystemDetail {
@@ -567,6 +568,7 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'design',
     description:
       'Select an element in the Designer and click a mark: it goes in as an image, uploaded to the site’s assets with alt text. Not on the Webflow Marketplace, whose review asks for a demo video on Loom or YouTube: add it to your workspace as a private app, or offer a video in an issue on GitHub to help bring it there.',
+    status: 'Private app',
     install: {
       intro:
         'Add it to your workspace as a private app. You need Node 22.18 or newer, and a Webflow account that is an admin of the workspace with two-factor authentication on, which Webflow asks for before it takes an extension upload.',
