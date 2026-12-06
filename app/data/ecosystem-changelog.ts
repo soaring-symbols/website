@@ -245,14 +245,20 @@ const changes: {
   },
 ]
 
-// The website isn't an ecosystem entry: it is where they are listed
+// The website isn't an ecosystem entry: it is where they are listed. Its
+// globe is Solar's bold one, filled like the apps' brand logos beside it
 const apps = new Map([
-  ['website', { name: 'Website', icon: 'solar:global-linear', to: '/' }],
+  ['website', { name: 'Website', icon: 'solar:global-bold', to: '/' }],
   ...ecosystem.map(
     (entry) =>
       [
         entry.id,
-        { name: entry.name, icon: entry.icon, to: `/ecosystem#${entry.id}` },
+        {
+          name: entry.name,
+          icon: entry.icon,
+          to: `/ecosystem#${entry.id}`,
+          terminal: entry.group,
+        },
       ] as const,
   ),
 ])
@@ -265,6 +271,9 @@ export interface EcosystemApp {
   name: string
   icon: string
   to: string
+  // Its ecosystem group, which the changelog shows as the terminal it
+  // arrives at; the website has none
+  terminal?: string
 }
 
 export interface EcosystemChange {

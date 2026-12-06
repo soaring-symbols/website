@@ -1,22 +1,16 @@
 <template>
-  <!-- A changelog date on split flaps, as a ticket prints it: the day and
-       the month in two runs with a gap between, like the columns of a
-       departure board. A status, where there is one, colors the lettering
-       as boards color theirs, and is read out and shown on hover with the
-       date. A date not set yet leaves its flaps blank. The changelog entry
-       already sets the date in a <time> element, so this is a plain span -->
+  <!-- A changelog date on split flaps, as a ticket prints it: the day, a
+       blank flap and the month in one run, like a row of a departure
+       board, in the board's own lettering. A date not set yet leaves its
+       flaps blank. The changelog entry already sets the date in a <time>
+       element, so this is a plain span -->
   <span
     :title="label"
-    class="flap-date inline-flex gap-1.5"
-    :class="[tone && `tone-${tone}`, { 'opacity-60': !date }]"
+    class="flap-date inline-flex"
+    :class="{ 'opacity-60': !date }"
   >
     <span class="sr-only">{{ label }}</span>
-    <FlapText
-      :text="date ? date.slice(8, 10) : ''"
-      :length="2"
-      aria-hidden="true"
-    />
-    <FlapText :text="month" :length="3" aria-hidden="true" />
+    <FlapText :text="flaps" :length="6" aria-hidden="true" />
   </span>
 </template>
 
@@ -25,16 +19,15 @@ const props = defineProps({
   // 2026-11-29, or a timestamp starting with it, or empty for a date not
   // set yet
   date: { type: String, default: '' },
-  // Where the entry stands, such as Landed or Beta, if anywhere
-  status: { type: String, default: '' },
-  // Its color: success (green), warning (amber) or secondary (indigo)
-  tone: { type: String, default: '' },
 })
 
 const MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
 
-const month = computed(() =>
-  props.date ? MONTHS[Number(props.date.slice(5, 7)) - 1] : '',
+// 29 NOV, the space a blank flap
+const flaps = computed(() =>
+  props.date
+    ? `${props.date.slice(8, 10)} ${MONTHS[Number(props.date.slice(5, 7)) - 1]}`
+    : '',
 )
 
 const FORMAT = new Intl.DateTimeFormat('en', {
@@ -44,33 +37,20 @@ const FORMAT = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 })
 
-// 29 November 2026, after the status where there is one
-const label = computed(() => {
-  const date = props.date
-    ? FORMAT.format(new Date(props.date))
-    : 'Date not set yet'
-  return props.status ? `${props.status}, ${date}` : date
-})
+// 29 November 2026
+const label = computed(() =>
+  props.date ? FORMAT.format(new Date(props.date)) : 'Date not set yet',
+)
 </script>
 
 <style scoped>
-/* Dates sit on smaller flaps than the homepage board */
+/* Dates sit on smaller flaps than the homepage board: as large as the
+   timeline's date column holds (a container, changelogVersion's indicator
+   in app.config.ts) beside its dot (1rem) and the gap to it (0.75rem), up
+   to 1.15rem. Over an entry on a phone, where no column holds it, it takes
+   the most */
 .flap-date {
-  --flap: 1.05rem;
   --flap-gap: 1.5px;
-}
-
-/* In the colors the homepage board gives its statuses */
-.tone-success {
-  --color-flap-ink: var(--ui-success);
-}
-
-.tone-warning {
-  --color-flap-ink: var(--ui-warning);
-}
-
-/* Teal would pass for the green beside it: indigo reads apart from both */
-.tone-secondary {
-  --color-flap-ink: var(--ui-color-secondary-400);
+  --flap: min(1.15rem, calc((100cqi - 1.75rem - 5 * var(--flap-gap)) / 6));
 }
 </style>

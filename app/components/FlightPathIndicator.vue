@@ -7,7 +7,7 @@
       :style="{ transform: `translate(-50%, calc(${y}px - 50%))` }"
     >
       <!-- Solar has no aircraft, only paper planes -->
-      <UIcon name="carbon:plane" class="size-5" />
+      <UIcon name="hugeicons:airplane-mode" class="size-5" />
     </span>
   </div>
 </template>

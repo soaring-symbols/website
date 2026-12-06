@@ -47,6 +47,8 @@
         <FlightPathIndicator />
       </template>
 
+      <!-- Each release printed as a ticket, its notes and who made it on
+           the stub -->
       <UChangelogVersion
         v-for="(release, index) in releases"
         :id="release.tag"
@@ -54,27 +56,39 @@
         :title="release.tag"
         :date="release.date"
         :description="release.summary || undefined"
-        :authors="authors"
-        :badge="
-          index === 0
-            ? {
-                label: 'Latest',
-                color: 'primary',
-                variant: 'subtle',
-              }
-            : undefined
-        "
-        :ui="{ title: 'font-mono' }"
       >
         <!-- The release date as a ticket prints it, 29 NOV, on the flaps -->
         <template #date>
           <FlapDate :date="release.date" />
         </template>
 
+        <!-- The ticket's printed line: a release, and the latest one -->
+        <template #badge>
+          <TicketLine
+            icon="solar:box-linear"
+            :parts="[
+              { label: 'Release' },
+              ...(index === 0
+                ? [{ label: 'Latest', class: 'text-success' }]
+                : []),
+            ]"
+          />
+        </template>
+
         <template #body>
-          <!-- GitHub renders and sanitizes the notes -->
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <div class="release-notes mt-4" v-html="release.html" />
+          <div>
+            <!-- GitHub renders and sanitizes the notes -->
+            <!-- eslint-disable-next-line vue/no-v-html -->
+            <div class="release-notes" v-html="release.html" />
+
+            <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5">
+              <UUser
+                v-for="author in authors"
+                :key="author.name"
+                v-bind="author"
+              />
+            </div>
+          </div>
         </template>
       </UChangelogVersion>
     </UChangelogVersions>

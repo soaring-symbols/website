@@ -115,3 +115,76 @@ body {
 @utility cap-center {
   translate: 0 0.1em;
 }
+
+/* Each changelog entry is printed as a ticket (changelogVersion in
+   app.config.ts): its header and, where it has one, the body below it as
+   a stub, torn apart along a perforation with a notch bitten out of either
+   side. The outline is drawn round the cut shape, notches included, by
+   four 1px shadows on the whole ticket. Named apart from the homepage's
+   boarding pass (BoardingPass.vue), whose own .ticket has its own tear */
+.changelog-ticket {
+  filter: drop-shadow(1px 0 0 var(--ui-border))
+    drop-shadow(-1px 0 0 var(--ui-border)) drop-shadow(0 1px 0 var(--ui-border))
+    drop-shadow(0 -1px 0 var(--ui-border));
+}
+
+.changelog-ticket > * {
+  --notch: 0.75rem;
+  position: relative;
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+/* The stub, under the header */
+.changelog-ticket > :not([data-slot='header']) {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+@media (width >= 40rem) {
+  .changelog-ticket > :not([data-slot='header']) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Torn along the edge it shares with the other part: a notch at either
+   end of it */
+.changelog-ticket > :not(:last-child) {
+  --tear: bottom;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.changelog-ticket > :not(:first-child) {
+  --tear: top;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.changelog-ticket > :not(:only-child) {
+  mask:
+    radial-gradient(
+        circle at left var(--tear),
+        transparent var(--notch),
+        #000 calc(var(--notch) + 0.5px)
+      )
+      left / 51% 100% no-repeat,
+    radial-gradient(
+        circle at right var(--tear),
+        transparent var(--notch),
+        #000 calc(var(--notch) + 0.5px)
+      )
+      right / 51% 100% no-repeat;
+}
+
+/* The perforation between the notches */
+.changelog-ticket > :not(:first-child)::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--notch) + 0.5rem) auto;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--ui-border-accented) 0 6px,
+    transparent 6px 12px
+  );
+}
