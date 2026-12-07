@@ -1,0 +1,6 @@
+// A change is a paragraph and a list, with no heading: the page shows the
+// app's name as its title
+{
+  "extends": "../../.markdownlint.jsonc",
+  "MD041": false
+}

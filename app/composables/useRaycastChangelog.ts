@@ -46,7 +46,7 @@ function parseChangelog(markdown: string): RaycastRelease[] {
 // is true, as the package's releases are: the extension ships on the
 // store's schedule, not the site's. A failed read keeps what the page has,
 // an empty list when the build couldn't reach GitHub either, and the page
-// then falls back to the hand-written entries.
+// then shows only the extension's launch, from content/changelog/raycast.md.
 export function useRaycastChangelog(shown: () => boolean = () => true) {
   const { data } = useAsyncData('raycast-changelog', () =>
     fetchRaycastChangelog().catch(() => []),

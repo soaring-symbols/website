@@ -11,7 +11,7 @@ Live at <https://soaringsymbols.org>.
 - `/validate`: checks SVGs against the contribution guidelines and fixes what it can, in the browser
 - `/ecosystem`: every integration (npm, CDN, the API, the MCP server, the apps and plugins and more), with each one's main uses
 - `/docs` and its pages: the JavaScript API, the CDN, the React, Vue and Svelte components, the JSON and image API and the MCP server. The package's own references are read from it: `API.md` from `node_modules`, each framework package's `README.md` from jsDelivr at build time, the rest written in `content/docs/` (`app/data/docs.ts` lists them)
-- `/changelog`: the package's GitHub releases
+- `/changelog`: the package's releases, from the notes files in its repository, and what changed around it
 - `/brand`: the Soaring Symbols logos and icons, to download
 - `/privacy` and `/terms`: the privacy policy and terms of service, for the website, the API, the package and every app (the app stores ask for both)
 - `/api/airlines` and `/api/alliances`: JSON and image API, no key needed (every parameter on `/docs/api`)
@@ -34,6 +34,8 @@ bun run dev:local
 ```
 
 It builds the package, copies its `dist/` into `node_modules` and starts the dev server (`node scripts/use-local-package.mjs --no-build` only copies). Restart it after each change to the package, since `nuxt.config.ts` reads the data when the server starts. `bun install --force` goes back to the release from npm.
+
+The changelog's Package tab reads the release notes (`releases/` in the package's repository) from its `main` on GitHub, at build time and when the dev server starts. To see notes not yet on `main`, point `RELEASES_CHECKOUT` in `.env` at a checkout of the repository (`RELEASES_CHECKOUT=../soaring-symbols`) and restart the dev server; remove it to read GitHub again.
 
 ## Deployment
 

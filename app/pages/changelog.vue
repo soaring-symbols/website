@@ -42,7 +42,7 @@
       class="py-12 sm:py-16"
     />
 
-    <UChangelogVersions v-else-if="releases?.length" class="py-12 sm:py-16">
+    <UChangelogVersions v-else-if="releases.length" class="py-12 sm:py-16">
       <template #indicator>
         <FlightPathIndicator />
       </template>
@@ -53,9 +53,9 @@
         v-for="(release, index) in releases"
         :id="release.tag"
         :key="release.tag"
-        :title="release.tag"
+        :title="release.name ?? release.tag"
         :date="release.date"
-        :description="release.summary || undefined"
+        :description="release.summary"
       >
         <!-- The release date as a ticket prints it, 29 NOV, on the flaps -->
         <template #date>
@@ -68,6 +68,7 @@
             icon="solar:box-linear"
             :parts="[
               { label: 'Release' },
+              ...(release.name ? [{ label: release.tag }] : []),
               ...(index === 0
                 ? [{ label: 'Latest', class: 'text-success' }]
                 : []),
@@ -77,13 +78,18 @@
 
         <template #body>
           <div>
-            <!-- GitHub renders and sanitizes the notes -->
-            <!-- eslint-disable-next-line vue/no-v-html -->
-            <div class="release-notes" v-html="release.html" />
+            <ContentRenderer
+              :value="release.notes"
+              :prose="false"
+              class="release-notes"
+            />
 
-            <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5">
+            <div
+              v-if="release.authors.length"
+              class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5"
+            >
               <UUser
-                v-for="author in authors"
+                v-for="author in release.authors"
                 :key="author.name"
                 v-bind="author"
               />
@@ -98,7 +104,7 @@
       class="my-16"
       icon="solar:document-text-linear"
       title="The releases couldn't be loaded"
-      description="GitHub didn't answer just now. Every release and its notes are on GitHub."
+      description="This build couldn't read them. Every release and its notes are on GitHub."
       :actions="[
         {
           label: 'Open the releases',
@@ -112,7 +118,11 @@
 </template>
 
 <script setup>
-import { withAppReleases } from '~/data/ecosystem-changelog'
+import {
+  changelogEntries,
+  ecosystemChanges,
+  withAppReleases,
+} from '~/data/ecosystem-changelog'
 
 const meta = {
   title: 'Changelog',
@@ -146,42 +156,81 @@ const tab = computed({
     }),
 })
 
-// The releases, read again in the browser only once the Package tab shows
-const releases = useReleases(() => tab.value === 'package')
-
-// The Raycast extension's releases come from its own changelog, read once
-// the Ecosystem tab shows; until then, or if GitHub doesn't answer, its
-// hand-written entries stand in
-const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
-
-// Its hand-written updates give way to the releases in its changelog
-const changes = computed(() =>
-  withAppReleases('raycast', raycastReleases.value, RAYCAST_CHANGELOG_URL),
+// The package's releases, from the notes files in its repository, read at
+// build time (the releases collection in content.config.ts), newest first
+const { data: releaseFiles } = await useAsyncData('releases', () =>
+  queryCollection('releases')
+    .select('stem', 'name', 'date', 'summary', 'authors', 'body')
+    .all(),
+)
+const releases = computed(() =>
+  (releaseFiles.value ?? [])
+    .map((file) => ({
+      tag: file.stem.split('/').pop(),
+      name: file.name,
+      date: new Date(file.date).toISOString().slice(0, 10),
+      summary: file.summary,
+      notes: file,
+      authors: (file.authors ?? []).map(toAuthor),
+    }))
+    // Numeric, so v0.10.0 comes before v0.9.0
+    .sort((a, b) => b.tag.localeCompare(a.tag, 'en', { numeric: true })),
 )
 
-// Who makes the releases: the maintainer, with Claude Code
-const authors = [
-  {
-    name: 'Anh Thang',
-    description: '@anhthang',
-    avatar: { src: 'https://github.com/anhthang.png?size=64', loading: 'lazy' },
-    to: 'https://github.com/anhthang',
-    target: '_blank',
+// A release's author: a GitHub username, or a name with an icon (in its
+// color) or an avatar, for one without, as keebdex credits its releases
+function toAuthor(author) {
+  if (typeof author === 'string') {
+    return {
+      name: author,
+      avatar: {
+        src: `https://github.com/${author}.png?size=64`,
+        loading: 'lazy',
+      },
+      to: `https://github.com/${author}`,
+      target: '_blank',
+      ui: { wrapper: 'cap-center' },
+    }
+  }
+  return {
+    name: author.name,
+    avatar: author.avatar
+      ? { src: author.avatar, loading: 'lazy' }
+      : {
+          icon: author.icon,
+          style: author.color && { color: author.color },
+          ui: { icon: author.color ? 'text-current' : undefined },
+        },
+    to: author.to,
+    target: author.to ? '_blank' : undefined,
     ui: { wrapper: 'cap-center' },
-  },
-  {
-    name: 'Claude',
-    description: 'Claude Code',
-    avatar: { icon: 'simple-icons:claude', ui: { icon: 'text-[#d97757]' } },
-    to: 'https://claude.com/claude-code',
-    target: '_blank',
-    ui: { wrapper: 'cap-center' },
-  },
-]
+  }
+}
+
+// The Raycast extension's releases come from its own changelog, read once
+// the Ecosystem tab shows; until then, or if GitHub doesn't answer, only its
+// launch shows
+const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
+
+// The changes written in content/changelog, one file per app, read while
+// prerendering; only their entries go into the page's payload
+const { data: written } = await useAsyncData('ecosystem-changelog', async () =>
+  (
+    await queryCollection('changelog').select('stem', 'group', 'body').all()
+  ).flatMap(changelogEntries),
+)
+const changes = computed(() =>
+  withAppReleases(
+    ecosystemChanges(written.value ?? []),
+    'raycast',
+    raycastReleases.value,
+    RAYCAST_CHANGELOG_URL,
+  ),
+)
 </script>
 
 <style scoped>
-/* The notes are GitHub's HTML, so they are styled here rather than with
+/* The notes are rendered Markdown, so they are styled here rather than with
    utility classes */
 .release-notes {
   color: var(--ui-text);
@@ -233,8 +282,7 @@ const authors = [
   text-decoration-thickness: 2px;
 }
 
-.release-notes :deep(code),
-.release-notes :deep(tt) {
+.release-notes :deep(code) {
   font-family: var(--font-mono);
   font-size: 0.875em;
 }

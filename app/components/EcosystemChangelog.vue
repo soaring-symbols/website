@@ -106,8 +106,8 @@
 
 <script setup>
 const props = defineProps({
-  // ecosystemChanges (app/data/ecosystem-changelog.ts), with the Raycast
-  // extension's releases read in
+  // ecosystemChanges (app/data/ecosystem-changelog.ts), from the files in
+  // content/changelog, with the Raycast extension's releases read in
   changes: { type: Array, required: true },
 })
 
