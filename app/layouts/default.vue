@@ -226,7 +226,8 @@ const under = (...paths) =>
 // sections of one page would both be lit otherwise
 const at = (path, hash) => route.path === path && route.hash === hash
 
-// Browse opens the two halves of the collection, airlines and alliances, and
+// Browse opens the two halves of the collection, airlines and alliances,
+// Docs the reference for the API (the changelog sits in the footer), and
 // Ecosystem its three groups (on phones; the header lists every entry, from
 // ecosystemMenu); each stays lit on any page below it
 const nav = computed(() => [
@@ -268,7 +269,12 @@ const nav = computed(() => [
       active: at('/ecosystem', `#${group.id}`),
     })),
   },
-  { label: 'Changelog', to: '/changelog', icon: 'solar:history-linear' },
+  {
+    label: 'Docs',
+    to: '/docs/api',
+    icon: 'solar:book-2-linear',
+    active: under('/docs'),
+  },
 ])
 
 // The header's Ecosystem menu: each group with its entries, in the order the
@@ -308,6 +314,7 @@ const mobileNav = computed(() =>
 // Disclaimer buttons have no room on phones, so they are listed here
 // Pages the header has no room for; the rest are a click away up there
 const footerLinks = [
+  { label: 'Changelog', to: '/changelog' },
   { label: 'Brand', to: '/brand' },
   { label: 'Used by', to: '/used-by' },
   { label: 'Contributing', to: CONTRIBUTING_URL, target: '_blank' },
