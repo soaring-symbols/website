@@ -1,3 +1,7 @@
+## 2026-12-07
+
+A docs section: getting started, the JavaScript API and CDN links, the React, Vue and Svelte components, and the image API and MCP server.
+
 ## 2026-11-21
 
 The validate page compares two SVGs by shape alone, and zooms into previews with a pinch or drag.
