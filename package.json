@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^4.13.1",
     "@resvg/resvg-wasm": "^2.6.2",
     "@soaring-symbols/vue": "0.6.3-beta.0",

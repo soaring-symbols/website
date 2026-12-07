@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import app from './package.json'
+import { docsPages } from './app/data/docs'
 
 const require = createRequire(import.meta.url)
 const soaringSymbolsDir = resolve(
@@ -61,6 +62,8 @@ export default defineNuxtConfig({
     // nuxt-og-image doesn't hand the site fonts to the social cards
     '@nuxt/fonts',
     '@nuxt/ui',
+    // After @nuxt/ui, whose prose components then style the Markdown
+    '@nuxt/content',
     '@nuxt/image',
     'nuxt-og-image',
   ],
@@ -72,6 +75,28 @@ export default defineNuxtConfig({
   fonts: {
     defaults: {
       weights: [400, 600, 800],
+    },
+  },
+
+  // The docs pages, written in Markdown under content/docs. Every one is
+  // prerendered, and a navigation in the browser loads its payload, so the
+  // Worker never queries the content database
+  content: {
+    // Node's own SQLite (Node 22.5 or later) for the build, with nothing
+    // native to compile
+    experimental: { sqliteConnector: 'native' },
+    // Code blocks in Catppuccin: Latte in light mode, Macchiato in dark,
+    // Frappé where neither applies
+    build: {
+      markdown: {
+        highlight: {
+          theme: {
+            default: 'catppuccin-frappe',
+            light: 'catppuccin-latte',
+            dark: 'catppuccin-macchiato',
+          },
+        },
+      },
     },
   },
 
@@ -170,6 +195,7 @@ export default defineNuxtConfig({
         '/airlines',
         '/validate',
         '/ecosystem',
+        ...docsPages.map((page) => page.path),
         '/used-by',
         '/brand',
         '/changelog',

@@ -1,10 +1,5 @@
 import { version } from 'soaring-symbols/package.json'
-import {
-  FRAMEWORKS,
-  PACKAGES_BETA,
-  packageInstall,
-  packageReadmeLink,
-} from '~/utils/usage'
+import { FRAMEWORKS, PACKAGES_BETA, packageInstall } from '~/utils/usage'
 
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
@@ -50,6 +45,9 @@ export interface EcosystemEntry {
   // users can report a problem or fix one; shown as a GitHub button beside
   // the link
   source?: string
+  // Its full reference on this site, linked from the foot of its slideover,
+  // whose details then keep to the main uses
+  docs?: { label: string; to: string }
   // One line, such as a URL, with a label above it saying what it is
   snippet?: { label: string; code: string }
   // How to install an app with no store page to install it from yet
@@ -171,7 +169,7 @@ const PACKAGE_DETAILS: EcosystemDetail[] = [
   },
   {
     term: 'size, baseUrl',
-    text: 'Its size, and files served from your own site or another CDN: the README, linked under the examples, has every prop.',
+    text: 'Its size, and files served from your own site or another CDN: the docs, linked below, have every prop.',
   },
 ]
 
@@ -229,7 +227,6 @@ function frameworkPackage({
             code: `<AirlineLogo airline="9G" type="logo" ${attr('since', 2025)} />`,
           },
         ],
-        link: packageReadmeLink(id, label),
       },
     ],
     link: {
@@ -238,6 +235,7 @@ function frameworkPackage({
       to: `https://www.npmjs.com/package/${pkg}`,
     },
     source: `https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/${id}`,
+    docs: { label: `The ${label} docs`, to: `/docs/${id}` },
   }
 }
 
@@ -293,6 +291,7 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'An airline’s logo, by its slug',
       code: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/<slug>/logo.svg',
     },
+    docs: { label: 'The CDN docs', to: '/docs/cdn' },
   },
   {
     id: 'unpkg',
@@ -319,6 +318,7 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'An airline’s logo, by its slug',
       code: 'https://unpkg.com/soaring-symbols/dist/airlines/<slug>/logo.svg',
     },
+    docs: { label: 'The CDN docs', to: '/docs/cdn#unpkg' },
   },
   {
     id: 'json-api',
@@ -337,16 +337,8 @@ export const ecosystem: EcosystemEntry[] = [
         text: 'Every airline holding an IATA or ICAO code, such as SL for Thai Lion Air and SAS Connect; add &former=true for those that held it before.',
       },
       {
-        term: '?cargo=true',
-        text: 'Only the cargo airlines and the cargo brands of passenger airlines, such as Cargolux; cargo=false leaves them out. Works with ?code= too.',
-      },
-      {
         term: '/api/airlines/<code>',
         text: 'One airline by IATA or ICAO code, slug or name, current or former, or another name it goes by (SWISS); a 404 with a hint when nothing matches.',
-      },
-      {
-        term: 'former, history',
-        text: 'A renamed airline’s former names, and the years each older logo was used.',
       },
       {
         term: '/api/alliances',
@@ -357,6 +349,7 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'Vietnam Airlines, by its IATA code',
       code: 'https://soaringsymbols.org/api/airlines/VN',
     },
+    docs: { label: 'The API docs', to: '/docs/api#airlines' },
   },
   {
     id: 'image-api',
@@ -375,10 +368,6 @@ export const ecosystem: EcosystemEntry[] = [
         text: 'A hex color for a monochrome mark, such as fff.',
       },
       {
-        term: '?dark=',
-        text: 'The color a monochrome SVG switches to in dark mode.',
-      },
-      {
         term: '?size=',
         text: 'The PNG width in pixels, from 16 to 1024 (256 by default).',
       },
@@ -387,13 +376,17 @@ export const ecosystem: EcosystemEntry[] = [
         text: 'Crops the square canvas to the drawing, so a horizontal logo fills a wide box instead of a square with space above and below.',
       },
       {
-        term: '/api/alliances/<slug>/',
-        text: 'Alliance marks, the same way, with icon and logo files.',
+        term: '?preset=',
+        text: 'The PNG sizes Apple Wallet and Google Wallet ask for: apple-wallet (with @2x and @3x) or google-wallet.',
       },
     ],
     snippet: {
       label: 'Vietnam Airlines’ mono icon, in white, as a 128 px PNG',
       code: 'https://soaringsymbols.org/api/airlines/VN/icon-mono.png?color=fff&size=128',
+    },
+    docs: {
+      label: 'The API docs, with every parameter',
+      to: '/docs/api#images',
     },
   },
   {
@@ -521,6 +514,7 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'The server’s URL',
       code: 'https://soaringsymbols.org/mcp',
     },
+    docs: { label: 'The MCP server docs', to: '/docs/mcp' },
   },
   {
     id: 'raycast',

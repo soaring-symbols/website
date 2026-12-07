@@ -1,0 +1,118 @@
+---
+title: MCP server
+description: Let an AI assistant such as Claude, Cursor or VS Code look airlines up and fetch their marks, as SVG source for your code or as images it can see. No key, nothing to install.
+---
+
+A remote [Model Context Protocol](https://modelcontextprotocol.io) server over Streamable HTTP, with read-only tools. It answers from the same data as the [JSON and image API](/docs/api).
+
+```txt [The server's URL]
+https://soaringsymbols.org/mcp
+```
+
+## Set it up
+
+::code-group
+
+```sh [Claude Code]
+claude mcp add --transport http soaring-symbols https://soaringsymbols.org/mcp
+```
+
+```sh [Codex]
+codex mcp add soaring-symbols --url https://soaringsymbols.org/mcp
+```
+
+```json [VS Code]
+{
+  "servers": {
+    "soaring-symbols": {
+      "type": "http",
+      "url": "https://soaringsymbols.org/mcp"
+    }
+  }
+}
+```
+
+```json [Cursor]
+{
+  "mcpServers": {
+    "soaring-symbols": {
+      "url": "https://soaringsymbols.org/mcp"
+    }
+  }
+}
+```
+
+```json [Antigravity]
+{
+  "mcpServers": {
+    "soaring-symbols": {
+      "serverUrl": "https://soaringsymbols.org/mcp"
+    }
+  }
+}
+```
+
+::
+
+| Client | Where it goes |
+| :--- | :--- |
+| Claude apps | Settings, Connectors: add a custom connector with the URL. |
+| Claude Code | Run the command in a terminal. |
+| Codex | Run the command, or add `[mcp_servers.soaring-symbols]` with `url = "https://soaringsymbols.org/mcp"` to `~/.codex/config.toml`. |
+| VS Code | `.vscode/mcp.json` in your project. |
+| Cursor | `.cursor/mcp.json` in your project. |
+| Antigravity | `mcp_config.json`, from the agent panel's MCP servers: Manage MCP Servers, then View raw config. |
+
+## Tools
+
+### search_airlines
+
+Finds airlines by name, another name they go by, a former name, IATA or ICAO code or callsign, best matches first, and returns a short summary of each. Call `get_airline` for the full entry.
+
+| Parameter | What it does |
+| :--- | :--- |
+| `query` | Text to match: a code (`VN`, `HVN`), a name or part of one (`vietnam`), another name (`SWISS`) or a former name. |
+| `country` | ISO 3166-1 alpha-2 code, such as `VN`. |
+| `alliance` | An alliance's name or slug, such as `SkyTeam` or `star-alliance`. |
+| `hub` | IATA code of a hub airport, such as `SGN`. |
+| `cargo` | `true` for cargo airlines only, `false` for the others. |
+| `defunct` | `true` for airlines that ceased only, `false` for active ones only. |
+| `limit` | At most this many results. |
+
+### get_airline
+
+One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) returns it: codes, callsign, country, hubs, alliance, brand color, which marks exist, its older marks, and links to its page and every SVG.
+
+| Parameter | What it does |
+| :--- | :--- |
+| `airline` | IATA code, ICAO code, slug or name, such as `VN` or `swiss`. |
+
+### get_mark
+
+One logo, icon or tail of an airline or an alliance, as SVG source to put in code or a design, or as a PNG the assistant can look at.
+
+| Parameter | What it does |
+| :--- | :--- |
+| `airline` | IATA code, ICAO code, slug or name. Give this or `alliance`. |
+| `alliance` | An alliance's name or slug, instead of `airline`. |
+| `type` | `icon`, `logo` (the default), `logo-stacked` or `tail`. Alliances have `icon` and `logo`. |
+| `variant` | `color` (the default), `mono` or `dark`. |
+| `color` | A hex color for a `mono` mark, such as `fff`. |
+| `since` | The year an older mark came in, from the entry's `history`. |
+| `format` | `svg` (the default) for the source, `png` for an image. |
+| `size` | The PNG's width in pixels, from 16 to 1024. |
+| `crop` | `true` to crop the square canvas to the drawing, so a wide logo fills a wide box. |
+
+### list_alliances and get_alliance
+
+`list_alliances` lists every alliance with how many of the catalog's airlines belong to it and which marks it has. `get_alliance` takes an `alliance` by name or slug and returns its website, founding year, brand color, marks with links and member airlines.
+
+## Try it
+
+Ask your assistant things like:
+
+- "Which airlines have a hub at SGN?"
+- "Show me Lufthansa's logo for a dark background."
+- "Give me the SVG of Vietnam Airlines' icon in white, for my React app."
+
+The marks are trademarks of their airlines: the server tells the assistant to use them only to identify the airline, never to suggest an endorsement.
