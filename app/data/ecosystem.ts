@@ -101,8 +101,9 @@ export interface EcosystemFile {
 // tools that look an airline up for them
 export type EcosystemGroup = 'code' | 'design' | 'apps'
 
-// Each group lists its entries in the order written below, or by name,
-// so a long list needs no place picked for each new entry
+// Each group lists its entries in the order written below, or by name
+// (after the ones it puts first), so a long list needs no place picked for
+// each new entry
 export const ecosystemGroups: {
   id: EcosystemGroup
   title: string
@@ -112,13 +113,15 @@ export const ecosystemGroups: {
   // The group's pictogram, on the homepage, in the menu and in search
   icon: string
   sortByName?: boolean
+  // With sortByName, the entries shown before the others, in this order
+  first?: string[]
 }[] = [
   {
     id: 'code',
     title: 'In your code',
     description:
-      'Alongside the npm package: components for React, Vue and Svelte, or the files and data over the web, from a CDN or the JSON and image API, with no key.',
-    summary: 'Components, CDNs and the JSON and image API.',
+      'Alongside the npm package: components for React, Vue and Svelte, or the data and files over the web, from the JSON and image API or a CDN, with no key.',
+    summary: 'Components, the JSON and image API, and CDNs.',
     icon: 'solar:code-square-linear',
   },
   {
@@ -138,6 +141,8 @@ export const ecosystemGroups: {
     summary: 'The MCP server, Raycast and more.',
     icon: 'solar:widget-2-linear',
     sortByName: true,
+    // The ones people look for first
+    first: ['mcp', 'raycast'],
   },
 ]
 
@@ -259,68 +264,6 @@ const DRAWIO_DIST = `https://cdn.jsdelivr.net/npm/@soaring-symbols/drawio@${RELE
 export const ecosystem: EcosystemEntry[] = [
   ...FRAMEWORKS.map(frameworkPackage),
   {
-    id: 'jsdelivr',
-    name: 'jsDelivr CDN',
-    icon: 'simple-icons:jsdelivr',
-    group: 'code',
-    description:
-      'Link any mark straight from the npm package, with nothing to install. The slug is the airline’s name in lowercase with hyphens, like vietnam-airlines.',
-    details: [
-      {
-        term: 'icon, tail, logo-stacked',
-        text: 'The other marks, in place of logo; logo-stacked is the vertical lockup, for airlines that have one.',
-      },
-      {
-        term: '-mono, -dark',
-        text: 'Before .svg: the monochrome mark, or the one for dark backgrounds.',
-      },
-      {
-        term: '<slug>/history/<year>/',
-        text: 'Older logos, by the year each came in.',
-      },
-      {
-        term: `soaring-symbols@${RELEASE_LINE}`,
-        text: 'A release line, for fixes without breaking changes; pin an exact release to keep files as they are.',
-      },
-      {
-        term: '<old slug>/',
-        text: 'A renamed airline’s old slug shows its current marks.',
-      },
-    ],
-    snippet: {
-      label: 'An airline’s logo, by its slug',
-      code: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/<slug>/logo.svg',
-    },
-    docs: { label: 'The CDN docs', to: '/docs/cdn' },
-  },
-  {
-    id: 'unpkg',
-    name: 'unpkg CDN',
-    icon: 'simple-icons:unpkg',
-    group: 'code',
-    description:
-      'The same files from the npm package on another CDN, at the same paths, so either one can stand in for the other.',
-    details: [
-      {
-        term: `soaring-symbols@${RELEASE_LINE}`,
-        text: 'Redirects to the newest release in the line within minutes of publishing.',
-      },
-      {
-        term: 'dist/index.js',
-        text: 'The library as an ES module, for pages without a bundler.',
-      },
-      {
-        term: '?module',
-        text: 'Imports the SVG fixer, which then loads its resvg dependency from unpkg too.',
-      },
-    ],
-    snippet: {
-      label: 'An airline’s logo, by its slug',
-      code: 'https://unpkg.com/soaring-symbols/dist/airlines/<slug>/logo.svg',
-    },
-    docs: { label: 'The CDN docs', to: '/docs/cdn#unpkg' },
-  },
-  {
     id: 'json-api',
     name: 'JSON API',
     icon: 'simple-icons:json',
@@ -388,6 +331,68 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'The API docs, with every parameter',
       to: '/docs/api#images',
     },
+  },
+  {
+    id: 'jsdelivr',
+    name: 'jsDelivr CDN',
+    icon: 'simple-icons:jsdelivr',
+    group: 'code',
+    description:
+      'Link any mark straight from the npm package, with nothing to install. The slug is the airline’s name in lowercase with hyphens, like vietnam-airlines.',
+    details: [
+      {
+        term: 'icon, tail, logo-stacked',
+        text: 'The other marks, in place of logo; logo-stacked is the vertical lockup, for airlines that have one.',
+      },
+      {
+        term: '-mono, -dark',
+        text: 'Before .svg: the monochrome mark, or the one for dark backgrounds.',
+      },
+      {
+        term: '<slug>/history/<year>/',
+        text: 'Older logos, by the year each came in.',
+      },
+      {
+        term: `soaring-symbols@${RELEASE_LINE}`,
+        text: 'A release line, for fixes without breaking changes; pin an exact release to keep files as they are.',
+      },
+      {
+        term: '<old slug>/',
+        text: 'A renamed airline’s old slug shows its current marks.',
+      },
+    ],
+    snippet: {
+      label: 'An airline’s logo, by its slug',
+      code: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/<slug>/logo.svg',
+    },
+    docs: { label: 'The CDN docs', to: '/docs/cdn' },
+  },
+  {
+    id: 'unpkg',
+    name: 'unpkg CDN',
+    icon: 'simple-icons:unpkg',
+    group: 'code',
+    description:
+      'The same files from the npm package on another CDN, at the same paths, so either one can stand in for the other.',
+    details: [
+      {
+        term: `soaring-symbols@${RELEASE_LINE}`,
+        text: 'Redirects to the newest release in the line within minutes of publishing.',
+      },
+      {
+        term: 'dist/index.js',
+        text: 'The library as an ES module, for pages without a bundler.',
+      },
+      {
+        term: '?module',
+        text: 'Imports the SVG fixer, which then loads its resvg dependency from unpkg too.',
+      },
+    ],
+    snippet: {
+      label: 'An airline’s logo, by its slug',
+      code: 'https://unpkg.com/soaring-symbols/dist/airlines/<slug>/logo.svg',
+    },
+    docs: { label: 'The CDN docs', to: '/docs/cdn#unpkg' },
   },
   {
     id: 'mcp',
@@ -808,14 +813,22 @@ export const ecosystem: EcosystemEntry[] = [
 ]
 
 // One group's entries in the order the pages show them (see
-// ecosystemGroups): code as listed above, the packages before the files and
-// APIs, simplest first; design tools and apps by name, easy to scan
+// ecosystemGroups): code as listed above, the packages, then the APIs, then
+// the CDNs; design tools and apps by name, easy to scan, after any the
+// group puts first
 export function ecosystemEntries(group: EcosystemGroup) {
   const entries = ecosystem.filter((entry) => entry.group === group)
-  if (!ecosystemGroups.find((g) => g.id === group)?.sortByName) return entries
+  const { sortByName, first = [] } =
+    ecosystemGroups.find((g) => g.id === group) ?? {}
+  if (!sortByName) return entries
+  // Those not put first rank after them, by name
+  const rank = (id: string) =>
+    first.includes(id) ? first.indexOf(id) : first.length
 
-  return entries.sort((a, b) =>
-    a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
+  return entries.sort(
+    (a, b) =>
+      rank(a.id) - rank(b.id) ||
+      a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
   )
 }
 
