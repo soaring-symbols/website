@@ -1,10 +1,5 @@
 import { version } from 'soaring-symbols/package.json'
-import {
-  FRAMEWORKS,
-  PACKAGES_BETA,
-  packageInstall,
-  packageReadmeLink,
-} from '~/utils/usage'
+import { FRAMEWORKS, PACKAGES_BETA, packageInstall } from '~/utils/usage'
 
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
@@ -174,7 +169,7 @@ const PACKAGE_DETAILS: EcosystemDetail[] = [
   },
   {
     term: 'size, baseUrl',
-    text: 'Its size, and files served from your own site or another CDN: the README, linked under the examples, has every prop.',
+    text: 'Its size, and files served from your own site or another CDN: the docs, linked below, have every prop.',
   },
 ]
 
@@ -232,7 +227,6 @@ function frameworkPackage({
             code: `<AirlineLogo airline="9G" type="logo" ${attr('since', 2025)} />`,
           },
         ],
-        link: packageReadmeLink(id, label),
       },
     ],
     link: {

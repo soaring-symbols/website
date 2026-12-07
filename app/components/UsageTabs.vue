@@ -54,7 +54,8 @@
             />
           </div>
         </div>
-        <!-- Where the rest is, such as a package's README -->
+        <!-- Where the rest is: a docs page, or a page on another site, which
+             opens in a new tab under the arrow pointing out -->
         <div v-if="tab.link" class="mt-auto py-3 ps-5 pe-3">
           <ULink
             :to="tab.link.to"
@@ -62,7 +63,14 @@
             class="inline-flex items-center gap-1 text-xs font-semibold text-code-ink/70 underline decoration-code-ink/25 underline-offset-4 hover:text-code-ink hover:decoration-current"
           >
             {{ tab.link.label }}
-            <UIcon name="solar:arrow-right-up-linear" class="size-3.5" />
+            <UIcon
+              :name="
+                tab.link.to.startsWith('http')
+                  ? 'solar:arrow-right-up-linear'
+                  : 'solar:arrow-right-linear'
+              "
+              class="size-3.5"
+            />
           </ULink>
         </div>
       </div>

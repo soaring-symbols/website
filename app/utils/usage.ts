@@ -54,20 +54,15 @@ export function usageCssTab(
   }
 }
 
-// Where each usage tab's rest is, linked under its lines: the package's API
-// reference, a framework package's README, the ecosystem page's entry
-const REPO = 'https://github.com/soaring-symbols/soaring-symbols/blob/main'
+// Where each usage tab's rest is, linked under its lines: its docs page
 export const USAGE_LINKS = {
-  npm: { label: 'The full reference in API.md', to: `${REPO}/API.md` },
-  cdn: { label: 'More on the ecosystem page', to: '/ecosystem#jsdelivr' },
-  api: { label: 'More on the ecosystem page', to: '/ecosystem#json-api' },
+  npm: { label: 'More in the JavaScript API docs', to: '/docs/package' },
+  cdn: { label: 'More in the CDN docs', to: '/docs/cdn' },
+  api: { label: 'More in the API docs', to: '/docs/api' },
 }
 
-export function packageReadmeLink(id: string, label: string) {
-  return {
-    label: `More in the ${label} README`,
-    to: `${REPO}/packages/${id}/README.md`,
-  }
+export function packageDocsLink(id: string, label: string) {
+  return { label: `More in the ${label} docs`, to: `/docs/${id}` }
 }
 
 // The framework packages and how each writes a component in sample code:
@@ -171,7 +166,7 @@ export function usageComponentTabs(
           ]),
         },
       ].filter((item) => !!item),
-      link: packageReadmeLink(id, label),
+      link: packageDocsLink(id, label),
     }
   })
 }
