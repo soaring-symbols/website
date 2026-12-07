@@ -186,7 +186,7 @@ getAssetPath('VN', 'logo')
         <UPageHeader
           :as="{ title: 'h2' }"
           title="Ecosystem"
-          description="The same marks wherever you work: in your code, in your design tools, and in apps and AI tools that look an airline up for you."
+          description="The same marks wherever you work: in your code, in your design tools, and in the assistants that look an airline up for you."
           :links="[
             {
               to: '/ecosystem',

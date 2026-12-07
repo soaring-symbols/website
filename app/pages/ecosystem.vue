@@ -62,7 +62,7 @@ import { ecosystemEntries, ecosystemGroups } from '~/data/ecosystem'
 const meta = {
   title: 'Ecosystem',
   description:
-    'The marks and airline data wherever you use them: in your code, in your design tools, and in apps and AI tools that look an airline up for you.',
+    'The marks and airline data wherever you use them: in your code, in your design tools, and in the assistants that look an airline up for you.',
 }
 
 useSeoMeta({

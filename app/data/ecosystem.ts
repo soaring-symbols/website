@@ -97,8 +97,9 @@ export interface EcosystemFile {
   downloads?: { label: string; to: string }[]
 }
 
-// Where people use the marks: in code, in design tools, or in apps and AI
-// tools that look an airline up for them
+// Where people use the marks: in code, in design tools, or in the
+// assistants that look an airline up for them (AI assistants, a launcher, a
+// smart home dashboard)
 export type EcosystemGroup = 'code' | 'design' | 'apps'
 
 // Each group lists its entries in the order written below, or by name
@@ -135,7 +136,7 @@ export const ecosystemGroups: {
   },
   {
     id: 'apps',
-    title: 'In your apps and AI tools',
+    title: 'In your assistants',
     description:
       'Look an airline up from an AI assistant, a launcher or a dashboard, and get its marks there.',
     summary: 'The MCP server, Raycast and more.',
