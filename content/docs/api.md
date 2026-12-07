@@ -1,10 +1,6 @@
 ---
 title: JSON and image API
 description: Look up airlines and alliances as JSON, and load their marks as SVG or PNG, in any color and at the sizes Apple Wallet and Google Wallet ask for. No key needed.
-links:
-  - label: Ecosystem
-    icon: solar:widget-4-linear
-    to: /ecosystem#code
 ---
 
 ## Overview
