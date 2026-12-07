@@ -300,7 +300,7 @@ export const ecosystem: EcosystemEntry[] = [
     icon: 'simple-icons:svg',
     group: 'code',
     description:
-      'Load any airline’s mark by IATA or ICAO code, or an alliance’s by name, as SVG or as PNG for apps that can’t render SVG, with monochrome marks in the color you pick.',
+      'Load any airline’s mark by IATA or ICAO code, or an alliance’s by name, as SVG or as PNG for apps that can’t render SVG, sized for Apple Wallet and Google Wallet passes or with monochrome marks in the color you pick.',
     details: [
       {
         term: '<file>',
@@ -327,6 +327,36 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'Vietnam Airlines’ mono icon, in white, as a 128 px PNG',
       code: 'https://soaringsymbols.org/api/airlines/VN/icon-mono.png?color=fff&size=128',
     },
+    // A boarding pass's logo, for each wallet
+    examples: [
+      {
+        id: 'apple-wallet',
+        label: 'Apple Wallet',
+        icon: 'simple-icons:apple',
+        items: [
+          {
+            label: 'A boarding pass’s logo.png, in white',
+            code: 'https://soaringsymbols.org/api/airlines/VN/logo-mono.png?color=ffffff&preset=apple-wallet',
+          },
+          {
+            label: 'Its logo@2x.png, and @3x for logo@3x.png',
+            code: 'https://soaringsymbols.org/api/airlines/VN/logo-mono.png?color=ffffff&preset=apple-wallet@2x',
+          },
+        ],
+      },
+      {
+        id: 'google-wallet',
+        label: 'Google Wallet',
+        icon: 'simple-icons:google',
+        items: [
+          {
+            label:
+              'The logo of a boarding pass, safe from the circle Google cuts it to',
+            code: 'https://soaringsymbols.org/api/airlines/VN/icon.png?preset=google-wallet&background=ffffff',
+          },
+        ],
+      },
+    ],
     docs: {
       label: 'The API docs, with every parameter',
       to: '/docs/api#images',
