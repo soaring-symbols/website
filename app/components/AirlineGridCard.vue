@@ -1,13 +1,14 @@
 <template>
-  <!-- A boarding pass: the airline's logo on the pass, and past the tear
-       line the stub with its code, name and where it flies from. It fills
-       its grid cell, so a row of passes stays as tall as its tallest stub -->
+  <!-- A boarding pass, printed as a ticket (.printed-ticket in main.css):
+       the airline's logo on the pass, and past the tear the stub with its
+       code, name and where it flies from. It fills its grid cell, so a row
+       of passes stays as tall as its tallest stub -->
   <button
     type="button"
-    class="group flex h-full w-full cursor-pointer flex-col rounded-xl bg-surface text-left transition-colors hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
+    class="printed-ticket group flex h-full w-full cursor-pointer flex-col rounded-xl text-left focus-visible:outline-2 focus-visible:outline-primary"
     @click="$emit('open', airline)"
   >
-    <span class="block p-3 pb-0">
+    <span class="block flex-1 p-3">
       <!-- In dark mode, the logo for dark backgrounds on a dark tile when
            the package has one, else the color logo on the light tile -->
       <span
@@ -23,22 +24,10 @@
       </span>
     </span>
 
-    <!-- The tear line: a dashed perforation and a notch cut into each side
-         in the page's own color, as on the alliance cards -->
-    <span class="relative h-5 shrink-0" aria-hidden="true">
-      <span
-        class="absolute inset-x-6 top-1/2 -translate-y-1/2 border-t border-dashed border-accented/70 dark:border-white/20"
-      />
-      <span class="absolute top-0 -left-2.5 size-5 rounded-full bg-(--ui-bg)" />
-      <span
-        class="absolute top-0 -right-2.5 size-5 rounded-full bg-(--ui-bg)"
-      />
-    </span>
-
     <!-- The stub: its code and name, and where it flies from (that it flies
          cargo, and that it no longer does) in the chips the airline and
          alliance pages use -->
-    <span class="flex items-center gap-3 px-3 pb-3">
+    <span class="flex items-center gap-3 p-3">
       <FlapText :text="airline.iata ?? ''" :length="2" class="code" />
       <span class="flex min-w-0 flex-col gap-2">
         <h2 class="truncate font-bold text-highlighted">

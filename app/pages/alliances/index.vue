@@ -6,10 +6,11 @@
       <li v-for="item in items" :key="item.alliance.slug">
         <ULink
           :to="`/alliances/${item.alliance.slug}`"
-          class="group flex h-full flex-col rounded-xl bg-surface transition-colors hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
+          class="printed-ticket group flex h-full flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-primary"
         >
-          <!-- Who it is: its mark, its name and slogan, and its years -->
-          <span class="flex gap-4 p-4">
+          <!-- A ticket (.printed-ticket in main.css). Who it is: its mark,
+               its name and slogan, and its years -->
+          <span class="flex flex-1 gap-4 p-4">
             <span
               class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-tile p-3"
               :class="darkTile(item.alliance, allianceMark(item.alliance))"
@@ -40,23 +41,10 @@
             </span>
           </span>
 
-          <!-- A boarding pass's tear line: a dashed perforation and a notch
-               cut into each side in the page's own color -->
-          <span class="relative mt-auto h-5 shrink-0" aria-hidden="true">
-            <span
-              class="absolute inset-x-6 top-1/2 -translate-y-1/2 border-t border-dashed border-accented/70 dark:border-white/20"
-            />
-            <span
-              class="absolute top-0 -left-2.5 size-5 rounded-full bg-(--ui-bg)"
-            />
-            <span
-              class="absolute top-0 -right-2.5 size-5 rounded-full bg-(--ui-bg)"
-            />
-          </span>
-
-          <!-- The stub: its airlines in the collection, a few by their icon
-               and the rest counted, with what they are in words beside them -->
-          <span class="flex items-center px-4 pt-2 pb-4">
+          <!-- The stub, past the tear: its airlines in the collection, a
+               few by their icon and the rest counted, with what they are in
+               words beside them -->
+          <span class="flex items-center p-4">
             <span class="flex -space-x-2" aria-hidden="true">
               <span
                 v-for="airline in item.avatars"
