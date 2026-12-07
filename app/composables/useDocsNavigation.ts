@@ -11,6 +11,9 @@ export function useDocsNavigation() {
       title: page.label,
       path: page.path,
       icon: page.icon,
+      // Every page is the one catch-all route, so the router would count
+      // /docs as active on all of them: light the exact path only
+      exact: true,
     })),
   }))
 }
