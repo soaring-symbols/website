@@ -1,6 +1,8 @@
 import { fileURLToPath } from 'node:url'
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
-import { docsPages } from './app/data/docs'
+import { docsPages, packageDocsDir } from './app/data/docs'
+
+const ROOT = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '')
 
 // The docs pages (app/data/docs.ts): those written here, one Markdown file
 // each under content/docs, and the references read from installed packages
@@ -17,12 +19,7 @@ export default defineContentConfig({
                 {
                   // Absolute: Nuxt Content joins ~~/ to the root without a
                   // slash between them
-                  cwd: fileURLToPath(
-                    new URL(
-                      `./node_modules/${source.package}`,
-                      import.meta.url,
-                    ),
-                  ),
+                  cwd: packageDocsDir(source, ROOT),
                   include: source.file,
                   prefix: `/package-docs/${source.package}`,
                 },

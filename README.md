@@ -10,7 +10,7 @@ Live at <https://soaringsymbols.org>.
 - `/alliances` and `/alliances/[slug]`: each alliance's marks, slogan and members, past ones included
 - `/validate`: checks SVGs against the contribution guidelines and fixes what it can, in the browser
 - `/ecosystem`: every integration (npm, CDN, the API, the MCP server, the apps and plugins and more), with each one's main uses
-- `/docs` and its pages: the JavaScript API, the CDN, the React, Vue and Svelte components, the JSON and image API and the MCP server. The package's own references (`API.md`, each framework package's `README.md`) are read from `node_modules`, the rest written in `content/docs/` (`app/data/docs.ts` lists them)
+- `/docs` and its pages: the JavaScript API, the CDN, the React, Vue and Svelte components, the JSON and image API and the MCP server. The package's own references are read from it: `API.md` from `node_modules`, each framework package's `README.md` from jsDelivr at build time, the rest written in `content/docs/` (`app/data/docs.ts` lists them)
 - `/changelog`: the package's GitHub releases
 - `/brand`: the Soaring Symbols logos and icons, to download
 - `/privacy` and `/terms`: the privacy policy and terms of service, for the website, the API, the package and every app (the app stores ask for both)

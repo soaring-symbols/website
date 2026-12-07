@@ -168,6 +168,17 @@
         <dd class="mb-1.5 text-toned sm:mb-0">{{ detail.text }}</dd>
       </template>
     </dl>
+
+    <!-- The details keep to the main uses: the full reference is a docs
+         page, linked last as an install's full guide is -->
+    <ULink
+      v-if="entry.docs"
+      :to="entry.docs.to"
+      class="inline-flex items-center gap-1 self-start text-sm text-toned link-underline"
+    >
+      {{ entry.docs.label }}
+      <UIcon name="solar:arrow-right-linear" class="size-4" />
+    </ULink>
   </div>
 </template>
 

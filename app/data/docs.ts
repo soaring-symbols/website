@@ -3,7 +3,7 @@
 // sitemap: a page missing here is never built.
 //
 // A page is either written here, as content/docs/<name>.md, or read from a
-// package the site installs (source): the reference that ships with the
+// package (source), installed or fetched from the same release on jsDelivr: the reference that ships with the
 // package, so it always matches the version the site is built with and is
 // edited in one place, its own repository. modules/package-docs.ts gives
 // such a file its path, title and description, and points its relative
@@ -14,9 +14,13 @@ export interface DocsPage {
   label: string
   icon: string
   source?: {
-    // The package's folder in node_modules, and the file in it
+    // The package and the file in it
     package: string
     file: string
+    // For a package the site doesn't install: the installed package whose
+    // version it shares, to fetch the file from that release on jsDelivr
+    // at build time (modules/package-docs.ts) rather than install it
+    versionOf?: string
     // Where the file lives in soaring-symbols/soaring-symbols, for its
     // relative links
     repoDir: string
@@ -44,6 +48,8 @@ function frameworkPage(
     source: {
       package: `@soaring-symbols/${id}`,
       file: 'README.md',
+      // The three share their version, and the site installs the Vue one
+      versionOf: '@soaring-symbols/vue',
       repoDir: `packages/${id}`,
       title: name,
       description: `AirlineLogo and AllianceLogo for ${name}: an airline’s mark by code, slug or name, and an alliance’s, as an image from jsDelivr or from your own copy of the files.`,
@@ -127,4 +133,15 @@ export function packageDocsLink(href: string, repoDir: string) {
   )
 
   return page ? `${page.path}${url.hash}` : `${REPO_BLOB}/${target}${url.hash}`
+}
+
+// Where Nuxt Content reads a package's file: the installed package, or the
+// folder modules/package-docs.ts fetches it into
+export function packageDocsDir(
+  source: NonNullable<DocsPage['source']>,
+  rootDir: string,
+) {
+  return source.versionOf
+    ? `${rootDir}/.data/package-docs/${source.package}`
+    : `${rootDir}/node_modules/${source.package}`
 }
