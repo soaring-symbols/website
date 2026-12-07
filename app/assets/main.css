@@ -51,6 +51,11 @@
 
 :root {
   --ui-bg: #f4f6f8;
+  /* Each a step darker than the page, as in dark mode each is a step
+     lighter: Nuxt UI's own light grays are lighter than this page, so an
+     active tab, a hover or a selected row on them didn't show */
+  --ui-bg-muted: #edf0f3;
+  --ui-bg-elevated: #e5e9ee;
   /* Yellow text is unreadable on a light page, so light mode marks the
      current choice in the text's own ink; dark mode uses the signal yellow */
   --ui-primary: var(--ui-text-highlighted);
