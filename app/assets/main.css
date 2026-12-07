@@ -121,19 +121,21 @@ body {
   translate: 0 0.1em;
 }
 
-/* Each changelog entry is printed as a ticket (changelogVersion in
-   app.config.ts): its header and, where it has one, the body below it as
-   a stub, torn apart along a perforation with a notch bitten out of either
-   side. The outline is drawn round the cut shape, notches included, by
-   four 1px shadows on the whole ticket. Named apart from the homepage's
-   boarding pass (BoardingPass.vue), whose own .ticket has its own tear */
-.changelog-ticket {
+/* A card printed as a ticket: a changelog entry (changelogVersion in
+   app.config.ts) or, as .printed-card below, an ecosystem or Used by entry.
+   Its header and, where it has one, the part below it as a stub, torn
+   apart along a perforation with a notch bitten out of either side. The
+   outline is drawn round the cut shape, notches included, by four 1px
+   shadows on the whole ticket. Named apart from the homepage's boarding
+   pass (BoardingPass.vue), whose own .ticket has its own tear */
+.printed-ticket,
+.printed-card {
   filter: drop-shadow(1px 0 0 var(--ui-border))
     drop-shadow(-1px 0 0 var(--ui-border)) drop-shadow(0 1px 0 var(--ui-border))
     drop-shadow(0 -1px 0 var(--ui-border));
 }
 
-.changelog-ticket > * {
+.printed-ticket > * {
   --notch: 0.75rem;
   position: relative;
   border-radius: 0.75rem;
@@ -141,31 +143,33 @@ body {
 }
 
 /* The stub, under the header */
-.changelog-ticket > :not([data-slot='header']) {
+.printed-ticket > :not([data-slot='header']) {
   padding: 1.25rem 1.25rem 1.5rem;
 }
 
 @media (width >= 40rem) {
-  .changelog-ticket > :not([data-slot='header']) {
+  .printed-ticket > :not([data-slot='header']) {
     padding-inline: 1.5rem;
   }
 }
 
 /* Torn along the edge it shares with the other part: a notch at either
    end of it */
-.changelog-ticket > :not(:last-child) {
+.printed-ticket > :not(:last-child) {
   --tear: bottom;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
 
-.changelog-ticket > :not(:first-child) {
+.printed-ticket > :not(:first-child) {
   --tear: top;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
 
-.changelog-ticket > :not(:only-child) {
+.printed-ticket > :not(:only-child),
+.printed-card [data-slot='wrapper']::before,
+.printed-card [data-slot='footer'] {
   mask:
     radial-gradient(
         circle at left var(--tear),
@@ -182,7 +186,8 @@ body {
 }
 
 /* The perforation between the notches */
-.changelog-ticket > :not(:first-child)::before {
+.printed-ticket > :not(:first-child)::before,
+.printed-card [data-slot='footer']::before {
   content: '';
   position: absolute;
   inset: 0 calc(var(--notch) + 0.5rem) auto;
@@ -192,4 +197,46 @@ body {
     var(--ui-border-accented) 0 6px,
     transparent 6px 12px
   );
+}
+
+/* A UPageCard printed as a ticket (EcosystemFeature.vue, with variant
+   naked and this class on its root): its leading and body on the ticket,
+   its footer on the stub. The ticket is drawn behind the first two by the
+   wrapper's ::before, laid over their rows, so the tear follows the
+   footer however tall the rest grows. Each part pads itself (its ui) */
+.printed-card [data-slot='wrapper'] {
+  --notch: 0.75rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  isolation: isolate;
+}
+
+/* Each part on its own row, the ticket under the first two */
+.printed-card [data-slot='leading'] {
+  grid-area: 1 / 1;
+}
+
+.printed-card [data-slot='body'] {
+  grid-area: 2 / 1;
+}
+
+.printed-card [data-slot='footer'] {
+  grid-area: 3 / 1;
+}
+
+.printed-card [data-slot='wrapper']::before {
+  content: '';
+  --tear: bottom;
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: stretch;
+  z-index: -1;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--surface);
+}
+
+.printed-card [data-slot='footer'] {
+  --tear: top;
+  position: relative;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--surface);
 }

@@ -1,18 +1,18 @@
 <template>
-  <!-- One entry of ~/data/ecosystem as a card in its group's grid: its
-       pictogram, name and what it is, and its buttons at the bottom, so a
-       row's buttons line up; how to use it opens beside the page. The
-       spotlight lights the border under the pointer, so the card being
-       hovered stands out from its neighbours -->
+  <!-- One entry of ~/data/ecosystem, or of Used by's ~/data/showcase, as
+       a card in its grid, printed as a ticket as the changelog prints its
+       entries (.printed-card in main.css): its pictogram, name and what it
+       is on the ticket, and its buttons on the stub, which a row's cards
+       line up at their foot; how to use it opens beside the page -->
   <UPageCard
     :id="entry.id"
     :as="{ root: 'li', title: 'h3' }"
-    variant="outline"
-    spotlight
-    class="scroll-mt-24"
+    variant="naked"
+    class="printed-card scroll-mt-24"
     :ui="{
-      container: 'p-5 sm:p-5',
-      footer: 'flex flex-wrap items-center gap-2',
+      leading: 'px-5 pt-5',
+      body: 'px-5 pb-5',
+      footer: 'flex flex-wrap items-center gap-2 p-5 mt-0',
     }"
   >
     <template #leading>
@@ -52,9 +52,10 @@
     <template #description>
       {{ entry.description }}
     </template>
-    <!-- How to install or use it, on this page, first; then its main link,
-         in the site's color unless it names a site by its icon; then its
-         source. All outlined -->
+    <!-- On the left, how to install or use it, on this page, then its main
+         link to a store or site of its own, in the site's color. On the
+         right, the sites everyone knows, each by its icon: its main link
+         when it is one, such as npm, then its source. All outlined -->
     <template #footer>
       <!-- Its install steps, for an app with no store to install it from -->
       <UButton
@@ -88,6 +89,7 @@
         :aria-label="`${entry.name}: ${entry.link.label}`"
         :color="entry.link.icon ? 'neutral' : 'primary'"
         variant="outline"
+        :class="{ 'ms-auto': entry.link.icon }"
         :ui="{ label: 'block' }"
       />
       <!-- The source, for an app the main link takes to a store: GitHub's
@@ -100,6 +102,7 @@
           icon="simple-icons:github"
           color="neutral"
           variant="outline"
+          :class="{ 'ms-auto': !entry.link?.icon }"
           :aria-label="`${entry.name} source on GitHub`"
         />
       </UTooltip>

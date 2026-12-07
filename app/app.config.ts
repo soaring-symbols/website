@@ -130,7 +130,7 @@ export default defineAppConfig({
     },
     // The plane on the timeline (FlightPathIndicator) flies out of its
     // track, which moves out with the wider date column from xl. Each
-    // entry is printed as a ticket (.changelog-ticket in main.css), clears
+    // entry is printed as a ticket (.printed-ticket in main.css), clears
     // the sticky header when linked to, and sizes its date's flaps
     // (FlapDate) to the date column
     changelogVersions: {
@@ -143,7 +143,7 @@ export default defineAppConfig({
         root: 'scroll-mt-24',
         // Wide, but narrower from lg to xl, where the margin beside it
         // only just holds the date column
-        container: 'changelog-ticket max-w-3xl lg:max-w-2xl xl:max-w-3xl',
+        container: 'printed-ticket max-w-3xl lg:max-w-2xl xl:max-w-3xl',
         header: 'px-5 pt-4 pb-5 sm:px-6',
         meta: 'flex-wrap gap-x-3 gap-y-2 mb-3',
         // Wider from xl, for larger date flaps
