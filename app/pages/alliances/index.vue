@@ -2,77 +2,86 @@
   <div class="pt-8 pb-16 sm:pt-12">
     <UPageHeader :title="meta.title" :description="meta.description" />
 
-    <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <li v-for="item in items" :key="item.alliance.slug">
-        <ULink
-          :to="`/alliances/${item.alliance.slug}`"
-          class="printed-ticket group flex h-full flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-primary"
-        >
-          <!-- A ticket (.printed-ticket in main.css). Who it is: its mark,
-               its name and slogan, and its years -->
-          <span class="flex flex-1 gap-4 p-4">
-            <span
-              class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-tile p-3"
-              :class="darkTile(item.alliance, allianceMark(item.alliance))"
-              :style="{ backgroundImage: brandTint(item.alliance) }"
-            >
-              <AllianceMark :alliance="item.alliance" class="size-full" />
-            </span>
-            <span class="flex min-w-0 flex-col gap-2">
-              <span>
-                <span class="block font-bold text-highlighted">
-                  {{ item.alliance.name }}
-                </span>
-                <span
-                  v-if="item.alliance.branding?.tagline"
-                  class="block text-sm text-muted text-pretty"
-                >
-                  “{{ item.alliance.branding.tagline }}”
-                </span>
+    <!-- Each alliance printed as a ticket (.printed-card in main.css),
+         linking to its page -->
+    <UPageGrid as="ul" class="mt-10">
+      <UPageCard
+        v-for="item in items"
+        :key="item.alliance.slug"
+        :as="{ root: 'li' }"
+        :to="`/alliances/${item.alliance.slug}`"
+        :title="item.alliance.name"
+        variant="naked"
+        class="printed-card group h-full"
+        :ui="{
+          root: 'rounded-xl has-[>a:focus-visible]:outline-2 outline-primary',
+          body: 'flex gap-4 p-4',
+          footer: 'flex w-full items-center p-4 mt-0',
+        }"
+      >
+        <!-- Who it is: its mark, its name and slogan, and its years -->
+        <template #body>
+          <span
+            class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-tile p-3"
+            :class="darkTile(item.alliance, allianceMark(item.alliance))"
+            :style="{ backgroundImage: brandTint(item.alliance) }"
+          >
+            <AllianceMark :alliance="item.alliance" class="size-full" />
+          </span>
+          <span class="flex min-w-0 flex-col gap-2">
+            <span>
+              <span class="block font-bold text-highlighted">
+                {{ item.alliance.name }}
               </span>
-              <span class="flex flex-wrap gap-1.5 text-xs">
-                <span v-if="item.years" :class="chipClass">
-                  <span class="cap-center">{{ item.years }}</span>
-                </span>
-                <span v-if="item.disbanded" :class="chipClass">
-                  <span class="cap-center">{{ item.disbanded }}</span>
-                </span>
+              <span
+                v-if="item.alliance.branding?.tagline"
+                class="block text-sm text-muted text-pretty"
+              >
+                “{{ item.alliance.branding.tagline }}”
+              </span>
+            </span>
+            <span class="flex flex-wrap gap-1.5 text-xs">
+              <span v-if="item.years" :class="chipClass">
+                <span class="cap-center">{{ item.years }}</span>
+              </span>
+              <span v-if="item.disbanded" :class="chipClass">
+                <span class="cap-center">{{ item.disbanded }}</span>
               </span>
             </span>
           </span>
+        </template>
 
-          <!-- The stub, past the tear: its airlines in the collection, a
-               few by their icon and the rest counted, with what they are in
-               words beside them -->
-          <span class="flex items-center p-4">
-            <span class="flex -space-x-2" aria-hidden="true">
-              <span
-                v-for="airline in item.avatars"
-                :key="airline.slug"
-                class="grid size-8 place-items-center overflow-hidden rounded-full bg-tile p-1 ring-2 ring-surface transition-colors group-hover:ring-(--ui-bg-elevated) inset-ring inset-ring-black/10 dark:inset-ring-white/15"
-                :class="darkTile(airline, airline.avatar)"
-                :style="{ backgroundImage: brandTint(airline) }"
-              >
-                <ThemedMark
-                  :airline="airline"
-                  :type="airline.avatar"
-                  class="size-full object-contain"
-                />
-              </span>
-              <span
-                v-if="item.more"
-                class="grid h-8 min-w-8 place-items-center rounded-full bg-accented px-1.5 text-xs font-semibold text-highlighted ring-2 ring-surface transition-colors group-hover:ring-(--ui-bg-elevated)"
-              >
-                <span class="cap-center">+{{ item.more }}</span>
-              </span>
+        <!-- The stub, past the tear: its airlines in the collection, a
+             few by their icon and the rest counted, with what they are in
+             words beside them -->
+        <template #footer>
+          <span class="flex -space-x-2" aria-hidden="true">
+            <span
+              v-for="airline in item.avatars"
+              :key="airline.slug"
+              class="grid size-8 place-items-center overflow-hidden rounded-full bg-tile p-1 ring-2 ring-surface transition-colors group-hover:ring-(--ui-bg-elevated) inset-ring inset-ring-black/10 dark:inset-ring-white/15"
+              :class="darkTile(airline, airline.avatar)"
+              :style="{ backgroundImage: brandTint(airline) }"
+            >
+              <ThemedMark
+                :airline="airline"
+                :type="airline.avatar"
+                class="size-full object-contain"
+              />
             </span>
-            <span class="ms-auto ps-3 text-xs whitespace-nowrap text-muted">
-              {{ item.count }}
+            <span
+              v-if="item.more"
+              class="grid h-8 min-w-8 place-items-center rounded-full bg-accented px-1.5 text-xs font-semibold text-highlighted ring-2 ring-surface transition-colors group-hover:ring-(--ui-bg-elevated)"
+            >
+              <span class="cap-center">+{{ item.more }}</span>
             </span>
           </span>
-        </ULink>
-      </li>
-    </ul>
+          <span class="ms-auto ps-3 text-xs whitespace-nowrap text-muted">
+            {{ item.count }}
+          </span>
+        </template>
+      </UPageCard>
+    </UPageGrid>
   </div>
 </template>
 

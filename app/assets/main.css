@@ -122,9 +122,9 @@ body {
 }
 
 /* A card printed as a ticket: a changelog entry (changelogVersion in
-   app.config.ts), an airline (AirlineGridCard.vue) or an alliance
-   (alliances/index.vue), or, as .printed-card below, an ecosystem or Used
-   by entry. Its first part and, where it has one, the part below it as a
+   app.config.ts) or, as .printed-card below, a UPageCard: an airline
+   (AirlineGridCard.vue), an alliance (alliances/index.vue), or an
+   ecosystem or Used by entry (EcosystemFeature.vue). Its first part and, where it has one, the part below it as a
    stub, torn
    apart along a perforation with a notch bitten out of either side. The
    outline is drawn round the cut shape, notches included, by four 1px
@@ -142,15 +142,6 @@ body {
   position: relative;
   border-radius: 0.75rem;
   background: var(--surface);
-}
-
-/* A ticket that opens a page lights up under the pointer, both parts */
-.printed-ticket:is(a, button) > * {
-  transition: background-color 150ms;
-}
-
-.printed-ticket:is(a, button):hover > * {
-  background: var(--ui-bg-elevated);
 }
 
 /* A changelog entry's stub, under its header: Nuxt UI renders it with no
@@ -251,4 +242,19 @@ body {
   position: relative;
   border-radius: 0 0 0.75rem 0.75rem;
   background: var(--surface);
+}
+
+/* A card that opens something as a whole lights up under the pointer, both
+   parts: one with UPageCard's own link over it (its to), or with a button
+   laid over it the same way (AirlineGridCard.vue) */
+.printed-card [data-slot='wrapper']::before,
+.printed-card [data-slot='footer'] {
+  transition: background-color 150ms;
+}
+
+.printed-card:has(> a, > [data-slot='container'] > button):hover
+  [data-slot='wrapper']::before,
+.printed-card:has(> a, > [data-slot='container'] > button):hover
+  [data-slot='footer'] {
+  background: var(--ui-bg-elevated);
 }

@@ -179,8 +179,10 @@ export default defineAppConfig({
     pageColumns: {
       base: 'gap-4',
     },
+    // The airline and alliance grids, three cards a row as the ecosystem
+    // page's (the airlines take a fourth from xl)
     pageGrid: {
-      base: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4',
+      base: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4',
     },
     pageHeader: {
       slots: {

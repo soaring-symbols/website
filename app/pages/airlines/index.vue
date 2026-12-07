@@ -75,14 +75,19 @@
       />
     </div>
 
-    <ul
+    <!-- Four passes a row from xl, over the grid's three -->
+    <UPageGrid
       v-if="filtered.length"
-      class="mt-4 grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      as="ul"
+      class="mt-4 gap-y-6 xl:grid-cols-4"
     >
-      <li v-for="airline in filtered" :key="airline.slug">
-        <AirlineGridCard :airline="airline" @open="open" />
-      </li>
-    </ul>
+      <AirlineGridCard
+        v-for="airline in filtered"
+        :key="airline.slug"
+        :airline="airline"
+        @open="open"
+      />
+    </UPageGrid>
 
     <div v-else class="mt-10 max-w-md rounded-xl bg-surface p-8">
       <h2 class="text-lg font-bold text-highlighted">No airlines match</h2>

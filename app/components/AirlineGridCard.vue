@@ -1,16 +1,23 @@
 <template>
-  <!-- A boarding pass, printed as a ticket (.printed-ticket in main.css):
-       the airline's logo on the pass, and past the tear the stub with its
-       code, name and where it flies from. It fills its grid cell, so a row
-       of passes stays as tall as its tallest stub -->
-  <button
-    type="button"
-    class="printed-ticket group flex h-full w-full cursor-pointer flex-col rounded-xl text-left focus-visible:outline-2 focus-visible:outline-primary"
-    @click="$emit('open', airline)"
+  <!-- A boarding pass, printed as a ticket (.printed-card in main.css): the
+       airline's logo on the pass, and past the tear the stub with its code,
+       name and where it flies from. It fills its grid cell, so a row of
+       passes stays as tall as its tallest stub, and opens the airline
+       beside the page from a button laid over it, as UPageCard lays its
+       own link -->
+  <UPageCard
+    :as="{ root: 'li' }"
+    variant="naked"
+    class="printed-card h-full"
+    :ui="{
+      root: 'rounded-xl has-[button:focus-visible]:outline-2 outline-primary',
+      leading: 'flex w-full p-3 mb-0',
+      footer: 'flex items-center gap-3 p-3 mt-0',
+    }"
   >
-    <span class="block flex-1 p-3">
-      <!-- In dark mode, the logo for dark backgrounds on a dark tile when
-           the package has one, else the color logo on the light tile -->
+    <!-- In dark mode, the logo for dark backgrounds on a dark tile when
+         the package has one, else the color logo on the light tile -->
+    <template #leading>
       <span
         class="flex aspect-[2/1] w-full items-center justify-center overflow-hidden rounded-lg bg-tile p-6 sm:aspect-[4/3]"
         :class="darkTile(airline, 'logo')"
@@ -22,12 +29,12 @@
           class="size-full object-contain"
         />
       </span>
-    </span>
+    </template>
 
     <!-- The stub: its code and name, and where it flies from (that it flies
          cargo, and that it no longer does) in the chips the airline and
          alliance pages use -->
-    <span class="flex items-center gap-3 p-3">
+    <template #footer>
       <FlapText :text="airline.iata ?? ''" :length="2" class="code" />
       <span class="flex min-w-0 flex-col gap-2">
         <h2 class="truncate font-bold text-highlighted">
@@ -53,8 +60,16 @@
           </span>
         </span>
       </span>
-    </span>
-  </button>
+    </template>
+
+    <ULink
+      raw
+      class="absolute inset-0 cursor-pointer focus:outline-none"
+      :aria-label="airline.name"
+      aria-haspopup="dialog"
+      @click="$emit('open', airline)"
+    />
+  </UPageCard>
 </template>
 
 <script setup>
