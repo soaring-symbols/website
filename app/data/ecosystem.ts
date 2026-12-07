@@ -241,6 +241,7 @@ function frameworkPackage({
       to: `https://www.npmjs.com/package/${pkg}`,
     },
     source: `https://github.com/soaring-symbols/soaring-symbols/tree/main/packages/${id}`,
+    docs: { label: 'Every prop and option', to: `/docs/${id}` },
   }
 }
 
@@ -296,6 +297,7 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'An airline’s logo, by its slug',
       code: 'https://cdn.jsdelivr.net/npm/soaring-symbols/dist/airlines/<slug>/logo.svg',
     },
+    docs: { label: 'Every path, version and cache', to: '/docs/cdn' },
   },
   {
     id: 'unpkg',
@@ -322,6 +324,7 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'An airline’s logo, by its slug',
       code: 'https://unpkg.com/soaring-symbols/dist/airlines/<slug>/logo.svg',
     },
+    docs: { label: 'Every path and version', to: '/docs/cdn#unpkg' },
   },
   {
     id: 'json-api',
@@ -517,6 +520,7 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'The server’s URL',
       code: 'https://soaringsymbols.org/mcp',
     },
+    docs: { label: 'Every tool and setup', to: '/docs/mcp' },
   },
   {
     id: 'raycast',

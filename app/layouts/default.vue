@@ -119,6 +119,13 @@
       </template>
 
       <template #body>
+        <!-- On a docs page, the docs' own pages first, as the sidebar
+             lists them on wide screens -->
+        <template v-if="under('/docs')">
+          <UContentNavigation :navigation="docsNavigation" highlight />
+          <USeparator class="my-4" />
+        </template>
+
         <UNavigationMenu
           :items="mobileNav"
           orientation="vertical"
@@ -213,6 +220,7 @@ import { NavigationMenuLink } from 'reka-ui'
 import { ecosystemEntries, ecosystemGroups } from '~/data/ecosystem'
 
 const year = new Date().getFullYear()
+const docsNavigation = useDocsNavigation()
 
 const route = useRoute()
 
@@ -271,7 +279,7 @@ const nav = computed(() => [
   },
   {
     label: 'Docs',
-    to: '/docs/api',
+    to: '/docs',
     icon: 'solar:book-2-linear',
     active: under('/docs'),
   },

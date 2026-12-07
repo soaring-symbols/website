@@ -1,3 +1,4 @@
+import { docsPages } from '../../app/data/docs'
 import airlines from '#airlines-data'
 import alliances from '#alliances-data'
 
@@ -11,7 +12,7 @@ export default defineEventHandler((event) => {
     '/airlines',
     '/validate',
     '/ecosystem',
-    '/docs/api',
+    ...docsPages.map((page) => page.path),
     '/used-by',
     '/brand',
     '/changelog',

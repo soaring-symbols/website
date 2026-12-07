@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import app from './package.json'
+import { docsPages } from './app/data/docs'
 
 const require = createRequire(import.meta.url)
 const soaringSymbolsDir = resolve(
@@ -181,7 +182,7 @@ export default defineNuxtConfig({
         '/airlines',
         '/validate',
         '/ecosystem',
-        '/docs/api',
+        ...docsPages.map((page) => page.path),
         '/used-by',
         '/brand',
         '/changelog',
