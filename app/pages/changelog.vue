@@ -53,9 +53,9 @@
         v-for="(release, index) in releases"
         :id="release.tag"
         :key="release.tag"
-        :title="release.tag"
+        :title="release.name ?? release.tag"
         :date="release.date"
-        :description="release.summary || undefined"
+        :description="release.summary"
       >
         <!-- The release date as a ticket prints it, 29 NOV, on the flaps -->
         <template #date>
@@ -68,6 +68,7 @@
             icon="solar:box-linear"
             :parts="[
               { label: 'Release' },
+              ...(release.name ? [{ label: release.tag }] : []),
               ...(index === 0
                 ? [{ label: 'Latest', class: 'text-success' }]
                 : []),
@@ -77,13 +78,18 @@
 
         <template #body>
           <div>
-            <!-- GitHub renders and sanitizes the notes -->
-            <!-- eslint-disable-next-line vue/no-v-html -->
-            <div class="release-notes" v-html="release.html" />
+            <ContentRenderer
+              :value="release.notes"
+              :prose="false"
+              class="release-notes"
+            />
 
-            <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5">
+            <div
+              v-if="release.authors.length"
+              class="mt-6 flex flex-wrap gap-x-4 gap-y-1.5"
+            >
               <UUser
-                v-for="author in authors"
+                v-for="author in release.authors"
                 :key="author.name"
                 v-bind="author"
               />
@@ -98,7 +104,7 @@
       class="my-16"
       icon="solar:document-text-linear"
       title="The releases couldn't be loaded"
-      description="GitHub didn't answer just now. Every release and its notes are on GitHub."
+      description="This build couldn't read them. Every release and its notes are on GitHub."
       :actions="[
         {
           label: 'Open the releases',
@@ -150,12 +156,64 @@ const tab = computed({
     }),
 })
 
-// The releases, read again in the browser only once the Package tab shows
-const releases = useReleases(() => tab.value === 'package')
+// The package's releases, from the notes files in its repository, read at
+// build time (the releases collection in content.config.ts), newest first
+const { data: releaseFiles } = await useAsyncData('releases', () =>
+  queryCollection('releases').all(),
+)
+const releases = computed(() =>
+  (releaseFiles.value ?? [])
+    .map((file) => ({
+      tag: file.stem.split('/').pop(),
+      name: file.name || undefined,
+      date: new Date(file.date).toISOString().slice(0, 10),
+      summary: file.summary,
+      notes: file,
+      authors: (file.authors ?? []).map(toAuthor),
+    }))
+    .sort((a, b) => compareVersions(b.tag, a.tag)),
+)
+
+// v0.10.0 after v0.9.0
+function compareVersions(a, b) {
+  const pa = a.slice(1).split('.').map(Number)
+  const pb = b.slice(1).split('.').map(Number)
+  return pa[0] - pb[0] || pa[1] - pb[1] || pa[2] - pb[2]
+}
+
+// A release's author: a GitHub username, or a name with an icon (in its
+// color) or an avatar, for one without, as keebdex credits its releases
+function toAuthor(author) {
+  if (typeof author === 'string') {
+    return {
+      name: author,
+      avatar: {
+        src: `https://github.com/${author}.png?size=64`,
+        loading: 'lazy',
+      },
+      to: `https://github.com/${author}`,
+      target: '_blank',
+      ui: { wrapper: 'cap-center' },
+    }
+  }
+  return {
+    name: author.name,
+    avatar: author.avatar
+      ? { src: author.avatar, loading: 'lazy' }
+      : {
+          icon: author.icon,
+          style: author.color && { color: author.color },
+          ui: { icon: author.color ? 'text-current' : undefined },
+        },
+    to: author.to,
+    target: author.to ? '_blank' : undefined,
+    ui: { wrapper: 'cap-center' },
+  }
+}
 
 // The Raycast extension's releases come from its own changelog, read once
-// the Ecosystem tab shows; until then, or if GitHub doesn't answer, its
-// hand-written entries stand in
+// the Ecosystem tab shows; until then, or if GitHub doesn't answer, only its
+// launch shows
 const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
 
 // The changes written in content/changelog, one file per app, read while
@@ -176,26 +234,6 @@ const changes = computed(() =>
     RAYCAST_CHANGELOG_URL,
   ),
 )
-
-// Who makes the releases: the maintainer, with Claude Code
-const authors = [
-  {
-    name: 'Anh Thang',
-    description: '@anhthang',
-    avatar: { src: 'https://github.com/anhthang.png?size=64', loading: 'lazy' },
-    to: 'https://github.com/anhthang',
-    target: '_blank',
-    ui: { wrapper: 'cap-center' },
-  },
-  {
-    name: 'Claude',
-    description: 'Claude Code',
-    avatar: { icon: 'simple-icons:claude', ui: { icon: 'text-[#d97757]' } },
-    to: 'https://claude.com/claude-code',
-    target: '_blank',
-    ui: { wrapper: 'cap-center' },
-  },
-]
 </script>
 
 <style scoped>

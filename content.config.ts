@@ -53,5 +53,42 @@ export default defineContentConfig({
         group: z.string().optional(),
       }),
     }),
+    // The package's releases: one Markdown file each (releases/v<version>.md
+    // in its repository, from which its GitHub releases are copied), read at
+    // build time; modules/release-notes.ts takes out each one's summary
+    releases: defineCollection({
+      type: 'page',
+      source: {
+        repository: 'https://github.com/soaring-symbols/soaring-symbols',
+        // Not releases/v*.md: Nuxt Content would take releases/v for the
+        // folder
+        include: 'releases/*.md',
+        exclude: ['releases/README.md', 'releases/unreleased.md'],
+      },
+      schema: z.object({
+        // The release's name (its `title`, which the first releases don't
+        // have), copied by modules/release-notes.ts
+        name: z.string().optional(),
+        date: z.date(),
+        // The notes' opening sentence, shown under the title
+        summary: z.string(),
+        // GitHub usernames, or a name with an icon (and its color) or an
+        // avatar, and a link, for authors without one
+        authors: z
+          .array(
+            z.union([
+              z.string(),
+              z.object({
+                name: z.string(),
+                icon: z.string().optional(),
+                color: z.string().optional(),
+                avatar: z.string().optional(),
+                to: z.string().optional(),
+              }),
+            ]),
+          )
+          .optional(),
+      }),
+    }),
   },
 })
