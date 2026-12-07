@@ -166,19 +166,22 @@ body {
   background-size: 51% 100%;
   background-repeat: no-repeat;
   background-origin: border-box;
+  /* Each notch cut by a mask over the whole part, the two intersected:
+     a mask in halves (51% each) ends a pixel short of the right edge
+     wherever the part's width is fractional, as in a grid of three, and
+     hides the border there */
   mask:
     radial-gradient(
-        circle at left var(--tear),
-        transparent var(--notch),
-        #000 calc(var(--notch) + 0.5px)
-      )
-      left / 51% 100% no-repeat,
+      circle at left var(--tear),
+      transparent var(--notch),
+      #000 calc(var(--notch) + 0.5px)
+    ),
     radial-gradient(
-        circle at right var(--tear),
-        transparent var(--notch),
-        #000 calc(var(--notch) + 0.5px)
-      )
-      right / 51% 100% no-repeat;
+      circle at right var(--tear),
+      transparent var(--notch),
+      #000 calc(var(--notch) + 0.5px)
+    );
+  mask-composite: intersect;
 }
 
 /* The perforation between the notches, along the top of the stub */
