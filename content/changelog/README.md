@@ -1,6 +1,6 @@
 # Ecosystem changelog
 
-What changed around the package, for the Ecosystem tab of `/changelog`: the website and its API, the CDNs and the apps. The package's own releases come from GitHub (`useReleases`); these happen on each app's schedule, so each is dated by when users could have it rather than by a package version.
+What changed around the package, for the Ecosystem tab of `/changelog`: the website and its API, the CDNs and the apps. The package's own releases come from its release notes (`releases/` in soaring-symbols/soaring-symbols); these happen on each app's schedule, so each is dated by when users could have it rather than by a package version.
 
 ## One file per app
 

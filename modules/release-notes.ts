@@ -25,7 +25,7 @@ export default defineNuxtModule({
       file.body = [
         '---',
         frontmatter,
-        `name: ${title ?? '""'}`,
+        ...(title ? [`name: ${title}`] : []),
         `summary: ${JSON.stringify(summary!.trim())}`,
         '---',
         '',
@@ -35,11 +35,11 @@ export default defineNuxtModule({
   },
 })
 
-// #123 outside code, as a link to the pull request (GitHub sends an issue's
-// number on to the issue)
+// #123 outside code blocks and spans, as a link to the pull request (GitHub
+// sends an issue's number on to the issue)
 function linkPullRequests(markdown: string) {
   return markdown
-    .split(/(`[^`\n]*`)/)
+    .split(/(^```[\s\S]*?^```|`[^`\n]*`)/m)
     .map((part, i) =>
       i % 2
         ? part

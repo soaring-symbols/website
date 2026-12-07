@@ -1,3 +1,4 @@
+import type { MinimarkNode } from '@nuxt/content'
 import { ecosystem } from './ecosystem'
 
 // The website isn't an ecosystem entry: it is where they are listed. Its
@@ -18,9 +19,7 @@ const apps = new Map([
   ),
 ])
 
-// A change as the page shows it. An id that names no app fails the build
-// rather than showing under the wrong one.
-export interface EcosystemApp {
+interface EcosystemApp {
   id: string
   name: string
   icon: string
@@ -30,6 +29,7 @@ export interface EcosystemApp {
   terminal?: string
 }
 
+// A change as the page shows it
 export interface EcosystemChange {
   // The change's anchor on the page, such as figma-2026-12-02
   id: string
@@ -60,6 +60,8 @@ const statuses = new Map(
     .map((entry) => [entry.id, entry.status] as const),
 )
 
+// An id that names no app fails the build rather than showing under the
+// wrong one
 function appOf(id: string): EcosystemApp {
   const app = apps.get(id)
   if (!app) throw new Error(`Unknown app in the ecosystem changelog: ${id}`)
@@ -81,17 +83,13 @@ function statusOf(id: string, date?: string) {
 
 // A change as written in content/changelog: a dated section of its app's
 // Markdown file
-export interface ChangelogEntry {
+interface ChangelogEntry {
   date: string
   app: string
   group?: string
   text: string
   items?: string[]
 }
-
-// Nuxt Content's parsed Markdown: a tag, its attributes, then its children
-type MinimarkNode =
-  string | [string, Record<string, unknown>, ...MinimarkNode[]]
 
 // A node's text, with code back in backticks for CodeText
 function textOf(node: MinimarkNode): string {

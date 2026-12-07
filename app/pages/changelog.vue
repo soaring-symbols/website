@@ -42,7 +42,7 @@
       class="py-12 sm:py-16"
     />
 
-    <UChangelogVersions v-else-if="releases?.length" class="py-12 sm:py-16">
+    <UChangelogVersions v-else-if="releases.length" class="py-12 sm:py-16">
       <template #indicator>
         <FlightPathIndicator />
       </template>
@@ -159,27 +159,23 @@ const tab = computed({
 // The package's releases, from the notes files in its repository, read at
 // build time (the releases collection in content.config.ts), newest first
 const { data: releaseFiles } = await useAsyncData('releases', () =>
-  queryCollection('releases').all(),
+  queryCollection('releases')
+    .select('stem', 'name', 'date', 'summary', 'authors', 'body')
+    .all(),
 )
 const releases = computed(() =>
   (releaseFiles.value ?? [])
     .map((file) => ({
       tag: file.stem.split('/').pop(),
-      name: file.name || undefined,
+      name: file.name,
       date: new Date(file.date).toISOString().slice(0, 10),
       summary: file.summary,
       notes: file,
       authors: (file.authors ?? []).map(toAuthor),
     }))
-    .sort((a, b) => compareVersions(b.tag, a.tag)),
+    // Numeric, so v0.10.0 comes before v0.9.0
+    .sort((a, b) => b.tag.localeCompare(a.tag, 'en', { numeric: true })),
 )
-
-// v0.10.0 after v0.9.0
-function compareVersions(a, b) {
-  const pa = a.slice(1).split('.').map(Number)
-  const pb = b.slice(1).split('.').map(Number)
-  return pa[0] - pb[0] || pa[1] - pb[1] || pa[2] - pb[2]
-}
 
 // A release's author: a GitHub username, or a name with an icon (in its
 // color) or an avatar, for one without, as keebdex credits its releases
@@ -217,18 +213,15 @@ function toAuthor(author) {
 const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
 
 // The changes written in content/changelog, one file per app, read while
-// prerendering
-const { data: written } = await useAsyncData('ecosystem-changelog', () =>
-  queryCollection('changelog').all(),
+// prerendering; only their entries go into the page's payload
+const { data: written } = await useAsyncData('ecosystem-changelog', async () =>
+  (
+    await queryCollection('changelog').select('stem', 'group', 'body').all()
+  ).flatMap(changelogEntries),
 )
-const ecosystem = computed(() =>
-  ecosystemChanges((written.value ?? []).flatMap(changelogEntries)),
-)
-
-// The Raycast extension's updates come from its own changelog
 const changes = computed(() =>
   withAppReleases(
-    ecosystem.value,
+    ecosystemChanges(written.value ?? []),
     'raycast',
     raycastReleases.value,
     RAYCAST_CHANGELOG_URL,
@@ -237,7 +230,7 @@ const changes = computed(() =>
 </script>
 
 <style scoped>
-/* The notes are GitHub's HTML, so they are styled here rather than with
+/* The notes are rendered Markdown, so they are styled here rather than with
    utility classes */
 .release-notes {
   color: var(--ui-text);
@@ -289,8 +282,7 @@ const changes = computed(() =>
   text-decoration-thickness: 2px;
 }
 
-.release-notes :deep(code),
-.release-notes :deep(tt) {
+.release-notes :deep(code) {
   font-family: var(--font-mono);
   font-size: 0.875em;
 }
