@@ -135,14 +135,14 @@ body {
 .printed-ticket,
 .printed-card {
   --notch: 0.75rem;
-  /* Its paper, lit under the pointer on a card that opens something */
   --ticket-bg: var(--surface);
+  --ticket-border: var(--ui-border);
 }
 
 .printed-ticket > *,
 .printed-card [data-slot='wrapper']::before,
 .printed-card [data-slot='footer'] {
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--ticket-border);
   background-color: var(--ticket-bg);
 }
 
@@ -154,12 +154,12 @@ body {
   background-image:
     radial-gradient(
       circle at left var(--tear),
-      var(--ui-border) calc(var(--notch) + 1px),
+      var(--ticket-border) calc(var(--notch) + 1px),
       transparent calc(var(--notch) + 1.5px)
     ),
     radial-gradient(
       circle at right var(--tear),
-      var(--ui-border) calc(var(--notch) + 1px),
+      var(--ticket-border) calc(var(--notch) + 1px),
       transparent calc(var(--notch) + 1.5px)
     );
   background-position: left, right;
@@ -252,7 +252,6 @@ body {
   z-index: -1;
   border-bottom: 0;
   border-radius: 0.75rem 0.75rem 0 0;
-  transition: background-color 150ms;
 }
 
 .printed-card [data-slot='footer'] {
@@ -261,11 +260,73 @@ body {
   position: relative;
   border-top: 0;
   border-radius: 0 0 0.75rem 0.75rem;
-  transition: background-color 150ms;
 }
 
-/* A card that opens something as a whole (pageCard's ticket variant with
-   to or onClick) lights up under the pointer, both parts */
-.printed-card-link:hover {
-  --ticket-bg: var(--ui-bg-elevated);
+/* A UPageCard's outline lit near the pointer, as UPageCard's spotlight
+   lights a card's border, round the notches too: under the paper, which
+   leaves the border and the notch rims uncovered, the outline's color and
+   a glow in the site's primary color where the pointer is, and over the
+   paper a little of that glow.
+   plugins/ticket-spotlight.client.ts gives each card near the pointer its
+   place on the card, and where the stub starts, for the stub's glow to
+   line up with the ticket's; away from the pointer the glow sits off the
+   card */
+.printed-card {
+  --spotlight-size: 400px;
+  /* The primary color is the text's ink on a light page, too dark at
+     full strength for a glow: there it glows at 40% */
+  --spotlight-color: color-mix(in oklab, var(--ui-primary) 40%, transparent);
+  /* What of the glow shows through the paper, a fifth of it on a light
+     page, where a tenth hardly shows */
+  --spotlight-tint: color-mix(
+    in oklab,
+    var(--spotlight-color) 20%,
+    transparent
+  );
+  --spotlight-x: -100vmax;
+  --spotlight-y: -100vmax;
+  --stub-top: 0px;
+}
+
+.dark .printed-card {
+  --spotlight-color: var(--ui-primary);
+  --spotlight-tint: color-mix(in oklab, var(--ui-primary) 10%, transparent);
+}
+
+.printed-card [data-slot='wrapper']::before,
+.printed-card [data-slot='footer'] {
+  --spot-y: var(--spotlight-y);
+  border-color: transparent;
+  background:
+    radial-gradient(
+        var(--spotlight-size) var(--spotlight-size) at var(--spotlight-x)
+          var(--spot-y),
+        var(--spotlight-tint),
+        transparent 70%
+      )
+      border-box padding-box,
+    radial-gradient(
+        circle at left var(--tear),
+        transparent calc(var(--notch) + 1px),
+        var(--ticket-bg) calc(var(--notch) + 1.5px)
+      )
+      left / 51% 100% no-repeat border-box padding-box,
+    radial-gradient(
+        circle at right var(--tear),
+        transparent calc(var(--notch) + 1px),
+        var(--ticket-bg) calc(var(--notch) + 1.5px)
+      )
+      right / 51% 100% no-repeat border-box padding-box,
+    radial-gradient(
+        var(--spotlight-size) var(--spotlight-size) at var(--spotlight-x)
+          var(--spot-y),
+        var(--spotlight-color),
+        transparent 70%
+      )
+      border-box,
+    linear-gradient(var(--ticket-border), var(--ticket-border)) border-box;
+}
+
+.printed-card [data-slot='footer'] {
+  --spot-y: calc(var(--spotlight-y) - var(--stub-top));
 }

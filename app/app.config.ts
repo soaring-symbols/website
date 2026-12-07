@@ -173,9 +173,8 @@ export default defineAppConfig({
     // Every card is printed as a ticket (.printed-card in main.css): its
     // leading and body on the ticket, its footer on the stub, each padded
     // where it is used. One that opens something as a whole, with to or
-    // onClick, lights up under the pointer, and a button laid over it (an
-    // overlay for an onClick, as AirlineGridCard's) rings it on focus as
-    // UPageCard's own link does
+    // onClick, is ringed on focus of a button laid over it (an overlay for
+    // an onClick, as AirlineGridCard's) as UPageCard's own link is
     pageCard: {
       variants: {
         variant: {
@@ -193,7 +192,7 @@ export default defineAppConfig({
           variant: 'ticket',
           to: true,
           class: {
-            root: 'printed-card-link has-[button:focus-visible]:outline-3',
+            root: 'has-[button:focus-visible]:outline-3',
           },
         },
       ],
