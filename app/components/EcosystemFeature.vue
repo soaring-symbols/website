@@ -1,25 +1,27 @@
 <template>
   <!-- One entry of ~/data/ecosystem, or of Used by's ~/data/showcase, as
        a card in its grid, printed as a ticket as the changelog prints its
-       entries (pageCard's ticket variant): its pictogram, name and what it
-       is on the ticket, and its buttons on the stub, which a row's cards
+       entries (pageCard's ticket variant): its pictogram and name side by
+       side and what it is on the ticket, and its buttons on the stub, which a row's cards
        line up at their foot; how to use it opens beside the page -->
   <UPageCard
     :id="entry.id"
-    :as="{ root: 'li', title: 'h3' }"
+    :as="{ root: 'li' }"
     class="scroll-mt-24"
     :ui="{
-      leading: 'px-5 pt-5',
-      body: 'px-5 pb-5',
+      leading: 'flex items-center gap-3 px-5 pt-5',
+      body: 'px-5 pt-3 pb-5',
       footer: 'flex flex-wrap items-center gap-2 p-5',
     }"
   >
+    <!-- Its pictogram with its name beside it, on one line, and what it is
+         below them -->
     <template #leading>
       <EcosystemPictogram :icon="entry.icon" />
-    </template>
-    <template #title>
-      <span class="inline-flex flex-wrap items-center gap-2">
-        {{ entry.name }}
+      <h3
+        class="inline-flex flex-wrap items-center gap-2 text-base font-semibold text-pretty text-highlighted"
+      >
+        <span class="cap-center">{{ entry.name }}</span>
         <UBadge
           v-if="entry.status"
           :label="entry.status"
@@ -36,7 +38,7 @@
             variant="outline"
             size="sm"
           />
-          <span class="text-sm font-normal text-muted">
+          <span class="cap-center text-sm font-normal text-muted">
             by
             <ULink
               :to="entry.author.to"
@@ -46,7 +48,7 @@
             >
           </span>
         </template>
-      </span>
+      </h3>
     </template>
     <template #description>
       {{ entry.description }}
@@ -76,19 +78,27 @@
         :ui="{ label: 'block' }"
         @click="$emit('open', entry)"
       />
+      <!-- A main link to a site everyone knows, such as npm: its icon alone,
+           as the source's -->
+      <UTooltip v-if="entry.link?.icon" :text="`On ${entry.link.label}`">
+        <UButton
+          :to="entry.link.to"
+          target="_blank"
+          :icon="entry.link.icon"
+          :aria-label="`${entry.name} on ${entry.link.label}`"
+          color="neutral"
+          variant="outline"
+          class="ms-auto"
+        />
+      </UTooltip>
       <UButton
-        v-if="entry.link"
+        v-else-if="entry.link"
         :to="entry.link.to"
         target="_blank"
         :label="entry.link.label"
-        :icon="entry.link.icon"
-        :trailing-icon="
-          entry.link.icon ? undefined : 'solar:arrow-right-up-linear'
-        "
+        trailing-icon="solar:arrow-right-up-linear"
         :aria-label="`${entry.name}: ${entry.link.label}`"
-        :color="entry.link.icon ? 'neutral' : 'primary'"
         variant="outline"
-        :class="{ 'ms-auto': entry.link.icon }"
         :ui="{ label: 'block' }"
       />
       <!-- The source, for an app the main link takes to a store: GitHub's
