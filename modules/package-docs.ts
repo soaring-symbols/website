@@ -54,14 +54,35 @@ export default defineNuxtModule({
         .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
         .join('\n')
 
-      const body = rewriteLinks(
-        String(file.body).replace(/^# .*\n+/, ''),
-        source.repoDir,
+      const body = installTabs(
+        rewriteLinks(String(file.body).replace(/^# .*\n+/, ''), source.repoDir),
       )
       file.body = `---\n${yaml}\n---\n\n${body}`
     })
   },
 })
+
+// An npm install alone in a shell block, as tabs for each package manager
+// (their icons are in app.config.ts); the one picked is kept for every
+// page's tabs
+function installTabs(markdown: string) {
+  return markdown.replace(
+    /^```(?:sh|bash)\nnpm install ([^\n]+)\n```$/gm,
+    (_, packages: string) =>
+      [
+        '::code-group{sync="package-manager"}',
+        ...[
+          ['npm', 'npm install'],
+          ['yarn', 'yarn add'],
+          ['pnpm', 'pnpm add'],
+          ['bun', 'bun add'],
+        ].map(([name, command]) =>
+          ['```sh [' + name + ']', `${command} ${packages}`, '```'].join('\n'),
+        ),
+        '::',
+      ].join('\n\n'),
+  )
+}
 
 // Markdown links outside code blocks, [text](href) and ![alt](src)
 function rewriteLinks(markdown: string, repoDir: string) {

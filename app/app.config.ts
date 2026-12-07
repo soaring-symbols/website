@@ -2,11 +2,15 @@ export default defineAppConfig({
   ui: {
     // A code block's icon by its file name in the docs (content/docs), from
     // the icon sets the site already ships rather than vscode-icons, or by
-    // the tool a tab is for (the MCP server's set-up), as on its ecosystem
-    // card
+    // the tool a tab is for (a package manager, or the MCP server's set-up,
+    // as on its ecosystem card)
     prose: {
       codeIcon: {
         json: 'simple-icons:json',
+        npm: 'simple-icons:npm',
+        yarn: 'simple-icons:yarn',
+        pnpm: 'simple-icons:pnpm',
+        bun: 'simple-icons:bun',
         'claude code': 'simple-icons:claude',
         codex: 'simple-icons:openai',
         'vs code': 'simple-icons:visualstudiocode',
