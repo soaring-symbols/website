@@ -170,10 +170,35 @@ export default defineAppConfig({
         description: 'cap-center text-xs',
       },
     },
+    // Every card is printed as a ticket (.printed-card in main.css): its
+    // leading and body on the ticket, its footer on the stub, each padded
+    // where it is used. One that opens something as a whole, with to or
+    // onClick, lights up under the pointer, and a button laid over it (an
+    // overlay for an onClick, as AirlineGridCard's) rings it on focus as
+    // UPageCard's own link does
     pageCard: {
-      slots: {
-        footer: 'flex gap-2',
-        container: 'p-3 sm:p-4',
+      variants: {
+        variant: {
+          ticket: {
+            root: 'printed-card rounded-xl',
+            container: 'p-0 sm:p-0',
+            leading: 'mb-0',
+            footer: 'mt-0',
+            description: 'text-muted',
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          variant: 'ticket',
+          to: true,
+          class: {
+            root: 'printed-card-link has-[button:focus-visible]:outline-3',
+          },
+        },
+      ],
+      defaultVariants: {
+        variant: 'ticket',
       },
     },
     pageColumns: {

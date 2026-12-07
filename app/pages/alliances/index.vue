@@ -2,8 +2,8 @@
   <div class="pt-8 pb-16 sm:pt-12">
     <UPageHeader :title="meta.title" :description="meta.description" />
 
-    <!-- Each alliance printed as a ticket (.printed-card in main.css),
-         linking to its page -->
+    <!-- Each alliance printed as a ticket (pageCard's ticket variant),
+         linking to its page; its name names the link -->
     <UPageGrid as="ul" class="mt-10">
       <UPageCard
         v-for="item in items"
@@ -11,12 +11,9 @@
         :as="{ root: 'li' }"
         :to="`/alliances/${item.alliance.slug}`"
         :title="item.alliance.name"
-        variant="naked"
-        class="printed-card group h-full"
         :ui="{
-          root: 'rounded-xl has-[>a:focus-visible]:outline-2 outline-primary',
           body: 'flex gap-4 p-4',
-          footer: 'flex w-full items-center p-4 mt-0',
+          footer: 'flex items-center p-4',
         }"
       >
         <!-- Who it is: its mark, its name and slogan, and its years -->
@@ -59,7 +56,7 @@
             <span
               v-for="airline in item.avatars"
               :key="airline.slug"
-              class="grid size-8 place-items-center overflow-hidden rounded-full bg-tile p-1 ring-2 ring-surface transition-colors group-hover:ring-(--ui-bg-elevated) inset-ring inset-ring-black/10 dark:inset-ring-white/15"
+              class="grid size-8 place-items-center overflow-hidden rounded-full bg-tile p-1 ring-2 ring-(--ticket-bg) transition-colors inset-ring inset-ring-black/10 dark:inset-ring-white/15"
               :class="darkTile(airline, airline.avatar)"
               :style="{ backgroundImage: brandTint(airline) }"
             >
@@ -71,7 +68,7 @@
             </span>
             <span
               v-if="item.more"
-              class="grid h-8 min-w-8 place-items-center rounded-full bg-accented px-1.5 text-xs font-semibold text-highlighted ring-2 ring-surface transition-colors group-hover:ring-(--ui-bg-elevated)"
+              class="grid h-8 min-w-8 place-items-center rounded-full bg-accented px-1.5 text-xs font-semibold text-highlighted ring-2 ring-(--ticket-bg) transition-colors"
             >
               <span class="cap-center">+{{ item.more }}</span>
             </span>

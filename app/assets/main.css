@@ -121,55 +121,26 @@ body {
   translate: 0 0.1em;
 }
 
-/* A card printed as a ticket: a changelog entry (changelogVersion in
-   app.config.ts) or, as .printed-card below, a UPageCard: an airline
-   (AirlineGridCard.vue), an alliance (alliances/index.vue), or an
-   ecosystem or Used by entry (EcosystemFeature.vue). Its first part and, where it has one, the part below it as a
-   stub, torn
-   apart along a perforation with a notch bitten out of either side. The
-   outline is drawn round the cut shape, notches included, by four 1px
-   shadows on the whole ticket. Named apart from the homepage's boarding
-   pass (BoardingPass.vue), whose own .ticket has its own tear */
+/* Cards printed as tickets: a part on top and, where it has one, a stub
+   below it, torn apart along a perforation with a notch bitten out of
+   either side. Two shapes share it: .printed-ticket, a changelog entry
+   (changelogVersion in app.config.ts), whose parts are its children, and
+   .printed-card, every UPageCard (the ticket variant of pageCard in
+   app.config.ts). The outline is drawn round the cut shape, notches
+   included, by four 1px shadows on the whole ticket. Named apart from the
+   homepage's boarding pass (BoardingPass.vue), whose own .ticket has its
+   own tear */
 .printed-ticket,
 .printed-card {
+  --notch: 0.75rem;
+  /* Its paper, lit under the pointer on a card that opens something */
+  --ticket-bg: var(--surface);
   filter: drop-shadow(1px 0 0 var(--ui-border))
     drop-shadow(-1px 0 0 var(--ui-border)) drop-shadow(0 1px 0 var(--ui-border))
     drop-shadow(0 -1px 0 var(--ui-border));
 }
 
-.printed-ticket > * {
-  --notch: 0.75rem;
-  position: relative;
-  border-radius: 0.75rem;
-  background: var(--surface);
-}
-
-/* A changelog entry's stub, under its header: Nuxt UI renders it with no
-   class to pad it by. Other tickets pad their parts themselves */
-.printed-ticket[data-slot='container'] > :not([data-slot='header']) {
-  padding: 1.25rem 1.25rem 1.5rem;
-}
-
-@media (width >= 40rem) {
-  .printed-ticket[data-slot='container'] > :not([data-slot='header']) {
-    padding-inline: 1.5rem;
-  }
-}
-
-/* Torn along the edge it shares with the other part: a notch at either
-   end of it */
-.printed-ticket > :not(:last-child) {
-  --tear: bottom;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.printed-ticket > :not(:first-child) {
-  --tear: top;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-}
-
+/* Each part notched at either end of the edge it shares with the other */
 .printed-ticket > :not(:only-child),
 .printed-card [data-slot='wrapper']::before,
 .printed-card [data-slot='footer'] {
@@ -188,7 +159,7 @@ body {
       right / 51% 100% no-repeat;
 }
 
-/* The perforation between the notches */
+/* The perforation between the notches, along the top of the stub */
 .printed-ticket > :not(:first-child)::before,
 .printed-card [data-slot='footer']::before {
   content: '';
@@ -202,29 +173,52 @@ body {
   );
 }
 
-/* A UPageCard printed as a ticket (EcosystemFeature.vue, with variant
-   naked and this class on its root): its leading and body on the ticket,
-   its footer on the stub. The ticket is drawn behind the first two by the
-   wrapper's ::before, laid over their rows, so the tear follows the
-   footer however tall the rest grows. Each part pads itself (its ui) */
+/* A changelog entry: its header, and its stub, which Nuxt UI renders with
+   no class to pad it by */
+.printed-ticket > * {
+  position: relative;
+  border-radius: 0.75rem;
+  background: var(--ticket-bg);
+}
+
+.printed-ticket > :not(:last-child) {
+  --tear: bottom;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.printed-ticket > :not(:first-child) {
+  --tear: top;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.printed-ticket > :not([data-slot='header']) {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+@media (width >= 40rem) {
+  .printed-ticket > :not([data-slot='header']) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* A UPageCard: its leading and body on the ticket, its footer on the stub,
+   each on a row of its own and padded by its ui. The ticket is drawn
+   behind the first two by the wrapper's ::before, laid over their rows,
+   so the tear follows the footer however tall the rest grows */
 .printed-card [data-slot='wrapper'] {
-  --notch: 0.75rem;
   display: grid;
   grid-template-rows: auto 1fr auto;
   isolation: isolate;
 }
 
-/* Each part on its own row, the ticket under the first two */
 .printed-card [data-slot='leading'] {
   grid-area: 1 / 1;
 }
 
 .printed-card [data-slot='body'] {
   grid-area: 2 / 1;
-}
-
-.printed-card [data-slot='footer'] {
-  grid-area: 3 / 1;
 }
 
 .printed-card [data-slot='wrapper']::before {
@@ -234,27 +228,21 @@ body {
   align-self: stretch;
   z-index: -1;
   border-radius: 0.75rem 0.75rem 0 0;
-  background: var(--surface);
+  background: var(--ticket-bg);
+  transition: background-color 150ms;
 }
 
 .printed-card [data-slot='footer'] {
   --tear: top;
+  grid-area: 3 / 1;
   position: relative;
   border-radius: 0 0 0.75rem 0.75rem;
-  background: var(--surface);
-}
-
-/* A card that opens something as a whole lights up under the pointer, both
-   parts: one with UPageCard's own link over it (its to), or with a button
-   laid over it the same way (AirlineGridCard.vue) */
-.printed-card [data-slot='wrapper']::before,
-.printed-card [data-slot='footer'] {
+  background: var(--ticket-bg);
   transition: background-color 150ms;
 }
 
-.printed-card:has(> a, > [data-slot='container'] > button):hover
-  [data-slot='wrapper']::before,
-.printed-card:has(> a, > [data-slot='container'] > button):hover
-  [data-slot='footer'] {
-  background: var(--ui-bg-elevated);
+/* A card that opens something as a whole (pageCard's ticket variant with
+   to or onClick) lights up under the pointer, both parts */
+.printed-card-link:hover {
+  --ticket-bg: var(--ui-bg-elevated);
 }

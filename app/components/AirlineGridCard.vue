@@ -1,19 +1,16 @@
 <template>
-  <!-- A boarding pass, printed as a ticket (.printed-card in main.css): the
-       airline's logo on the pass, and past the tear the stub with its code,
-       name and where it flies from. It fills its grid cell, so a row of
-       passes stays as tall as its tallest stub, and opens the airline
-       beside the page from a button laid over it, as UPageCard lays its
-       own link -->
+  <!-- A boarding pass, printed as a ticket (pageCard's ticket variant):
+       the airline's logo on the pass, and past the tear the stub with its
+       code, name and where it flies from. A click anywhere on it opens the
+       airline beside the page; a button laid over it, as UPageCard lays its
+       own link, takes it from the keyboard -->
   <UPageCard
     :as="{ root: 'li' }"
-    variant="naked"
-    class="printed-card h-full"
     :ui="{
-      root: 'rounded-xl has-[button:focus-visible]:outline-2 outline-primary',
-      leading: 'flex w-full p-3 mb-0',
-      footer: 'flex items-center gap-3 p-3 mt-0',
+      leading: 'flex p-3',
+      footer: 'flex items-center gap-3 p-3',
     }"
+    @click="$emit('open', airline)"
   >
     <!-- In dark mode, the logo for dark backgrounds on a dark tile when
          the package has one, else the color logo on the light tile -->
@@ -67,7 +64,6 @@
       class="absolute inset-0 cursor-pointer focus:outline-none"
       :aria-label="airline.name"
       aria-haspopup="dialog"
-      @click="$emit('open', airline)"
     />
   </UPageCard>
 </template>

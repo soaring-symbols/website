@@ -1,18 +1,17 @@
 <template>
   <!-- One entry of ~/data/ecosystem, or of Used by's ~/data/showcase, as
        a card in its grid, printed as a ticket as the changelog prints its
-       entries (.printed-card in main.css): its pictogram, name and what it
+       entries (pageCard's ticket variant): its pictogram, name and what it
        is on the ticket, and its buttons on the stub, which a row's cards
        line up at their foot; how to use it opens beside the page -->
   <UPageCard
     :id="entry.id"
     :as="{ root: 'li', title: 'h3' }"
-    variant="naked"
-    class="printed-card scroll-mt-24"
+    class="scroll-mt-24"
     :ui="{
       leading: 'px-5 pt-5',
       body: 'px-5 pb-5',
-      footer: 'flex flex-wrap items-center gap-2 p-5 mt-0',
+      footer: 'flex flex-wrap items-center gap-2 p-5',
     }"
   >
     <template #leading>
