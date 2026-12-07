@@ -118,6 +118,13 @@ export default defineAppConfig({
         childLinkLabel: 'cap-center',
       },
     },
+    // The docs sidebar: each page beside its icon, each group beside its
+    // chevron
+    contentNavigation: {
+      slots: {
+        linkTitle: 'cap-center',
+      },
+    },
     dropdownMenu: {
       slots: {
         itemLabel: 'cap-center',

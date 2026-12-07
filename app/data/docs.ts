@@ -84,6 +84,19 @@ export const docsGroups: DocsGroup[] = [
             'The functions the soaring-symbols package exports, the airline and alliance data they return, and how releases stay compatible.',
         },
       },
+      {
+        path: '/docs/upgrading',
+        label: 'Upgrading',
+        icon: 'solar:checklist-minimalistic-linear',
+        source: {
+          package: 'soaring-symbols',
+          file: 'UPGRADING.md',
+          repoDir: '',
+          title: 'Upgrading',
+          description:
+            'What to change in your code for each soaring-symbols release that changed something it relied on, and from the old API.',
+        },
+      },
       { path: '/docs/cdn', label: 'CDN', icon: 'simple-icons:jsdelivr' },
     ],
   },
