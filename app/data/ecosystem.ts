@@ -4,7 +4,7 @@ import { FRAMEWORKS, PACKAGES_BETA, packageInstall } from '~/utils/usage'
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
 // dependency instead of being edited on every minor release
-const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
+export const RELEASE_LINE = version.split('.').slice(0, 2).join('.')
 
 // Places outside the npm package where the marks can be used, from raw
 // files and data to apps built on them. A shipped entry offers a link, a

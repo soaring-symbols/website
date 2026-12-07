@@ -202,6 +202,8 @@ getAssetPath('VN', 'logo')
 
       <EcosystemGroups />
 
+      <AiAccess class="mt-6" />
+
       <!-- The featured projects made with the marks, each linking to its own
            site; /used-by lists them all. Its columns line up with the
            panel's above -->
