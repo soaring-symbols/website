@@ -1,5 +1,10 @@
 export default defineAppConfig({
   ui: {
+    // A code block's icon by its file name in the docs (content/docs), from
+    // the icon sets the site already ships rather than vscode-icons
+    prose: {
+      codeIcon: { json: 'simple-icons:json' },
+    },
     colors: {
       primary: 'signal',
       secondary: 'indigo',

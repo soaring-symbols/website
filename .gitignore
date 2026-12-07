@@ -232,3 +232,6 @@ $RECYCLE.BIN/
 
 # Wrangler
 .wrangler
+
+# Nuxt Content: the SQLite database it builds from content/
+.data

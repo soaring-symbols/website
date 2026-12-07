@@ -52,6 +52,16 @@
       <template #body>
         <EcosystemDetails v-if="active" :entry="active" />
       </template>
+      <!-- The details keep to the main uses; the full reference is a page -->
+      <template v-if="active?.docs" #footer>
+        <UButton
+          :to="active.docs.to"
+          :label="active.docs.label"
+          trailing-icon="solar:arrow-right-linear"
+          variant="subtle"
+          @click="detailOpen = false"
+        />
+      </template>
     </USlideover>
   </div>
 </template>

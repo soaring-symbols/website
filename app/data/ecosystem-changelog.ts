@@ -39,6 +39,15 @@ const changes: {
   items?: string[]
 }[] = [
   {
+    date: '2026-12-07',
+    app: 'image-api',
+    text: 'PNGs sized for Apple Wallet and Google Wallet, and a page with the full API docs.',
+    items: [
+      '`?preset=apple-wallet` (and `@2x`, `@3x`) fits a logo into a pass’s 160 × 50 box; `?preset=google-wallet` makes a 660 px square that survives Google’s circle.',
+      '`?fit=160x50` makes the largest PNG inside a box, `?padding=` adds a margin and `?background=` fills the canvas.',
+    ],
+  },
+  {
     date: '2026-12-03',
     app: 'sketch',
     text: 'Click marks to insert them into Sketch as vector layers. Install it from its GitHub release.',

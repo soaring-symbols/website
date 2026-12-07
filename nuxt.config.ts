@@ -61,6 +61,8 @@ export default defineNuxtConfig({
     // nuxt-og-image doesn't hand the site fonts to the social cards
     '@nuxt/fonts',
     '@nuxt/ui',
+    // After @nuxt/ui, whose prose components then style the Markdown
+    '@nuxt/content',
     '@nuxt/image',
     'nuxt-og-image',
   ],
@@ -73,6 +75,15 @@ export default defineNuxtConfig({
     defaults: {
       weights: [400, 600, 800],
     },
+  },
+
+  // The docs pages, written in Markdown under content/docs. Every one is
+  // prerendered, and a navigation in the browser loads its payload, so the
+  // Worker never queries the content database
+  content: {
+    // Node's own SQLite (Node 22.5 or later) for the build, with nothing
+    // native to compile
+    experimental: { sqliteConnector: 'native' },
   },
 
   routeRules: formerSlugRedirects,
@@ -170,6 +181,7 @@ export default defineNuxtConfig({
         '/airlines',
         '/validate',
         '/ecosystem',
+        '/docs/api',
         '/used-by',
         '/brand',
         '/changelog',

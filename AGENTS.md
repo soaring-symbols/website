@@ -6,6 +6,7 @@ Instructions for AI coding agents working on the Soaring Symbols website. `READM
 
 - Nuxt 4 + Vue 3, deployed on Cloudflare Workers. Every page is prerendered (`nitro.prerender.routes` in `nuxt.config.ts`): add a new page there and to `server/routes/sitemap.xml.ts`.
 - `app/pages/` pages, `app/components/` components, `app/composables/` shared logic, `app/data/` static data, `app/utils/` helpers, `server/` the JSON and image API.
+- `content/docs/` the docs pages in Markdown, rendered by Nuxt Content and Nuxt UI's prose components at `/docs/<name>` (`app/pages/docs/[...slug].vue`, collection in `content.config.ts`). A new page goes in `nitro.prerender.routes` and the sitemap like any other: the Worker has no content database, so a docs page that isn't prerendered fails.
 - Data that changes without a package release (GitHub stars, releases) is read while prerendering and again in the browser, and a failed read must never fail the build.
 
 ## UI
