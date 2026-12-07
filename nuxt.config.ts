@@ -85,6 +85,19 @@ export default defineNuxtConfig({
     // Node's own SQLite (Node 22.5 or later) for the build, with nothing
     // native to compile
     experimental: { sqliteConnector: 'native' },
+    // Code blocks in Catppuccin: Latte in light mode, Macchiato in dark,
+    // Frappé where neither applies
+    build: {
+      markdown: {
+        highlight: {
+          theme: {
+            default: 'catppuccin-frappe',
+            light: 'catppuccin-latte',
+            dark: 'catppuccin-macchiato',
+          },
+        },
+      },
+    },
   },
 
   routeRules: formerSlugRedirects,
