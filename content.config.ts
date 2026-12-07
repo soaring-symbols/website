@@ -1,8 +1,18 @@
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 import { docsPages, packageDocsDir } from './app/data/docs'
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '')
+
+// The package's repository, whose releases/ holds its release notes: cloned
+// from GitHub, or a local checkout named by RELEASES_CHECKOUT (in .env, e.g.
+// ../soaring-symbols), to see notes not yet on main. Absolute: Nuxt Content
+// joins ~~/ to the root without a slash between them
+const RELEASES_CHECKOUT = process.env.RELEASES_CHECKOUT
+const releasesRepository = RELEASES_CHECKOUT
+  ? { cwd: resolve(ROOT, RELEASES_CHECKOUT) }
+  : { repository: 'https://github.com/soaring-symbols/soaring-symbols' }
 
 export default defineContentConfig({
   collections: {
@@ -59,7 +69,7 @@ export default defineContentConfig({
     releases: defineCollection({
       type: 'page',
       source: {
-        repository: 'https://github.com/soaring-symbols/soaring-symbols',
+        ...releasesRepository,
         // Not releases/v*.md: Nuxt Content would take releases/v for the
         // folder
         include: 'releases/*.md',
