@@ -19,6 +19,16 @@ export type ShowcaseEntry = Pick<
 
 export const showcase: ShowcaseEntry[] = [
   {
+    id: 'aria-icons',
+    name: 'Aria Icons',
+    author: { name: 'LeulAria', to: 'https://github.com/LeulAria' },
+    icon: 'solar:widget-4-linear',
+    description:
+      'A search over a million SVG icons, on its website or from an AI assistant through its MCP server, with Soaring Symbols’ airline icons and logos among them.',
+    link: { label: 'Website', to: 'https://icons.leularia.com' },
+    source: 'https://github.com/LeulAria/Aria-Icons',
+  },
+  {
     id: 'airtrail',
     featured: true,
     name: 'AirTrail',
