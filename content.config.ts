@@ -4,11 +4,11 @@ import { docsPages, packageDocsDir } from './app/data/docs'
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '')
 
-// The docs pages (app/data/docs.ts): those written here, one Markdown file
-// each under content/docs, and the references read from installed packages
-// (modules/package-docs.ts gives those their path and title)
 export default defineContentConfig({
   collections: {
+    // The docs pages (app/data/docs.ts): those written here, one Markdown
+    // file each under content/docs, and the references read from installed
+    // packages (modules/package-docs.ts gives those their path and title)
     docs: defineCollection({
       type: 'page',
       source: [
@@ -38,6 +38,19 @@ export default defineContentConfig({
             }),
           )
           .optional(),
+      }),
+    }),
+    // The changelog's Ecosystem tab: one Markdown file per app, a section
+    // per change, as content/changelog/README.md explains
+    changelog: defineCollection({
+      type: 'page',
+      source: {
+        include: 'changelog/*.md',
+        exclude: ['changelog/README.md'],
+      },
+      schema: z.object({
+        // Apps released together share one, such as packages
+        group: z.string().optional(),
       }),
     }),
   },

@@ -112,7 +112,11 @@
 </template>
 
 <script setup>
-import { withAppReleases } from '~/data/ecosystem-changelog'
+import {
+  changelogEntries,
+  ecosystemChanges,
+  withAppReleases,
+} from '~/data/ecosystem-changelog'
 
 const meta = {
   title: 'Changelog',
@@ -154,9 +158,23 @@ const releases = useReleases(() => tab.value === 'package')
 // hand-written entries stand in
 const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
 
-// Its hand-written updates give way to the releases in its changelog
+// The changes written in content/changelog, one file per app, read while
+// prerendering
+const { data: written } = await useAsyncData('ecosystem-changelog', () =>
+  queryCollection('changelog').all(),
+)
+const ecosystem = computed(() =>
+  ecosystemChanges((written.value ?? []).flatMap(changelogEntries)),
+)
+
+// The Raycast extension's updates come from its own changelog
 const changes = computed(() =>
-  withAppReleases('raycast', raycastReleases.value, RAYCAST_CHANGELOG_URL),
+  withAppReleases(
+    ecosystem.value,
+    'raycast',
+    raycastReleases.value,
+    RAYCAST_CHANGELOG_URL,
+  ),
 )
 
 // Who makes the releases: the maintainer, with Claude Code
