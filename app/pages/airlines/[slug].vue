@@ -179,7 +179,7 @@ const usageFeatures = [
 ]
 
 const breadcrumb = [
-  { label: 'Airlines', to: '/airlines', icon: 'solar:plane-linear' },
+  { label: 'Airlines', to: '/airlines', icon: 'solar:plane-3-linear' },
   { label: airline.name },
 ]
 

@@ -64,7 +64,7 @@ export const docsGroups: DocsGroup[] = [
       {
         path: '/docs',
         label: 'Introduction',
-        icon: 'solar:map-arrow-right-linear',
+        icon: 'solar:plane-3-linear',
       },
     ],
   },

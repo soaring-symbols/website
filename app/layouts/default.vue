@@ -241,7 +241,7 @@ const at = (path, hash) => route.path === path && route.hash === hash
 const nav = computed(() => [
   {
     label: 'Browse',
-    icon: 'solar:plane-linear',
+    icon: 'solar:plane-3-linear',
     active: under('/airlines', '/alliances'),
     // Its two pages side by side, with room for their descriptions
     ui: { childList: 'w-120' },
@@ -250,7 +250,7 @@ const nav = computed(() => [
         label: 'Airlines',
         description: 'Search every airline by name, code or callsign.',
         to: '/airlines',
-        icon: 'solar:plane-linear',
+        icon: 'solar:plane-3-linear',
         active: under('/airlines'),
       },
       {
@@ -280,7 +280,7 @@ const nav = computed(() => [
   {
     label: 'Docs',
     to: '/docs',
-    icon: 'solar:book-2-linear',
+    icon: 'solar:documents-minimalistic-linear',
     active: under('/docs'),
   },
 ])

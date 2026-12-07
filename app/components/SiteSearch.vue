@@ -84,7 +84,7 @@ const allianceItems = alliances.map((alliance) => ({
 
 const pageItems = [
   { label: 'Home', to: '/', icon: 'solar:home-2-linear' },
-  { label: 'Airlines', to: '/airlines', icon: 'solar:plane-linear' },
+  { label: 'Airlines', to: '/airlines', icon: 'solar:plane-3-linear' },
   {
     label: 'Alliances',
     to: '/alliances',

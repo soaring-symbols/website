@@ -43,7 +43,7 @@
               :model-value="airline ?? undefined"
               :items="airlineNames"
               placeholder="Pick or type a name"
-              icon="solar:plane-linear"
+              icon="solar:plane-3-linear"
               create-item
               class="w-full"
               @update:model-value="$emit('update:airline', $event)"
