@@ -76,8 +76,8 @@ export default defineContentConfig({
         exclude: ['releases/README.md', 'releases/unreleased.md'],
       },
       schema: z.object({
-        // The release's name (its `title`, which the first releases don't
-        // have), copied by modules/release-notes.ts
+        // The release's name (its optional `title`, which most releases go
+        // without), copied by modules/release-notes.ts
         name: z.string().optional(),
         date: z.date(),
         // The notes' opening sentence, shown under the title
