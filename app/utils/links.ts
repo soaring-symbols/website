@@ -10,3 +10,8 @@ export const DISCLAIMER_URL =
 // Where to ask for a project to be listed under Used by
 export const DISCUSSIONS_URL =
   'https://github.com/soaring-symbols/soaring-symbols/discussions'
+
+// The issue form for asking that an airline be added, linked from the page
+// of an airline the collection doesn't have
+export const AIRLINE_REQUEST_URL =
+  'https://github.com/soaring-symbols/soaring-symbols/issues/new?template=new-airline.yml'
