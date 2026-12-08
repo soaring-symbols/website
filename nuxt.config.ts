@@ -154,7 +154,6 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       exclude: ['soaring-symbols'],
-      include: ['@vue/devtools-core', '@vue/devtools-kit'],
     },
   },
 

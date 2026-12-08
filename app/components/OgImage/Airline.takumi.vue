@@ -1,6 +1,8 @@
 <script setup lang="ts">
-// Social card for an airline page: its logo on a wash of its own color,
-// beside its name and codes. Rendered once per airline at build time.
+// Social card for an airline page, on the departure-board dark of the
+// site's own card: its logo on a square white tile washed with its color,
+// beside its name, codes and country. Rendered once per airline at build
+// time.
 const {
   name = 'Vietnam Airlines',
   codes = ['VN', 'HVN'],
@@ -14,26 +16,32 @@ const {
   logo?: string
   color?: string
 }>()
+
+// The name stays on one line: the room beside the tile (1200 - 80 - 320
+// - 64 - 80 = 656 px) shared by its characters, about 0.5em wide each in
+// Overpass ExtraBold, at most the site card's 72 px
+const TEXT_WIDTH = 656
+const nameSize = Math.min(72, Math.floor(TEXT_WIDTH / (name.length * 0.5)))
 </script>
 
 <template>
   <div
-    class="flex h-full w-full font-sans flex-row items-stretch"
+    class="flex h-full w-full font-sans flex-row items-center p-20"
     :style="{ backgroundColor: '#1f242b', color: '#ecebe4' }"
   >
     <div
-      class="flex w-[560px] items-center justify-center p-16"
+      class="flex h-[320px] w-[320px] rounded-3xl"
       :style="{ backgroundColor: '#ffffff' }"
     >
       <div
         class="flex h-full w-full items-center justify-center rounded-3xl p-10"
         :style="{ backgroundColor: `${color}1f` }"
       >
-        <img :src="logo" width="360" height="360" class="h-[360px] w-[360px]" />
+        <img :src="logo" width="240" height="240" class="h-[240px] w-[240px]" />
       </div>
     </div>
 
-    <div class="flex flex-1 flex-col justify-between p-16">
+    <div class="ml-16 flex h-[320px] flex-1 flex-col justify-between">
       <!-- The mark as the header shows it in dark mode, about 1.4 times the
            text's size. Overpass sits its capitals 0.1em high, so the mark
            rises to meet them: a 0.2em bottom margin lifts it by 0.1em -->
@@ -48,7 +56,12 @@ const {
       </div>
 
       <div class="flex flex-col">
-        <span class="text-7xl leading-tight font-extrabold">{{ name }}</span>
+        <span
+          class="leading-tight font-extrabold whitespace-nowrap"
+          :style="{ fontSize: `${nameSize}px` }"
+        >
+          {{ name }}
+        </span>
         <div
           class="mt-6 flex flex-row items-center text-4xl"
           :style="{ color: '#ecebe4b3' }"
