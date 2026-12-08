@@ -121,37 +121,18 @@
       :ui="sectionUi"
     >
       <div class="flex flex-col gap-12">
-        <ul
-          v-if="members.length"
-          class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <li v-for="airline in members" :key="airline.slug">
-            <ULink :to="`/airlines/${airline.slug}`" :class="memberClass">
-              <span
-                class="flex h-12 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md bg-tile p-1.5"
-                :class="darkTile(airline, firstVariant(airline) ?? 'logo')"
-                :style="{ backgroundImage: brandTint(airline) }"
-              >
-                <ThemedMark
-                  :airline="airline"
-                  :type="firstVariant(airline) ?? 'logo'"
-                  class="size-full object-contain"
-                />
-              </span>
-              <span class="min-w-0">
-                <span class="block truncate font-semibold text-highlighted">
-                  {{ airline.name }}
-                </span>
-                <span class="flex items-center gap-1.5 text-sm text-muted">
-                  <CountryFlag :iso="airline.country" />
-                  <span class="truncate">{{
-                    countryName(airline.country)
-                  }}</span>
-                </span>
-              </span>
-            </ULink>
-          </li>
-        </ul>
+        <!-- Its members as the airlines page prints them, boarding passes
+             with the logo large enough to read, four a row from xl as
+             there, each linking its airline -->
+        <UPageGrid v-if="members.length" as="ul" class="gap-y-6 xl:grid-cols-4">
+          <AirlineGridCard
+            v-for="airline in members"
+            :key="airline.slug"
+            :airline="airline"
+            :to="`/airlines/${airline.slug}`"
+            heading="h3"
+          />
+        </UPageGrid>
         <p v-else class="text-muted">
           No airline in the collection is a member of {{ alliance.name }}.
         </p>
@@ -272,8 +253,6 @@ const filesUi = {
 const chipClass =
   'flex items-center gap-1.5 rounded-full bg-accented/70 py-1 ps-2 pe-3 font-semibold text-highlighted dark:bg-elevated'
 const linkClass = 'font-semibold text-highlighted link-underline'
-const memberClass =
-  'flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary'
 
 // The CDN only serves files, so it is left out until there is a mark
 const usageFeatures = [

@@ -26,159 +26,179 @@
           {{ row.label }}
         </component>
 
-        <template v-for="file in row.files" :key="file.kind">
-          <div
-            v-if="file.variant"
-            class="flex flex-col gap-4 rounded-xl bg-surface p-4"
-          >
-            <!-- The dark file on a dark ground in either theme, the others
-                 on the light ground they are drawn for. A logo, wide or
-                 stacked, is a name in a square viewBox, so its tile is
-                 taller than an icon's to let the name read -->
-            <div
-              class="relative flex items-center justify-center overflow-hidden rounded-lg p-6"
-              :class="[
-                file.kind === 'dark' ? 'bg-tile-dark' : 'bg-tile',
-                row.variant.startsWith('logo')
-                  ? 'aspect-[4/3]'
-                  : 'aspect-[5/2]',
-              ]"
-              :style="{ backgroundImage: tint }"
+        <!-- Each file printed as a ticket (pageCard's ticket variant): its
+             preview on the ticket, its name and how to get it on the stub.
+             The row's three take its columns and gaps, those the header
+             names, as a subgrid -->
+        <UPageGrid
+          as="ul"
+          class="sm:col-span-3 sm:grid-cols-subgrid sm:gap-[inherit]"
+        >
+          <template v-for="file in row.files" :key="file.kind">
+            <UPageCard
+              v-if="file.variant"
+              :as="{ root: 'li' }"
+              :ui="{
+                leading: 'p-4',
+                footer: 'flex items-center justify-between gap-3 px-4 py-3',
+              }"
             >
-              <!-- A monochrome file takes the color picked for it; the
+              <!-- The dark file on a dark ground in either theme, the others
+                   on the light ground they are drawn for. A logo, wide or
+                   stacked, is a name in a square viewBox, so its tile is
+                   taller than an icon's to let the name read -->
+              <template #leading>
+                <div
+                  class="relative flex w-full items-center justify-center overflow-hidden rounded-lg p-6"
+                  :class="[
+                    file.kind === 'dark' ? 'bg-tile-dark' : 'bg-tile',
+                    row.variant.startsWith('logo')
+                      ? 'aspect-[4/3]'
+                      : 'aspect-[5/2]',
+                  ]"
+                  :style="{ backgroundImage: tint }"
+                >
+                  <!-- A monochrome file takes the color picked for it; the
                    package ignores a color on the others -->
-              <component
-                :is="logo"
-                v-bind="{ [query]: entry }"
-                :type="row.variant"
-                :variant="file.kind"
-                :since="mark?.since"
-                :color="colorOf(file.variant)"
-                size="100%"
-                :alt="`${entry.name} ${file.kind} ${row.label.toLowerCase()}${mark ? ` introduced in ${mark.since}` : ''}`"
-                class="object-contain"
-              />
+                  <component
+                    :is="logo"
+                    v-bind="{ [query]: entry }"
+                    :type="row.variant"
+                    :variant="file.kind"
+                    :since="mark?.since"
+                    :color="colorOf(file.variant)"
+                    size="100%"
+                    :alt="`${entry.name} ${file.kind} ${row.label.toLowerCase()}${mark ? ` introduced in ${mark.since}` : ''}`"
+                    class="object-contain"
+                  />
 
-              <!-- A monochrome file in any color, from the corner of its
+                  <!-- A monochrome file in any color, from the corner of its
                    preview: the preview, the copies and the downloads all
                    take it -->
-              <UPopover v-if="file.kind === 'mono'" :content="{ align: 'end' }">
-                <!-- A palette until a color is picked, then that color -->
-                <UButton
-                  :icon="
-                    colorOf(file.variant) ? undefined : 'solar:pallete-2-linear'
-                  "
-                  variant="outline"
-                  size="sm"
-                  square
-                  class="absolute top-2 right-2"
-                  :aria-label="`Pick a color for ${fileName(file.variant)}`"
-                >
-                  <template v-if="colorOf(file.variant)" #leading>
-                    <span
-                      class="m-0.5 size-4 shrink-0 rounded-full ring ring-default"
-                      :style="{ background: colorOf(file.variant) }"
-                    />
-                  </template>
-                </UButton>
-
-                <template #content>
-                  <div class="flex w-56 flex-col gap-3 p-3">
-                    <UColorPicker
-                      :model-value="pickerColor(file.variant)"
-                      class="mx-auto"
-                      @update:model-value="pick(file.variant, $event)"
-                    />
-                    <UInput
-                      :model-value="colors[file.variant] ?? ''"
-                      placeholder="currentColor"
-                      class="font-mono"
-                      aria-label="Hex color"
-                      @update:model-value="setColor(file.variant, $event)"
-                    />
-                    <div class="flex gap-2">
-                      <UButton
-                        label="Brand color"
-                        size="sm"
-                        variant="subtle"
-                        class="flex-1 justify-center"
-                        :ui="{ label: 'block' }"
-                        @click="setColor(file.variant, brandColor(entry))"
-                      />
-                      <UButton
-                        label="currentColor"
-                        size="sm"
-                        variant="ghost"
-                        class="flex-1 justify-center"
-                        :ui="{ label: 'block' }"
-                        :disabled="!colorOf(file.variant)"
-                        @click="setColor(file.variant, '')"
-                      />
-                    </div>
-                  </div>
-                </template>
-              </UPopover>
-            </div>
-
-            <div class="flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="font-semibold text-highlighted lg:sr-only">
-                  {{ KIND_LABELS[file.kind] }}
-                </p>
-                <p class="truncate font-mono text-xs text-muted">
-                  {{ fileName(file.variant) }}
-                </p>
-              </div>
-              <div class="flex shrink-0 gap-1">
-                <!-- The SVG in one click, every other way in the menu -->
-                <UFieldGroup>
-                  <UButton
-                    :to="downloadHref(file.variant)"
-                    external
-                    :download="svgName(file.variant)"
-                    label="SVG"
-                    icon="solar:download-minimalistic-linear"
-                    variant="subtle"
-                    :ui="{ label: 'block' }"
-                    :aria-label="`Download ${fileName(file.variant)}`"
-                  />
-                  <!-- The chevron turns while the menu is open -->
-                  <UDropdownMenu
-                    :items="menuItems(file.variant)"
+                  <UPopover
+                    v-if="file.kind === 'mono'"
                     :content="{ align: 'end' }"
                   >
+                    <!-- A palette until a color is picked, then that color -->
                     <UButton
-                      icon="solar:alt-arrow-down-linear"
-                      variant="subtle"
+                      :icon="
+                        colorOf(file.variant)
+                          ? undefined
+                          : 'solar:pallete-2-linear'
+                      "
+                      variant="outline"
+                      size="sm"
                       square
-                      :ui="{
-                        leadingIcon:
-                          'transition-transform duration-200 [[data-state=open]>&]:rotate-180',
-                      }"
-                      :aria-label="`More ways to get ${fileName(file.variant)}`"
-                    />
-                  </UDropdownMenu>
-                </UFieldGroup>
-              </div>
-            </div>
-          </div>
+                      class="absolute top-2 right-2"
+                      :aria-label="`Pick a color for ${fileName(file.variant)}`"
+                    >
+                      <template v-if="colorOf(file.variant)" #leading>
+                        <span
+                          class="m-0.5 size-4 shrink-0 rounded-full ring ring-default"
+                          :style="{ background: colorOf(file.variant) }"
+                        />
+                      </template>
+                    </UButton>
 
-          <!-- A missing file, or the whole mark, asks for a contribution -->
-          <div
-            v-else
-            class="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-accented p-6 text-center text-sm text-muted"
-            :class="file.kind === 'none' && 'min-h-40 sm:col-span-3'"
-          >
-            <p>{{ file.missing }}</p>
-            <ULink
-              :to="CONTRIBUTING_URL"
-              target="_blank"
-              class="font-semibold text-highlighted link-underline"
+                    <template #content>
+                      <div class="flex w-56 flex-col gap-3 p-3">
+                        <UColorPicker
+                          :model-value="pickerColor(file.variant)"
+                          class="mx-auto"
+                          @update:model-value="pick(file.variant, $event)"
+                        />
+                        <UInput
+                          :model-value="colors[file.variant] ?? ''"
+                          placeholder="currentColor"
+                          class="font-mono"
+                          aria-label="Hex color"
+                          @update:model-value="setColor(file.variant, $event)"
+                        />
+                        <div class="flex gap-2">
+                          <UButton
+                            label="Brand color"
+                            size="sm"
+                            variant="subtle"
+                            class="flex-1 justify-center"
+                            :ui="{ label: 'block' }"
+                            @click="setColor(file.variant, brandColor(entry))"
+                          />
+                          <UButton
+                            label="currentColor"
+                            size="sm"
+                            variant="ghost"
+                            class="flex-1 justify-center"
+                            :ui="{ label: 'block' }"
+                            :disabled="!colorOf(file.variant)"
+                            @click="setColor(file.variant, '')"
+                          />
+                        </div>
+                      </div>
+                    </template>
+                  </UPopover>
+                </div>
+              </template>
+
+              <template #footer>
+                <div class="min-w-0">
+                  <p class="font-semibold text-highlighted lg:sr-only">
+                    {{ KIND_LABELS[file.kind] }}
+                  </p>
+                  <p class="truncate font-mono text-xs text-muted">
+                    {{ fileName(file.variant) }}
+                  </p>
+                </div>
+                <div class="flex shrink-0 gap-1">
+                  <!-- The SVG in one click, every other way in the menu -->
+                  <UFieldGroup>
+                    <UButton
+                      :to="downloadHref(file.variant)"
+                      external
+                      :download="svgName(file.variant)"
+                      label="SVG"
+                      icon="solar:download-minimalistic-linear"
+                      variant="subtle"
+                      :ui="{ label: 'block' }"
+                      :aria-label="`Download ${fileName(file.variant)}`"
+                    />
+                    <!-- The chevron turns while the menu is open -->
+                    <UDropdownMenu
+                      :items="menuItems(file.variant)"
+                      :content="{ align: 'end' }"
+                    >
+                      <UButton
+                        icon="solar:alt-arrow-down-linear"
+                        variant="subtle"
+                        square
+                        :ui="{
+                          leadingIcon:
+                            'transition-transform duration-200 [[data-state=open]>&]:rotate-180',
+                        }"
+                        :aria-label="`More ways to get ${fileName(file.variant)}`"
+                      />
+                    </UDropdownMenu>
+                  </UFieldGroup>
+                </div>
+              </template>
+            </UPageCard>
+
+            <!-- A missing file, or the whole mark, asks for a contribution -->
+            <li
+              v-else
+              class="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-accented p-6 text-center text-sm text-muted"
+              :class="file.kind === 'none' && 'min-h-40 sm:col-span-3'"
             >
-              Contribute one
-            </ULink>
-          </div>
-        </template>
+              <p>{{ file.missing }}</p>
+              <ULink
+                :to="CONTRIBUTING_URL"
+                target="_blank"
+                class="font-semibold text-highlighted link-underline"
+              >
+                Contribute one
+              </ULink>
+            </li>
+          </template>
+        </UPageGrid>
       </section>
     </div>
   </div>

@@ -1,16 +1,19 @@
 <template>
   <!-- A boarding pass, printed as a ticket (pageCard's ticket variant):
        the airline's logo on the pass, and past the tear the stub with its
-       code, name and where it flies from. A click anywhere on it opens the
-       airline beside the page; a button laid over it, as UPageCard lays its
-       own link, takes it from the keyboard -->
+       code, name and where it flies from. With `to` it links there, as an
+       alliance's members link their airlines' pages; without, a click
+       anywhere on it opens the airline beside the page, and a button laid
+       over it, as UPageCard lays its own link, takes it from the keyboard -->
   <UPageCard
     :as="{ root: 'li' }"
+    :to="to"
+    :aria-label="to && airline.name"
     :ui="{
       leading: 'flex p-3',
       footer: 'flex items-center gap-3 p-3',
     }"
-    @click="$emit('open', airline)"
+    @click="to || $emit('open', airline)"
   >
     <!-- In dark mode, the logo for dark backgrounds on a dark tile when
          the package has one, else the color logo on the light tile -->
@@ -34,9 +37,9 @@
     <template #footer>
       <FlapText :text="airline.iata ?? ''" :length="2" class="code" />
       <span class="flex min-w-0 flex-col gap-2">
-        <h2 class="truncate font-bold text-highlighted">
+        <component :is="heading" class="truncate font-bold text-highlighted">
           {{ airline.name }}
-        </h2>
+        </component>
         <span class="flex flex-wrap gap-1.5 text-xs">
           <span :class="chipClass">
             <CountryFlag :iso="airline.country" />
@@ -60,6 +63,7 @@
     </template>
 
     <ULink
+      v-if="!to"
       raw
       class="absolute inset-0 cursor-pointer focus:outline-none"
       :aria-label="airline.name"
@@ -71,6 +75,10 @@
 <script setup>
 defineProps({
   airline: { type: Object, required: true },
+  // The airline's page, for a card that links there instead of opening it
+  to: { type: String, default: undefined },
+  // The name's heading level, one below the heading of the cards' section
+  heading: { type: String, default: 'h2' },
 })
 
 defineEmits(['open'])
