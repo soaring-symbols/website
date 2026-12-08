@@ -35,7 +35,7 @@ bun run dev:local
 
 It builds the package, copies its `dist/` into `node_modules` and starts the dev server (`node scripts/use-local-package.mjs --no-build` only copies). Restart it after each change to the package, since `nuxt.config.ts` reads the data when the server starts. `bun install --force` goes back to the release from npm.
 
-The changelog's Package tab reads the release notes (`releases/` in the package's repository) from its `main` on GitHub, at build time and when the dev server starts. To see notes not yet on `main`, point `RELEASES_CHECKOUT` in `.env` at a checkout of the repository (`RELEASES_CHECKOUT=../soaring-symbols`) and restart the dev server; remove it to read GitHub again.
+The changelog's Package tab reads the release notes (`releases/` in the package's repository) from its `main` on GitHub, at build time and when the dev server starts. To see notes not yet on `main`, point `RELEASES_CHECKOUT` in `.env` at a checkout of the repository (`RELEASES_CHECKOUT=../soaring-symbols`) and restart the dev server; remove it to read GitHub again. It also makes the docs pages read from the package (`API.md`, `UPGRADING.md`, `DISCLAIMER.md`, the framework packages' READMEs) come from that checkout, to preview them before a release.
 
 ## Deployment
 

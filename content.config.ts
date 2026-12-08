@@ -30,7 +30,7 @@ export default defineContentConfig({
           // A checkout's file is read from modules/package-docs.ts's copy:
           // watching the whole checkout in dev runs out of open files
           ...(source.package || RELEASES_CHECKOUT
-            ? { cwd: packageDocsDir(source, ROOT) }
+            ? { cwd: packageDocsDir(source, ROOT, !!RELEASES_CHECKOUT) }
             : { repository: REPO }),
           include: source.file,
           prefix: `/${sourcePrefix(source)}`,

@@ -193,9 +193,14 @@ function headingHash(hash: string) {
   return hash.replace(/^#(\d)/, '#_$1')
 }
 
-// Where Nuxt Content reads a source: the installed package, or .data
-export function packageDocsDir(source: DocsSource, rootDir: string) {
-  return source.package && !source.versionOf
+// Where Nuxt Content reads a source: the installed package, or .data, where
+// every source is copied when they come from a checkout (fromCheckout)
+export function packageDocsDir(
+  source: DocsSource,
+  rootDir: string,
+  fromCheckout = false,
+) {
+  return source.package && !source.versionOf && !fromCheckout
     ? `${rootDir}/node_modules/${source.package}`
     : `${rootDir}/.data/${sourcePrefix(source)}`
 }

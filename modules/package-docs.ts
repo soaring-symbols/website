@@ -1,5 +1,5 @@
 import { watch } from 'node:fs'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import type { Nuxt } from 'nuxt/schema'
 import { defineNuxtModule } from '@nuxt/kit'
@@ -16,17 +16,17 @@ import {
 
 // The pages read from soaring-symbols (sourcedPages in app/data/docs.ts).
 // Before Nuxt Content reads them, put the files it can't read in place into
-// .data/package-docs; before it parses one, give it a docs page's
-// frontmatter, drop its # title and point its relative links at the site
+// .data/package-docs (every one, from the RELEASES_CHECKOUT checkout, when
+// set); before it parses one, give it a docs page's frontmatter, drop its
+// # title and point its relative links at the site
 export default defineNuxtModule({
   meta: { name: 'package-docs' },
   async setup(_options, nuxt) {
     const checkout = process.env.RELEASES_CHECKOUT
     await Promise.all(
       sourcedPages.map(({ source }) => {
-        if (!source.package) {
-          return checkout && copyRepoFile(source, checkout, nuxt)
-        }
+        if (checkout) return copyRepoFile(source, checkout, nuxt)
+        if (!source.package) return
         return (
           source.versionOf &&
           fetchPackageFile(source, source.package, source.versionOf, nuxt)
@@ -146,8 +146,11 @@ function rewriteLinks(markdown: string, repoDir: string) {
 async function copyRepoFile(source: DocsSource, checkout: string, nuxt: Nuxt) {
   const { rootDir } = nuxt.options
   const file = resolve(rootDir, checkout, repoPath(source))
-  const target = join(packageDocsDir(source, rootDir), source.file)
+  const dir = packageDocsDir(source, rootDir, true)
+  const target = join(dir, source.file)
   await mkdir(dirname(target), { recursive: true })
+  // Fetch a package's file again once the checkout is no longer read
+  await rm(join(dir, '.version'), { force: true })
 
   let copied = await readFile(file, 'utf8')
   await writeFile(target, copied)
