@@ -37,6 +37,8 @@ It builds the package, copies its `dist/` into `node_modules` and starts the dev
 
 The changelog's Package tab reads the release notes (`releases/` in the package's repository) from its `main` on GitHub, at build time and when the dev server starts. To see notes not yet on `main`, point `RELEASES_CHECKOUT` in `.env` at a checkout of the repository (`RELEASES_CHECKOUT=../soaring-symbols`) and restart the dev server; remove it to read GitHub again. It also makes the docs pages read from the package (`API.md`, `UPGRADING.md`, `DISCLAIMER.md`, the framework packages' READMEs) come from that checkout, to preview them before a release.
 
+Nuxt DevTools is off, since its command palette takes ⌘K before the site's search. Set `NUXT_DEVTOOLS=true` in `.env` and restart the dev server to turn it on.
+
 ## Deployment
 
 The site runs on Cloudflare Workers through Workers Builds. Nitro merges `wrangler.jsonc` into the config it generates in `.output/server`, so keep Worker settings in that file rather than in the dashboard.

@@ -70,7 +70,9 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2025-07-15',
 
-  devtools: { enabled: true },
+  // Off unless NUXT_DEVTOOLS=true: its command palette takes ⌘K (Ctrl+K)
+  // before the site's search, even with its panel hidden
+  devtools: { enabled: process.env.NUXT_DEVTOOLS === 'true' },
 
   fonts: {
     defaults: {

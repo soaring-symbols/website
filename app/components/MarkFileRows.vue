@@ -40,7 +40,10 @@
               :as="{ root: 'li' }"
               :ui="{
                 leading: 'p-4',
-                footer: 'flex items-center justify-between gap-3 px-4 py-3',
+                // min-w-0, so a long file name (tails/<slug>/tail-mono.svg)
+                // is cut short rather than widening the card
+                footer:
+                  'flex min-w-0 items-center justify-between gap-3 px-4 py-3',
               }"
             >
               <!-- The dark file on a dark ground in either theme, the others
