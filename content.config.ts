@@ -1,35 +1,39 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
-import { packageDocsDir, sourcedPages, sourcePrefix } from './app/data/docs'
+import {
+  packageDocsDir,
+  REPO,
+  sourcedPages,
+  sourcePrefix,
+} from './app/data/docs'
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '')
 
-// The package's repository, whose releases/ holds its release notes: cloned
-// from GitHub, or a local checkout named by RELEASES_CHECKOUT (in .env, e.g.
-// ../soaring-symbols), to see notes not yet on main. Absolute: Nuxt Content
-// joins ~~/ to the root without a slash between them
+// The package's repository (release notes, CONTRIBUTING.md): cloned from
+// GitHub, or the checkout RELEASES_CHECKOUT names in .env, to see changes
+// not yet on main. Absolute, since Nuxt Content joins ~~/ without a slash
 const RELEASES_CHECKOUT = process.env.RELEASES_CHECKOUT
 const releasesRepository = RELEASES_CHECKOUT
   ? { cwd: resolve(ROOT, RELEASES_CHECKOUT) }
-  : { repository: 'https://github.com/soaring-symbols/soaring-symbols' }
+  : { repository: REPO }
 
 export default defineContentConfig({
   collections: {
-    // The docs pages (app/data/docs.ts): those written here, one Markdown
-    // file each under content/docs, and those read from packages or the
-    // package's repository, the disclaimer's included
-    // (modules/package-docs.ts gives those their path and title)
+    // The docs pages (app/data/docs.ts) and the disclaimer: written in
+    // content/docs, or read from soaring-symbols (modules/package-docs.ts)
     docs: defineCollection({
       type: 'page',
       source: [
         { include: 'docs/**/*.md' },
         ...sourcedPages.map(({ source }) => ({
-          // Absolute: Nuxt Content joins ~~/ to the root without a slash
-          // between them
-          cwd: packageDocsDir(source!, ROOT),
-          include: source!.file,
-          prefix: `/${sourcePrefix(source!)}`,
+          // A checkout's file is read from modules/package-docs.ts's copy:
+          // watching the whole checkout in dev runs out of open files
+          ...(source.package || RELEASES_CHECKOUT
+            ? { cwd: packageDocsDir(source, ROOT) }
+            : { repository: REPO }),
+          include: source.file,
+          prefix: `/${sourcePrefix(source)}`,
         })),
       ],
       schema: z.object({

@@ -3,15 +3,7 @@
     <UPageHeader
       :title="page.title"
       :description="page.description"
-      :links="
-        page.links?.map((link) => ({
-          ...link,
-          target: '_blank',
-          color: 'neutral',
-          variant: 'outline',
-          ui: { label: 'block' },
-        }))
-      "
+      :links="pageHeaderLinks(page.links)"
     />
 
     <div class="mt-10 max-w-3xl">

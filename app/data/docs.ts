@@ -2,27 +2,21 @@
 // This list also feeds the prerendered routes (nuxt.config.ts) and the
 // sitemap: a page missing here is never built.
 //
-// A page is either written here, as content/docs/<name>.md, or read from
-// soaring-symbols/soaring-symbols (source), so it is edited in one place:
-// from a package, installed or fetched from the same release on jsDelivr,
-// for the reference that ships with it and matches the version the site is
-// built with, or from the repository itself for a file no package ships.
-// modules/package-docs.ts gives such a file its path, title and
-// description, and points its relative links at GitHub.
+// A page is written here, as content/docs/<name>.md, or read from
+// soaring-symbols (source) so it is edited in one place: from a package,
+// matching the version the site is built with, or from the repository for
+// a file no package ships (modules/package-docs.ts).
 export interface DocsPage {
   path: string
   // Its name in the sidebar
   label: string
   icon: string
   source?: {
-    // The package and the file in it, or without a package, the file in
-    // the repository: its main branch, or the checkout RELEASES_CHECKOUT
-    // names (content.config.ts)
+    // The file in the package, or without one, in the repository
     package?: string
     file: string
     // For a package the site doesn't install: the installed package whose
-    // version it shares, to fetch the file from that release on jsDelivr
-    // at build time (modules/package-docs.ts) rather than install it
+    // version it shares, to fetch the file from jsDelivr
     versionOf?: string
     // Where the file lives in soaring-symbols/soaring-symbols, for its
     // relative links
@@ -37,7 +31,10 @@ export interface DocsGroup {
   pages: DocsPage[]
 }
 
-const REPO_BLOB = 'https://github.com/soaring-symbols/soaring-symbols/blob/main'
+export type DocsSource = NonNullable<DocsPage['source']>
+
+export const REPO = 'https://github.com/soaring-symbols/soaring-symbols'
+export const REPO_BLOB = `${REPO}/blob/main`
 
 function frameworkPage(
   id: 'react' | 'vue' | 'svelte',
@@ -142,12 +139,9 @@ export const docsGroups: DocsGroup[] = [
 
 export const docsPages = docsGroups.flatMap((group) => group.pages)
 
-// The disclaimer, read from the package like a docs page but shown on a
-// page of its own beside the terms (app/pages/disclaimer.vue)
+// The disclaimer, read like a docs page but shown on its own page
 export const disclaimerPage = {
   path: '/disclaimer',
-  label: 'Disclaimer',
-  icon: 'solar:shield-warning-linear',
   source: {
     package: 'soaring-symbols',
     file: 'DISCLAIMER.md',
@@ -156,22 +150,27 @@ export const disclaimerPage = {
     description:
       'The airline and alliance marks belong to their owners: what that means for using them, how accurate they are and how to have one removed.',
   },
-} satisfies DocsPage
+} satisfies Pick<DocsPage, 'path' | 'source'>
 
 // Every page read from soaring-symbols/soaring-symbols
-export const sourcedPages = [...docsPages, disclaimerPage].filter(
-  (page) => page.source,
-)
+export const sourcedPages = (
+  [...docsPages, disclaimerPage] as Pick<DocsPage, 'path' | 'source'>[]
+).filter((page): page is { path: string; source: DocsSource } => !!page.source)
 
-// Where Nuxt Content files a page's source, which modules/package-docs.ts
-// matches it by
-export function sourcePrefix(source: NonNullable<DocsPage['source']>) {
-  return source.package ? `package-docs/${source.package}` : 'repo-docs'
+// The prefix Nuxt Content files a source under, and the .data folder it is
+// copied into
+export function sourcePrefix(source: DocsSource) {
+  return `package-docs/${source.package ?? 'repo'}`
+}
+
+// The file's path in soaring-symbols/soaring-symbols
+export function repoPath(source: DocsSource) {
+  return [source.repoDir, source.file].filter(Boolean).join('/')
 }
 
 // A relative link in a package's file, as GitHub would resolve it: to
 // another docs page when the file has one, else to the file on GitHub
-export function packageDocsLink(href: string, repoDir: string) {
+export function packageDocsLink(href: string, repoDir: string): string {
   // A link to a file on GitHub that has a docs page leads there too
   if (href.startsWith(`${REPO_BLOB}/`)) {
     const local = packageDocsLink(href.slice(REPO_BLOB.length + 1), '')
@@ -181,33 +180,22 @@ export function packageDocsLink(href: string, repoDir: string) {
   if (/^([a-z]+:|\/)/i.test(href)) return href
   const url = new URL(href, `https://repo/${repoDir ? `${repoDir}/` : ''}`)
   const target = decodeURIComponent(url.pathname.slice(1))
-  const page = sourcedPages.find(
-    (doc) =>
-      [doc.source!.repoDir, doc.source!.file].filter(Boolean).join('/') ===
-      target,
-  )
+  const page = sourcedPages.find((doc) => repoPath(doc.source) === target)
 
   return page
     ? `${page.path}${headingHash(url.hash)}`
     : `${REPO_BLOB}/${target}${url.hash}`
 }
 
-// A heading's anchor as Nuxt Content writes it: GitHub's, with an
-// underscore before a leading digit (#2-svg-specifications becomes
-// #_2-svg-specifications), since an id can't start with one
+// Nuxt Content's anchor for a GitHub one: a leading digit gets an
+// underscore (#_2-svg-specifications)
 function headingHash(hash: string) {
   return hash.replace(/^#(\d)/, '#_$1')
 }
 
-// Where Nuxt Content reads a page's file: the installed package, or the
-// folder modules/package-docs.ts copies it into, for a package the site
-// doesn't install or a file from the repository
-export function packageDocsDir(
-  source: NonNullable<DocsPage['source']>,
-  rootDir: string,
-) {
-  if (!source.package) return `${rootDir}/.data/package-docs/repo`
-  return source.versionOf
-    ? `${rootDir}/.data/package-docs/${source.package}`
-    : `${rootDir}/node_modules/${source.package}`
+// Where Nuxt Content reads a source: the installed package, or .data
+export function packageDocsDir(source: DocsSource, rootDir: string) {
+  return source.package && !source.versionOf
+    ? `${rootDir}/node_modules/${source.package}`
+    : `${rootDir}/.data/${sourcePrefix(source)}`
 }

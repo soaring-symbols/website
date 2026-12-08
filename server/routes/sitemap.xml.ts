@@ -1,4 +1,4 @@
-import { docsPages } from '../../app/data/docs'
+import { disclaimerPage, docsPages } from '../../app/data/docs'
 import airlines from '#airlines-data'
 import alliances from '#alliances-data'
 
@@ -19,7 +19,7 @@ export default defineEventHandler((event) => {
     '/alliances',
     '/privacy',
     '/terms',
-    '/disclaimer',
+    disclaimerPage.path,
     ...(airlines as { slug: string }[]).map(
       (airline) => `/airlines/${airline.slug}`,
     ),

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import app from './package.json'
-import { docsPages } from './app/data/docs'
+import { disclaimerPage, docsPages } from './app/data/docs'
 
 const require = createRequire(import.meta.url)
 const soaringSymbolsDir = resolve(
@@ -201,7 +201,7 @@ export default defineNuxtConfig({
         '/alliances',
         '/privacy',
         '/terms',
-        '/disclaimer',
+        disclaimerPage.path,
         '/sitemap.xml',
         '/llms.txt',
         '/llms-full.txt',

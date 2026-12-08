@@ -1,48 +1,44 @@
 import { watch } from 'node:fs'
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
+import type { Nuxt } from 'nuxt/schema'
 import { defineNuxtModule } from '@nuxt/kit'
 import {
   docsPages,
+  type DocsSource,
   packageDocsDir,
   packageDocsLink,
+  REPO_BLOB,
+  repoPath,
   sourcedPages,
   sourcePrefix,
 } from '../app/data/docs'
 
-const REPO = 'https://github.com/soaring-symbols/soaring-symbols'
-const RAW =
-  'https://raw.githubusercontent.com/soaring-symbols/soaring-symbols/main'
-
-// The docs pages read from packages or the package's repository, and the
-// disclaimer (app/data/docs.ts and their sources in content.config.ts). First, fetch the files of packages the site doesn't
-// install from their release on jsDelivr, into .data/package-docs, before
-// Nuxt Content reads its sources (on modules:done). Then, before it parses
-// one, give it the
-// frontmatter a page in content/docs would have (path, title, description,
-// links), drop its own # title, which the page header shows instead, and
-// point its relative links where they lead on GitHub, or to the docs page
-// of a file that has one
+// The pages read from soaring-symbols (sourcedPages in app/data/docs.ts).
+// Before Nuxt Content reads them, put the files it can't read in place into
+// .data/package-docs; before it parses one, give it a docs page's
+// frontmatter, drop its # title and point its relative links at the site
 export default defineNuxtModule({
   meta: { name: 'package-docs' },
   async setup(_options, nuxt) {
-    for (const { source } of docsPages) {
-      if (!source) continue
-      if (!source.package) {
-        await copyRepoFile(source, nuxt.options.rootDir, nuxt.options.dev)
-      } else if (source.versionOf) {
-        await fetchPackageFile(
-          { ...source, package: source.package },
-          nuxt.options.rootDir,
+    const checkout = process.env.RELEASES_CHECKOUT
+    await Promise.all(
+      sourcedPages.map(({ source }) => {
+        if (!source.package) {
+          return checkout && copyRepoFile(source, checkout, nuxt)
+        }
+        return (
+          source.versionOf &&
+          fetchPackageFile(source, source.package, source.versionOf, nuxt)
         )
-      }
-    }
+      }),
+    )
 
     nuxt.hook('content:file:beforeParse', ({ file }) => {
       const page = sourcedPages.find(({ source }) =>
-        file.id.endsWith(`${sourcePrefix(source!)}/${source!.file}`),
+        file.id.endsWith(`${sourcePrefix(source)}/${source.file}`),
       )
-      if (!page?.source) return
+      if (!page) return
       const { source } = page
 
       const frontmatter = {
@@ -50,8 +46,8 @@ export default defineNuxtModule({
         title: source.title,
         description: source.description,
         links: [
-          // A package's reference links its package
-          ...(source.package && page.path.startsWith('/docs')
+          // A docs page read from a package links the package
+          ...(source.package && docsPages.some((doc) => doc.path === page.path)
             ? [
                 {
                   label: 'npm',
@@ -63,7 +59,7 @@ export default defineNuxtModule({
           {
             label: 'Edit on GitHub',
             icon: 'simple-icons:github',
-            to: `${REPO}/blob/main/${[source.repoDir, source.file].filter(Boolean).join('/')}`,
+            to: `${REPO_BLOB}/${repoPath(source)}`,
           },
         ],
       }
@@ -72,22 +68,17 @@ export default defineNuxtModule({
         .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
         .join('\n')
 
-      const body = alerts(
-        installTabs(
-          rewriteLinks(
-            String(file.body).replace(/^# .*\n+/, ''),
-            source.repoDir,
-          ),
-        ),
-      )
+      let body = String(file.body).replace(/^# .*\n+/, '')
+      body = rewriteLinks(body, source.repoDir)
+      body = installTabs(body)
+      body = alerts(body)
       file.body = `---\n${yaml}\n---\n\n${body}`
     })
   },
 })
 
-// An npm install alone in a shell block, as tabs for each package manager
-// (their icons are in app.config.ts); the one picked is kept for every
-// page's tabs
+// An npm install alone in a shell block, as one tab per package manager,
+// synced across pages (icons in app.config.ts)
 function installTabs(markdown: string) {
   return markdown.replace(
     /^```(?:sh|bash)\nnpm install ([^\n]+)\n```$/gm,
@@ -107,9 +98,8 @@ function installTabs(markdown: string) {
   )
 }
 
-// GitHub's alerts (> [!NOTE] and the like) as Nuxt UI's callouts. A
-// callout unwraps its paragraphs into one, so they are kept apart by line
-// breaks instead
+// GitHub's alerts (> [!NOTE]) as Nuxt UI's callouts, whose paragraphs are
+// unwrapped into one, so line breaks keep them apart
 const CALLOUTS: Record<string, string> = {
   NOTE: 'note',
   TIP: 'tip',
@@ -151,49 +141,41 @@ function rewriteLinks(markdown: string, repoDir: string) {
     .join('')
 }
 
-// A file of the repository no package ships, copied into .data/package-docs
-// for Nuxt Content: from the checkout RELEASES_CHECKOUT names (in .env), as
-// the release notes are, else from GitHub's main. Not read in place, since
-// Nuxt Content would watch the whole checkout in dev, more files than the
-// system lets it open. In dev the checkout's file is watched alone, and
-// copied again when it changes. A failed fetch fails the build: the page
-// would be missing otherwise
-async function copyRepoFile(
-  source: NonNullable<(typeof docsPages)[number]['source']>,
-  rootDir: string,
-  dev: boolean,
-) {
+// A repository file copied from the checkout, so Nuxt Content watches it
+// alone, and in dev copied again when it changes
+async function copyRepoFile(source: DocsSource, checkout: string, nuxt: Nuxt) {
+  const { rootDir } = nuxt.options
+  const file = resolve(rootDir, checkout, repoPath(source))
   const target = join(packageDocsDir(source, rootDir), source.file)
   await mkdir(dirname(target), { recursive: true })
 
-  const checkout = process.env.RELEASES_CHECKOUT
-  if (checkout) {
-    const file = resolve(rootDir, checkout, source.repoDir, source.file)
-    await copyFile(file, target)
-    if (dev) watch(file, () => copyFile(file, target).catch(() => {}))
-    return
-  }
+  let copied = await readFile(file, 'utf8')
+  await writeFile(target, copied)
+  if (!nuxt.options.dev) return
 
-  const url = `${RAW}/${[source.repoDir, source.file].filter(Boolean).join('/')}`
-  const response = await fetch(url)
-  if (!response.ok) {
-    throw new Error(`Couldn’t fetch the docs page ${url}: ${response.status}`)
-  }
-  await writeFile(target, await response.text())
+  // A save fires several events
+  const watcher = watch(file, async () => {
+    const text = await readFile(file, 'utf8').catch(() => copied)
+    if (text === copied) return
+    copied = text
+    await writeFile(target, text)
+  })
+  nuxt.hook('close', () => watcher.close())
 }
 
-// The file from the release of source.package that shares the installed
-// source.versionOf's version, kept until that version changes. A failed
-// fetch fails the build: the page would be missing otherwise
+// A file from the jsDelivr release of a package the site doesn't install,
+// at the installed versionOf's version, kept until it changes. A failed
+// fetch fails the build rather than drop the page
 async function fetchPackageFile(
-  source: NonNullable<(typeof docsPages)[number]['source']> & {
-    package: string
-  },
-  rootDir: string,
+  source: DocsSource,
+  pkg: string,
+  versionOf: string,
+  nuxt: Nuxt,
 ) {
+  const { rootDir } = nuxt.options
   const installed = JSON.parse(
     await readFile(
-      join(rootDir, 'node_modules', source.versionOf!, 'package.json'),
+      join(rootDir, 'node_modules', versionOf, 'package.json'),
       'utf8',
     ),
   )
@@ -202,7 +184,7 @@ async function fetchPackageFile(
   const kept = await readFile(versionFile, 'utf8').catch(() => '')
   if (kept === installed.version) return
 
-  const url = `https://cdn.jsdelivr.net/npm/${source.package}@${installed.version}/${source.file}`
+  const url = `https://cdn.jsdelivr.net/npm/${pkg}@${installed.version}/${source.file}`
   const response = await fetch(url)
   if (!response.ok) {
     throw new Error(`Couldn’t fetch the docs page ${url}: ${response.status}`)

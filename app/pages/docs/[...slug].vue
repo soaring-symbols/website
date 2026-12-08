@@ -14,15 +14,7 @@
         :title="page.title"
         :description="page.description"
         :headline="group?.title"
-        :links="
-          page.links?.map((link) => ({
-            ...link,
-            target: link.to.startsWith('http') ? '_blank' : undefined,
-            color: 'neutral',
-            variant: 'outline',
-            ui: { label: 'block' },
-          }))
-        "
+        :links="pageHeaderLinks(page.links)"
       />
 
       <UPageBody>
