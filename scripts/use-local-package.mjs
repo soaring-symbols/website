@@ -3,7 +3,7 @@
 // it before `nuxt dev`; `bun install --force` brings back the release
 // from npm (a plain `bun install` keeps the copy, since the version matches).
 //
-//   node scripts/use-local-package.mjs [--no-build] [--dev]
+//   node scripts/use-local-package.mjs [--no-build] [--dev [nuxt dev options]]
 //
 // The package is read from ../soaring-symbols, or SOARING_SYMBOLS_PATH.
 // Without --no-build it runs `npm run build` there first, which also runs the
@@ -32,8 +32,11 @@ const packageDir = resolve(
   root,
   process.env.SOARING_SYMBOLS_PATH ?? '../soaring-symbols',
 )
-const build = !process.argv.includes('--no-build')
-const dev = process.argv.includes('--dev')
+const args = process.argv.slice(2)
+const build = !args.includes('--no-build')
+const dev = args.includes('--dev')
+// Anything else goes to `nuxt dev`, as `bun run dev:local -o` opens a tab
+const nuxtArgs = args.filter((arg) => arg !== '--no-build' && arg !== '--dev')
 
 if (!existsSync(resolve(packageDir, 'package.json'))) {
   console.error(`No soaring-symbols checkout at ${packageDir}`)
@@ -90,11 +93,15 @@ console.log('Run `bun install --force` to go back to the release from npm.')
 if (dev) {
   const env = { ...process.env, SOARING_SYMBOLS_PATH: packageDir }
   console.log(`Release notes and package docs from ${packageDir}`)
-  const nuxt = spawn(resolve(root, 'node_modules/.bin/nuxt'), ['dev'], {
-    cwd: root,
-    env,
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  })
+  const nuxt = spawn(
+    resolve(root, 'node_modules/.bin/nuxt'),
+    ['dev', ...nuxtArgs],
+    {
+      cwd: root,
+      env,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    },
+  )
   nuxt.on('exit', (code) => process.exit(code ?? 0))
 }
