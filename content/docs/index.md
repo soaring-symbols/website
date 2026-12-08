@@ -43,4 +43,4 @@ The package uses plain `0.x` versions. A patch release (`0.6.2` → `0.6.3`) add
 
 ## Using the marks
 
-The marks are trademarks of their airlines. Use them to show which airline is which, never to suggest an airline endorses you, and follow each airline's brand guidelines where you can. The [disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md) says more.
+The marks are trademarks of their airlines. Use them to show which airline is which, never to suggest an airline endorses you, and follow each airline's brand guidelines where you can. The [disclaimer](/disclaimer) says more.

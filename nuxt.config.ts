@@ -201,6 +201,7 @@ export default defineNuxtConfig({
         '/alliances',
         '/privacy',
         '/terms',
+        '/disclaimer',
         '/sitemap.xml',
         '/llms.txt',
         '/llms-full.txt',

@@ -136,13 +136,11 @@ const linkItems = [
   {
     label: 'Disclaimer',
     to: DISCLAIMER_URL,
-    target: '_blank',
     icon: 'solar:justice-scale-linear',
   },
   {
     label: 'Contributing',
     to: CONTRIBUTING_URL,
-    target: '_blank',
     icon: 'solar:pen-new-square-linear',
   },
   {

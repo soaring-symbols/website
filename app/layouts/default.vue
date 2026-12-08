@@ -96,7 +96,6 @@
         <UButton
           class="hidden sm:inline-flex"
           :to="DISCLAIMER_URL"
-          target="_blank"
           label="Disclaimer"
           icon="solar:justice-scale-linear"
           variant="outline"
@@ -172,7 +171,6 @@
             the
             <ULink
               :to="DISCLAIMER_URL"
-              target="_blank"
               class="underline underline-offset-2 hover:text-highlighted"
               >disclaimer</ULink
             >
@@ -325,7 +323,7 @@ const footerLinks = [
   { label: 'Changelog', to: '/changelog' },
   { label: 'Brand', to: '/brand' },
   { label: 'Used by', to: '/used-by' },
-  { label: 'Contributing', to: CONTRIBUTING_URL, target: '_blank' },
+  { label: 'Contributing', to: CONTRIBUTING_URL },
   {
     label: 'Sponsor',
     to: 'https://github.com/sponsors/soaring-symbols',
@@ -352,7 +350,6 @@ const mobileLinks = [
   {
     label: 'Disclaimer',
     to: DISCLAIMER_URL,
-    target: '_blank',
     icon: 'solar:justice-scale-linear',
   },
   {

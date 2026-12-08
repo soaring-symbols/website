@@ -371,7 +371,6 @@ const steps = [
       'Trace the logo on a 64×64 canvas and the icon on 24×24, using the official colors.',
     action: 'Read the guidelines',
     to: CONTRIBUTING_URL,
-    external: true,
   },
   {
     title: 'Check it',

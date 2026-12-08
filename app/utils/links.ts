@@ -1,11 +1,10 @@
-// The contribution guide, linked from every place that asks for a file
-export const CONTRIBUTING_URL =
-  'https://github.com/soaring-symbols/soaring-symbols/blob/main/CONTRIBUTING.md'
+// The contribution guide (CONTRIBUTING.md, a docs page), linked from every
+// place that asks for a file
+export const CONTRIBUTING_URL = '/docs/contributing'
 
-// Who owns the marks and how to use them, linked from the header and the
-// footer
-export const DISCLAIMER_URL =
-  'https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md'
+// Who owns the marks and how to use them (the package's DISCLAIMER.md, a
+// page of its own), linked from the header and the footer
+export const DISCLAIMER_URL = '/disclaimer'
 
 // Where to ask for a project to be listed under Used by
 export const DISCUSSIONS_URL =

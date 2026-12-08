@@ -192,7 +192,6 @@
         collection belong to their airlines; read the
         <ULink
           :to="DISCLAIMER_URL"
-          target="_blank"
           class="underline underline-offset-2 hover:text-highlighted"
           >disclaimer</ULink
         >

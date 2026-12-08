@@ -6,9 +6,8 @@
       :links="[
         {
           label: 'Contribution guidelines',
-          icon: 'simple-icons:github',
+          icon: 'solar:pen-new-square-linear',
           to: CONTRIBUTING_URL,
-          target: '_blank',
           ui: { label: 'block' },
         },
       ]"

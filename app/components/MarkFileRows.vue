@@ -191,7 +191,6 @@
               <p>{{ file.missing }}</p>
               <ULink
                 :to="CONTRIBUTING_URL"
-                target="_blank"
                 class="font-semibold text-highlighted link-underline"
               >
                 Contribute one

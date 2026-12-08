@@ -19,6 +19,7 @@ export default defineEventHandler((event) => {
     '/alliances',
     '/privacy',
     '/terms',
+    '/disclaimer',
     ...(airlines as { slug: string }[]).map(
       (airline) => `/airlines/${airline.slug}`,
     ),

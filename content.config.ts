@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
-import { docsPages, packageDocsDir } from './app/data/docs'
+import { packageDocsDir, sourcedPages, sourcePrefix } from './app/data/docs'
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '')
 
@@ -17,25 +17,20 @@ const releasesRepository = RELEASES_CHECKOUT
 export default defineContentConfig({
   collections: {
     // The docs pages (app/data/docs.ts): those written here, one Markdown
-    // file each under content/docs, and the references read from installed
-    // packages (modules/package-docs.ts gives those their path and title)
+    // file each under content/docs, and those read from packages or the
+    // package's repository, the disclaimer's included
+    // (modules/package-docs.ts gives those their path and title)
     docs: defineCollection({
       type: 'page',
       source: [
         { include: 'docs/**/*.md' },
-        ...docsPages.flatMap(({ source }) =>
-          source
-            ? [
-                {
-                  // Absolute: Nuxt Content joins ~~/ to the root without a
-                  // slash between them
-                  cwd: packageDocsDir(source, ROOT),
-                  include: source.file,
-                  prefix: `/package-docs/${source.package}`,
-                },
-              ]
-            : [],
-        ),
+        ...sourcedPages.map(({ source }) => ({
+          // Absolute: Nuxt Content joins ~~/ to the root without a slash
+          // between them
+          cwd: packageDocsDir(source!, ROOT),
+          include: source!.file,
+          prefix: `/${sourcePrefix(source!)}`,
+        })),
       ],
       schema: z.object({
         // Buttons beside the page's title, as on the other pages' headers
