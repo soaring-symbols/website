@@ -193,7 +193,7 @@ export function createMcpServer(origin: string) {
     {
       title: 'Get an airline',
       description:
-        'The full catalog entry of one airline, found by IATA code, ICAO code, slug or name (current, alias or former): codes, callsign, country, website, hubs, alliance, founding year, parent, brand color, which marks exist (assets, with their colors and whether mono and dark versions exist), older marks (history), plus links to its page and every SVG.',
+        'The full catalog entry of one airline, found by IATA code, ICAO code, slug or name (current, alias or former): codes, callsign, country, website, hubs, alliance, founding year, parent, brand color, which marks exist (assets, with their colors and whether mono and dark versions exist), older marks (history), other tail designs it flies (tails, if any), plus links to its page and every SVG.',
       inputSchema: {
         airline: z
           .string()
@@ -269,6 +269,7 @@ export function createMcpServer(origin: string) {
         'One logo, icon or tail of an airline or alliance, as SVG source (to put in code or a design) or as a PNG image (to look at it).',
         'variant: color (the full-color mark), mono (one color: tint it with color, else it paints with currentColor in SVG and black in PNG) or dark (for dark backgrounds).',
         'since: a year from the entry’s history, for an older mark.',
+        'tail: the slug of one of the airline’s other tails (its tails), with type tail.',
         'Check get_airline or get_alliance first for which types and variants exist.',
       ].join(' '),
       inputSchema: {
@@ -296,6 +297,12 @@ export function createMcpServer(origin: string) {
           .int()
           .optional()
           .describe('Year an older mark was introduced, from history'),
+        tail: z
+          .string()
+          .optional()
+          .describe(
+            'Slug of one of the airline’s other tails, from tails; type tail only',
+          ),
         format: z
           .enum(['svg', 'png'])
           .default('svg')
@@ -347,6 +354,22 @@ export function createMcpServer(origin: string) {
             : `${entry.name} has no older marks.`,
         )
       }
+      if (input.tail !== undefined) {
+        if (type !== 'tail') {
+          return failure('tail picks one of the other tails: set type to tail.')
+        }
+        if (input.since !== undefined) {
+          return failure('Give since or tail, not both.')
+        }
+        const tails = entryTails(entry)
+        if (!tails.some((other) => other.slug === input.tail)) {
+          return failure(
+            tails.length
+              ? `${entry.name} has no tail "${input.tail}"; its other tails are ${tails.map((other) => other.slug).join(', ')}.`
+              : `${entry.name} has no other tails.`,
+          )
+        }
+      }
       const color = input.color && parseHexColor(input.color)
       if (input.color && !color) {
         return failure('color must be a hex color such as fff or 00ccff.')
@@ -361,24 +384,32 @@ export function createMcpServer(origin: string) {
         source,
         entry,
         { type, mono, dark },
-        input.since,
+        { since: input.since, tail: input.tail },
       )
       const file = `${type}${mono ? '-mono' : dark ? '-dark' : ''}`
+      // ' from 2003' for an older mark, ' (dots)' for another tail
+      const set =
+        input.tail !== undefined
+          ? ` (${input.tail})`
+          : input.since === undefined
+            ? ''
+            : ` from ${input.since}`
       if (!svg) {
         return failure(
-          `${entry.name} has no ${file}${input.since === undefined ? '' : ` from ${input.since}`}. get_${source === 'airlines' ? 'airline' : 'alliance'} lists the marks it has.`,
+          `${entry.name} has no ${file}${set}. get_${source === 'airlines' ? 'airline' : 'alliance'} lists the marks it has.`,
         )
       }
 
       const tinted = mono && color ? tintMonoSvg(svg, { color }) : svg
       const url = markUrl(origin, source, entry.slug, file, {
         since: input.since,
+        tail: input.tail,
         format: input.format,
         color,
         size: input.size,
         crop: input.crop,
       })
-      const about = `${entry.name} ${file}${input.since === undefined ? '' : ` (${input.since})`}: ${url}`
+      const about = `${entry.name} ${file}${input.tail !== undefined ? ` (${input.tail})` : input.since === undefined ? '' : ` (${input.since})`}: ${url}`
 
       if (input.format === 'png') {
         const png = await renderPng(
@@ -411,8 +442,8 @@ export function createMcpServer(origin: string) {
 }
 
 // Where the same mark lives on the web: the image API, which can tint,
-// crop and render it, or for an older mark the static file (the image API
-// serves current marks only)
+// crop and render it (another tail with ?tail=), or for an older mark the
+// static file (the image API serves current marks only)
 function markUrl(
   origin: string,
   source: MarkSource,
@@ -420,6 +451,7 @@ function markUrl(
   file: string,
   options: {
     since?: number
+    tail?: string
     format: 'svg' | 'png'
     color?: string
     size?: number
@@ -436,6 +468,7 @@ function markUrl(
     `/api/${source}/${slug}/${file}.${options.format}`,
     origin,
   )
+  if (options.tail !== undefined) url.searchParams.set('tail', options.tail)
   if (options.color) url.searchParams.set('color', options.color.slice(1))
   if (options.format === 'png' && options.size) {
     url.searchParams.set('size', String(options.size))

@@ -67,16 +67,35 @@ export type MarkSource = keyof typeof MARK_SOURCES
 // An airline or an alliance: what the mark helpers below read
 type MarkEntry = Pick<Airline | Alliance, 'slug' | 'assets'>
 
+// One of the other tail designs an airline flies beside its usual tail
+// (JetBlue's patterns), from its `tails`: declared here, since releases of
+// soaring-symbols before it have neither the field nor its type
+export interface OtherTail {
+  name: string
+  slug: string
+  // Only `tail`
+  assets: Airline['assets']
+}
+
+// A set of marks other than the entry's current ones: an older set from
+// markHistory(), or one of otherTails()
+export type MarkSet = HistoricalMarks | OtherTail
+
+function isOtherTail(mark?: MarkSet): mark is OtherTail {
+  return !!mark && 'slug' in mark
+}
+
+// The airline's other tails, in its own order; none for most
+export function otherTails(airline: Airline): OtherTail[] {
+  return [...((airline as { tails?: OtherTail[] }).tails ?? [])]
+}
+
 // Whether the package ships a variant, e.g. 'logo', 'logo-mono',
 // 'logo-dark' or 'logo-stacked-dark'. Every single-color mark has a mono file; multi-color ones only
 // when hand-drawn. Most marks have a dark file, for dark backgrounds.
 // Without `mark` it looks at the current marks; with an entry of
-// markHistory(), at that older set.
-export function hasAsset(
-  entry: MarkEntry,
-  variant: string,
-  mark?: HistoricalMarks,
-) {
+// markHistory() or otherTails(), at that set.
+export function hasAsset(entry: MarkEntry, variant: string, mark?: MarkSet) {
   // The type may hold a hyphen itself (logo-stacked), so only a trailing
   // -mono or -dark is the suffix
   const [, type, suffix] = /^(.+?)(?:-(mono|dark))?$/.exec(
@@ -89,11 +108,7 @@ export function hasAsset(
 
 // The tile class a mark needs behind its <ThemedMark>: dark in dark mode
 // when the package ships its -dark.svg, the light tile otherwise
-export function darkTile(
-  entry: MarkEntry,
-  variant: string,
-  mark?: HistoricalMarks,
-) {
+export function darkTile(entry: MarkEntry, variant: string, mark?: MarkSet) {
   return hasAsset(entry, `${variant}-dark`, mark) ? 'dark:bg-tile-dark' : ''
 }
 
@@ -101,7 +116,7 @@ export function darkTile(
 // an airline or 'icon' for an alliance; undefined when none
 export function firstVariant(
   entry: MarkEntry,
-  mark?: HistoricalMarks,
+  mark?: MarkSet,
   source: MarkSource = 'airlines',
 ) {
   return MARK_SOURCES[source].types.find(({ variant }) =>
@@ -110,14 +125,15 @@ export function firstVariant(
 }
 
 // A file's path inside the source's folder of the package, e.g.
-// 'korean-air/logo.svg' or 'korean-air/history/1984/logo.svg'. The site,
-// jsDelivr and the npm package each put their own root in front.
-export function assetPath(
-  entry: MarkEntry,
-  variant: string,
-  mark?: HistoricalMarks,
-) {
-  const dir = mark ? `${entry.slug}/history/${mark.since}` : entry.slug
+// 'korean-air/logo.svg', 'korean-air/history/1984/logo.svg' or
+// 'jetblue/tails/dots/tail.svg'. The site, jsDelivr and the npm package each
+// put their own root in front.
+export function assetPath(entry: MarkEntry, variant: string, mark?: MarkSet) {
+  const dir = !mark
+    ? entry.slug
+    : isOtherTail(mark)
+      ? `${entry.slug}/tails/${mark.slug}`
+      : `${entry.slug}/history/${mark.since}`
 
   return `${dir}/${variant}.svg`
 }
@@ -125,7 +141,7 @@ export function assetPath(
 export function assetUrl(
   entry: MarkEntry,
   variant: string,
-  mark?: HistoricalMarks,
+  mark?: MarkSet,
   source: MarkSource = 'airlines',
 ) {
   return `${MARK_SOURCES[source].site}/${assetPath(entry, variant, mark)}`
@@ -134,7 +150,7 @@ export function assetUrl(
 export function cdnUrl(
   entry: MarkEntry,
   variant: string,
-  mark?: HistoricalMarks,
+  mark?: MarkSet,
   source: MarkSource = 'airlines',
 ) {
   return `https://cdn.jsdelivr.net/npm/soaring-symbols/dist/${MARK_SOURCES[source].dir}/${assetPath(entry, variant, mark)}`
@@ -144,19 +160,22 @@ export function cdnUrl(
 export function packagePath(
   entry: MarkEntry,
   variant: string,
-  mark?: HistoricalMarks,
+  mark?: MarkSet,
   source: MarkSource = 'airlines',
 ) {
   return `soaring-symbols/${MARK_SOURCES[source].dir}/${assetPath(entry, variant, mark)}`
 }
 
-// The name a downloaded file gets, e.g. 'korean-air-1984-logo.svg'
+// The name a downloaded file gets, e.g. 'korean-air-1984-logo.svg' or
+// 'jetblue-dots-tail.svg'
 export function downloadName(
   entry: MarkEntry,
   variant: string,
-  mark?: HistoricalMarks,
+  mark?: MarkSet,
 ) {
-  return [entry.slug, mark?.since, variant].filter(Boolean).join('-') + '.svg'
+  const set = isOtherTail(mark) ? mark.slug : mark?.since
+
+  return [entry.slug, set, variant].filter(Boolean).join('-') + '.svg'
 }
 
 // The heading of an older mark: the years it was used ("2010–2026"), after
@@ -274,7 +293,10 @@ export function matchesFormerCode(airline: Airline, q: string) {
 // before (JAT finds Air Serbia)
 export function searchAirlines(list: Airline[], query: string) {
   const fold = (text: string) =>
-    text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
   const q = fold(query.trim())
   if (!q) return list
 

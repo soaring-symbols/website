@@ -16,6 +16,24 @@
       </template>
 
       <MarkFileRows :entry="airline" />
+
+      <!-- Tail designs it flies beside its usual one, a row each, labelled
+           with the tail's name -->
+      <section v-if="tails.length" id="tails" class="mt-6 scroll-mt-20">
+        <h3 class="text-lg font-bold text-highlighted">Other tails</h3>
+        <p class="mt-1 mb-6 text-muted">
+          Tail designs {{ airline.name }} flies at the same time as its usual
+          one.
+        </p>
+        <div class="flex flex-col gap-10 lg:gap-6">
+          <MarkFileRows
+            v-for="tail in tails"
+            :key="tail.slug"
+            :entry="airline"
+            :mark="tail"
+          />
+        </div>
+      </section>
     </UPageSection>
 
     <!-- The same marks and data in code: package, components, CDN and API -->
@@ -185,6 +203,8 @@ const breadcrumb = [
 
 // Older marks, newest first
 const history = markHistory(airline)
+// Other tails, in the airline's order
+const tails = otherTails(airline)
 
 // Former names and codes, oldest first, one row each
 const former = formerIdentities(airline).map((item) => ({

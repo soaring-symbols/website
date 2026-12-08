@@ -22,6 +22,22 @@ export const MARK_TYPES = {
 
 export type MarkSource = keyof typeof MARK_TYPES
 
+// One of the other tail designs an airline flies beside its usual tail,
+// from its `tails`: declared here, since releases of soaring-symbols before
+// it have neither the field nor its type
+export interface OtherTail {
+  name: string
+  slug: string
+  // Only `tail`
+  assets: Airline['assets']
+}
+
+// The airline's other tails, in its own order; none for most, and for
+// alliances
+export function entryTails(entry: Airline | Alliance): OtherTail[] {
+  return [...((entry as { tails?: OtherTail[] }).tails ?? [])]
+}
+
 // 'logo.svg', 'icon-mono.png', 'logo-stacked-dark.svg': the package's file names, as SVG or PNG,
 // for a type the source ships
 export function parseImageFile(
@@ -58,23 +74,33 @@ export function parseHexColor(value: unknown): string | undefined {
 
 // The SVG as the package ships it, from the copy of the airlines' or the
 // alliances' marks bundled into the Worker; with since, the older mark
-// introduced that year (history/<since>/), as the package's
-// getAssetPath(airline, type, { since }) finds it
+// introduced that year (history/<since>/), with tail, the slug of one of
+// the airline's other tails (tails/<tail>/), as the package's
+// getAssetPath(airline, type, { since } or { tail }) finds it
 export async function readMarkSvg(
   source: MarkSource,
   entry: Airline | Alliance,
   { type, mono, dark }: Pick<ImageRequest, 'type' | 'mono' | 'dark'>,
-  since?: number,
+  { since, tail }: { since?: number; tail?: string } = {},
 ) {
   const assets =
-    since === undefined
-      ? entry.assets
-      : entry.history?.find((era) => era.since === since)?.assets
+    tail !== undefined
+      ? type === 'tail'
+        ? entryTails(entry).find((other) => other.slug === tail)?.assets
+        : undefined
+      : since === undefined
+        ? entry.assets
+        : entry.history?.find((era) => era.since === since)?.assets
   const asset = (assets as Airline['assets'] | undefined)?.[type]
   const variant = mono ? 'mono' : dark ? 'dark' : 'color'
   if (!asset?.[variant]) return undefined
   const suffix = variant === 'color' ? '' : `-${variant}`
-  const folder = since === undefined ? '' : `history:${since}:`
+  const folder =
+    tail !== undefined
+      ? `tails:${tail}:`
+      : since === undefined
+        ? ''
+        : `history:${since}:`
   const name = `${entry.slug}:${folder}${type}${suffix}.svg`
 
   // Bundled files come back as bytes on Workers, and as text elsewhere

@@ -1,6 +1,7 @@
 <template>
-  <!-- Every SVG of an airline or an alliance in one zip: its current marks
-       and, under history/<year>/, its older ones, laid out as in the
+  <!-- Every SVG of an airline or an alliance in one zip: its current marks,
+       its other tails under tails/<tail>/ and, under history/<year>/, its
+       older ones, laid out as in the
        package, e.g. vietnam-airlines/logo.svg. The label says whether the
        older marks come too, and the tooltip how many files of each -->
   <UTooltip :text="summary">
@@ -25,17 +26,19 @@ const props = defineProps({
 const toast = useToast()
 const busy = ref(false)
 
-// Each file the entry ships, current set first, then each older one
+// Each file the entry ships, current set first, then its other tails and
+// each older set
 const files = computed(() => {
   const { types } = MARK_SOURCES[props.source]
-  const sets = [undefined, ...markHistory(props.entry)]
+  const history = markHistory(props.entry)
+  const sets = [undefined, ...otherTails(props.entry), ...history]
 
   return sets.flatMap((mark) =>
     types
       .flatMap(({ variant }) => [variant, `${variant}-mono`, `${variant}-dark`])
       .filter((variant) => hasAsset(props.entry, variant, mark))
       .map((variant) => ({
-        older: Boolean(mark),
+        older: history.includes(mark),
         url: assetUrl(props.entry, variant, mark, props.source),
         path: assetPath(props.entry, variant, mark),
       })),

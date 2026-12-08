@@ -19,6 +19,7 @@ https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/vietnam-airlines/
 | :--- | :--- |
 | `dist/airlines/<slug>/<file>.svg` | An airline's mark. `<file>` is `icon`, `logo`, `logo-stacked` or `tail`, with `-mono` or `-dark` before `.svg`. |
 | `dist/airlines/<slug>/history/<year>/<file>.svg` | An older mark, by the year it came in. The airline's `history` lists the years. |
+| `dist/airlines/<slug>/tails/<tail slug>/<file>.svg` | One of the other tails an airline flies beside its usual one: `tail`, `tail-mono` or `tail-dark`. The airline's `tails` lists them. |
 | `dist/airlines/<old slug>/` | A renamed airline's old slug, and the slug of another name it goes by, serve its current marks, so links made before a rename keep working. |
 | `dist/alliances/<slug>/<file>.svg` | An alliance's `icon` or `logo`, the same way. |
 

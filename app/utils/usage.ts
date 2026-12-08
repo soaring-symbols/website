@@ -123,12 +123,17 @@ export function packagesFeature(findsBy: string) {
 // The React, Vue and Svelte tabs: one component from the framework
 // packages for the mark the other tabs show. `key` is what finds it (a code
 // or slug), `type` its first mark; `dark` adds the dark-background line when
-// there's a file for dark backgrounds, `older` a line for its oldest mark.
+// there's a file for dark backgrounds, `older` a line for its oldest mark,
+// `tail` one for an airline's first other tail.
 export function usageComponentTabs(
   component: 'AirlineLogo' | 'AllianceLogo',
   key: string,
   type: string,
-  options: { dark?: boolean; older?: { type: string; since: number } } = {},
+  options: {
+    dark?: boolean
+    older?: { type: string; since: number }
+    tail?: { name: string; slug: string }
+  } = {},
 ) {
   const prop = component === 'AirlineLogo' ? 'airline' : 'alliance'
   // The default type, icon, goes without saying
@@ -164,6 +169,10 @@ export function usageComponentTabs(
             ...typeAttrs(options.older.type),
             attr('since', options.older.since),
           ]),
+        },
+        options.tail && {
+          label: `Its ${options.tail.name} tail`,
+          code: tag(['type="tail"', `tail="${options.tail.slug}"`]),
         },
       ].filter((item) => !!item),
       link: packageDocsLink(id, label),

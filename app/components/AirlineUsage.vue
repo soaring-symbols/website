@@ -32,6 +32,7 @@ const tabs = computed(() => {
   const history = markHistory(airline)
   const older = history[0]
   const olderVariant = older && firstVariant(airline, older)
+  const tail = otherTails(airline)[0]
   const assetFile = assetPath(airline, variant)
   const api = `${site.homepage}/api/airlines/${key.value}`
   // Monochrome marks take a color in the image API; the icon reads best small
@@ -61,12 +62,18 @@ const tabs = computed(() => {
           code: `getAssetPath('${key.value}', '${olderVariant}', { since: ${older.since} })`,
           result: `// '${packagePath(airline, olderVariant, older)}'`,
         },
+        tail && {
+          label: `Its ${tail.name} tail`,
+          code: `getAssetPath('${key.value}', 'tail', { tail: '${tail.slug}' })`,
+          result: `// '${packagePath(airline, 'tail', tail)}'`,
+        },
       ].filter(Boolean),
       link: USAGE_LINKS.npm,
     },
     ...usageComponentTabs('AirlineLogo', key.value, variant, {
       dark: hasAsset(airline, `${variant}-dark`),
       older: olderVariant && { type: olderVariant, since: older.since },
+      tail: tail && { name: tail.name, slug: tail.slug },
     }),
     {
       id: 'cdn',

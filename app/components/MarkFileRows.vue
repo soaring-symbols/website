@@ -62,6 +62,7 @@
                    package ignores a color on the others -->
                   <component
                     :is="logo"
+                    v-if="!tail"
                     v-bind="{ [query]: entry }"
                     :type="row.variant"
                     :variant="file.kind"
@@ -70,6 +71,15 @@
                     size="100%"
                     :alt="`${entry.name} ${file.kind} ${row.label.toLowerCase()}${mark ? ` introduced in ${mark.since}` : ''}`"
                     class="object-contain"
+                  />
+                  <!-- An other tail, which the installed components can't
+                   pick yet: its file from the site, in the picked color
+                   once its source is in -->
+                  <img
+                    v-else
+                    :src="downloadHref(file.variant)"
+                    :alt="`${entry.name} ${file.kind} tail, ${tail.name}`"
+                    class="size-full object-contain"
                   />
 
                   <!-- A monochrome file in any color, from the corner of its
@@ -207,8 +217,9 @@
 import { AirlineLogo, AllianceLogo } from '@soaring-symbols/vue'
 
 // The files of one set of marks of an airline or, with `source`
-// 'alliances', an alliance: its current ones, or with `mark` (an entry of
-// markHistory()) an older set, headed by its year
+// 'alliances', an alliance: its current ones, or with `mark` an entry of
+// markHistory(), an older set headed by its year, or of otherTails(), one
+// of its other tails, its row labelled with the tail's name
 const props = defineProps({
   entry: { type: Object, required: true },
   source: { type: String, default: 'airlines' },
@@ -216,6 +227,8 @@ const props = defineProps({
 })
 
 const tint = brandTint(props.entry)
+// The other tail the rows show, if `mark` is one
+const tail = props.mark?.slug === undefined ? undefined : props.mark
 
 const { logo, query } =
   props.source === 'alliances'
@@ -233,8 +246,9 @@ const { types, asked } = MARK_SOURCES[props.source]
 // the same rows and asks for what is missing; the others, and every type of
 // an older set, only when there is a file. A slot is empty (variant null)
 // when that file is not shipped yet.
-const rows = types.flatMap(({ variant, label }) => {
-  const name = label.toLowerCase()
+const rows = types.flatMap(({ variant, label: typeLabel }) => {
+  const label = tail?.name ?? typeLabel
+  const name = typeLabel.toLowerCase()
   const has = (v) => hasAsset(props.entry, v, props.mark)
   const color = has(variant) ? variant : null
   const mono = has(`${variant}-mono`) ? `${variant}-mono` : null

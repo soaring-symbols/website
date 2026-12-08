@@ -81,7 +81,7 @@ Finds airlines by name, another name they go by, a former name, IATA or ICAO cod
 
 ### get_airline
 
-One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) returns it: codes, callsign, country, hubs, alliance, brand color, which marks exist, its older marks, and links to its page and every SVG.
+One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) returns it: codes, callsign, country, hubs, alliance, brand color, which marks exist, its older marks, its other tails, and links to its page and every SVG.
 
 | Parameter | What it does |
 | :--- | :--- |
@@ -99,6 +99,7 @@ One logo, icon or tail of an airline or an alliance, as SVG source to put in cod
 | `variant` | `color` (the default), `mono` or `dark`. |
 | `color` | A hex color for a `mono` mark, such as `fff`. |
 | `since` | The year an older mark came in, from the entry's `history`. |
+| `tail` | With `type` `tail`, one of the airline's other tails, by a slug from its `tails`. |
 | `format` | `svg` (the default) for the source, `png` for an image. |
 | `size` | The PNG's width in pixels, from 16 to 1024. |
 | `crop` | `true` to crop the square canvas to the drawing, so a wide logo fills a wide box. |

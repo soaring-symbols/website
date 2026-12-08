@@ -16,7 +16,7 @@ Every airline in the [npm package](/ecosystem#npm), and every alliance, as JSON,
 
 ## Airlines
 
-Each airline as the package ships it, with the fields described in [API.md](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md), plus `links`: its page on this site and each SVG it has, keyed like the file names.
+Each airline as the package ships it, with the fields described in [API.md](https://github.com/soaring-symbols/soaring-symbols/blob/main/API.md), plus `links`: its page on this site and each SVG it has, keyed like the file names, and those of its other tails by their path (`tails/<tail slug>/tail`).
 
 | Path or parameter | What it does |
 | :--- | :--- |
@@ -26,6 +26,7 @@ Each airline as the package ships it, with the fields described in [API.md](http
 | `?cargo=true` | Only cargo airlines and the cargo brands of passenger airlines; `cargo=false` leaves them out. Works with `?code=` too. |
 | `/api/airlines/<code>` | One airline by IATA code, ICAO code, slug or name, in any case, then by another name it goes by (`SWISS`) and by a former name or code. `SL*` picks the holder of an IATA controlled duplicate. A 404 with a hint when nothing matches. |
 | `former`, `history` | A renamed airline's former names and codes, and the years each of its older logos was used. |
+| `tails` | Other tail designs the airline flies beside its usual one, each with its `name`, `slug` and `assets`; most airlines have none. |
 
 ```txt [Vietnam Airlines, by its IATA code]
 https://soaringsymbols.org/api/airlines/VN
@@ -51,6 +52,7 @@ One mark of an airline or an alliance, found the same way as its JSON. The SVG i
 | `/api/airlines/<code>/<file>` | An airline's mark, the airline found as above. |
 | `/api/alliances/<name>/<file>` | An alliance's mark: `icon` and `logo` only. |
 | `<file>` | `logo`, `logo-stacked`, `icon` or `tail`, then `-mono` for the one-color mark or `-dark` for dark backgrounds, ending in `.svg` or `.png`: `logo.svg`, `icon-mono.png`. A mark the airline doesn't have is a 404, and its JSON `links` list the ones it has. |
+| `?tail=<slug>` | With a `tail` file, one of the airline's other tails, by a slug from its `tails`. |
 | Older marks | The API serves current marks. Earlier logos are static SVGs at `/airlines/<slug>/history/<year>/<file>.svg`, listed in the airline's `history`. |
 
 ### Parameters
