@@ -29,7 +29,7 @@ The slug is the airline's name in lowercase with hyphens. If you only have a cod
 
 | Path | What it is |
 | :--- | :--- |
-| `dist/airlines.json` | Every airline, with its codes, brand color, `assets` (which files exist) and `history`. |
+| `dist/airlines.json` | Every airline, with its codes, brand color, `assets` (which files exist), `history` and its other `tails`. |
 | `dist/alliances.json` | Every alliance and its marks. |
 | `dist/airports.json` | Latitude and longitude of every hub, by IATA code. |
 | `dist/index.js` | The [JavaScript API](/docs/package) as an ES module, for a page without a bundler. |

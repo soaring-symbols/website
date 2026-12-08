@@ -126,7 +126,7 @@ export function firstVariant(
 
 // A file's path inside the source's folder of the package, e.g.
 // 'korean-air/logo.svg', 'korean-air/history/1984/logo.svg' or
-// 'jetblue/tails/dots/tail.svg'. The site, jsDelivr and the npm package each
+// 'jetblue-airways/tails/dots/tail.svg'. The site, jsDelivr and the npm package each
 // put their own root in front.
 export function assetPath(entry: MarkEntry, variant: string, mark?: MarkSet) {
   const dir = !mark
@@ -167,7 +167,7 @@ export function packagePath(
 }
 
 // The name a downloaded file gets, e.g. 'korean-air-1984-logo.svg' or
-// 'jetblue-dots-tail.svg'
+// 'jetblue-airways-dots-tail.svg'
 export function downloadName(
   entry: MarkEntry,
   variant: string,

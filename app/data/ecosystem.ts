@@ -166,6 +166,10 @@ const PACKAGE_DETAILS: EcosystemDetail[] = [
     text: 'An older logo, by the year it came in.',
   },
   {
+    term: 'tail',
+    text: 'With type tail, one of the other tail designs an airline flies at once, by its slug, in place of its usual tail.',
+  },
+  {
     term: 'color',
     text: 'Paints a mono mark in any CSS color, currentColor for the text’s.',
   },
@@ -231,6 +235,11 @@ function frameworkPackage({
             // Sun PhuQuoc Airways' first logo, used from 2025 until its 2026 one
             label: 'An older logo, by the year it came in',
             code: `<AirlineLogo airline="9G" type="logo" ${attr('since', 2025)} />`,
+          },
+          {
+            // JetBlue Airways stands in: no airline has other tails yet
+            label: 'One of the other tails an airline flies, by its slug',
+            code: '<AirlineLogo airline="B6" type="tail" tail="dots" />',
           },
         ],
       },
@@ -323,6 +332,10 @@ export const ecosystem: EcosystemEntry[] = [
         term: '?preset=',
         text: 'The PNG sizes Apple Wallet and Google Wallet ask for: apple-wallet (with @2x and @3x) or google-wallet.',
       },
+      {
+        term: '?tail=',
+        text: 'With a tail file, one of the other tail designs an airline flies, by its slug, such as tail.svg?tail=dots.',
+      },
     ],
     snippet: {
       label: 'Vietnam Airlines’ mono icon, in white, as a 128 px PNG',
@@ -384,6 +397,10 @@ export const ecosystem: EcosystemEntry[] = [
         text: 'Older logos, by the year each came in.',
       },
       {
+        term: '<slug>/tails/<tail slug>/',
+        text: 'The other tail designs an airline flies, tail.svg with its -mono and -dark, by each one’s slug.',
+      },
+      {
         term: `soaring-symbols@${RELEASE_LINE}`,
         text: 'A release line, for fixes without breaking changes; pin an exact release to keep files as they are.',
       },
@@ -443,7 +460,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
       {
         term: 'get_mark',
-        text: 'A logo, icon or tail of an airline or alliance, in color, monochrome in any color or for dark backgrounds, earlier logos included, as SVG or PNG.',
+        text: 'A logo, icon or tail of an airline or alliance, in color, monochrome in any color or for dark backgrounds, earlier logos and other tails included, as SVG or PNG.',
       },
       {
         term: 'list_alliances, get_alliance',
