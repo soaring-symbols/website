@@ -73,6 +73,15 @@ export const showcase: ShowcaseEntry[] = [
     source: 'https://github.com/billpwchan/flyprint',
   },
   {
+    id: 'iobroker-jetframe',
+    name: 'ioBroker.jetframe',
+    author: { name: 'backfisch88', to: 'https://github.com/backfisch88' },
+    icon: 'solar:smart-home-linear',
+    description:
+      'An ioBroker adapter showing the flights over your home live, with the airline’s Soaring Symbols logo on the tail and fuselage when you turn it on.',
+    source: 'https://github.com/backfisch88/ioBroker.jetframe',
+  },
+  {
     id: 'keepraw-fly',
     name: 'Keepraw Fly',
     author: { name: 'keepraw', to: 'https://github.com/keepraw' },
@@ -81,6 +90,16 @@ export const showcase: ShowcaseEntry[] = [
       'An open-source, local-first flight logbook and passport, bundling the airline icons from the soaring-symbols package.',
     link: { label: 'Demo', to: 'https://fly.keepraw.com' },
     source: 'https://github.com/keepraw/Keepraw-Fly',
+  },
+  {
+    id: 'over-head',
+    name: 'Over-Head',
+    author: { name: 'EgyptianEyes', to: 'https://github.com/EgyptianEyes' },
+    icon: 'solar:radar-2-linear',
+    description:
+      'A live ADS-B tracker with route maps, radar and aircraft photos for desktop, phone and wall displays, naming each operator by its Soaring Symbols wordmark.',
+    link: { label: 'Website', to: 'https://over-head.uk' },
+    source: 'https://github.com/EgyptianEyes/Over-Head',
   },
   {
     id: 't100',
