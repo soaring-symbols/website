@@ -21,7 +21,7 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "dev:local": "node scripts/use-local-package.mjs && nuxt dev",
+    "dev:local": "node scripts/use-local-package.mjs --dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"

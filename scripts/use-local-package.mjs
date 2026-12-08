@@ -3,16 +3,19 @@
 // it before `nuxt dev`; `bun install --force` brings back the release
 // from npm (a plain `bun install` keeps the copy, since the version matches).
 //
-//   node scripts/use-local-package.mjs [--no-build]
+//   node scripts/use-local-package.mjs [--no-build] [--dev]
 //
 // The package is read from ../soaring-symbols, or SOARING_SYMBOLS_PATH.
 // Without --no-build it runs `npm run build` there first, which also runs the
-// package's `generate` and may rewrite its airlines.json.
+// package's `generate` and may rewrite its airlines.json. With --dev it then
+// starts `nuxt dev` with SOARING_SYMBOLS_PATH set to the same checkout,
+// so the release notes and the package's docs come from it too: everything
+// from the local checkout.
 //
 // The copy links its marks to the dev server instead of jsDelivr, so
 // AirlineLogo and AllianceLogo show the local SVGs (served at /airlines and
 // /alliances from this same copy) rather than those of the last release.
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import {
   cpSync,
   existsSync,
@@ -30,6 +33,7 @@ const packageDir = resolve(
   process.env.SOARING_SYMBOLS_PATH ?? '../soaring-symbols',
 )
 const build = !process.argv.includes('--no-build')
+const dev = process.argv.includes('--dev')
 
 if (!existsSync(resolve(packageDir, 'package.json'))) {
   console.error(`No soaring-symbols checkout at ${packageDir}`)
@@ -82,3 +86,15 @@ rmSync(resolve(root, 'node_modules/.cache/vite'), {
 
 console.log(`Copied ${source} to ${target}, marks linked to the dev server.`)
 console.log('Run `bun install --force` to go back to the release from npm.')
+
+if (dev) {
+  const env = { ...process.env, SOARING_SYMBOLS_PATH: packageDir }
+  console.log(`Release notes and package docs from ${packageDir}`)
+  const nuxt = spawn(resolve(root, 'node_modules/.bin/nuxt'), ['dev'], {
+    cwd: root,
+    env,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  })
+  nuxt.on('exit', (code) => process.exit(code ?? 0))
+}

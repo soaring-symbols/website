@@ -16,13 +16,13 @@ import {
 
 // The pages read from soaring-symbols (sourcedPages in app/data/docs.ts).
 // Before Nuxt Content reads them, put the files it can't read in place into
-// .data/package-docs (every one, from the RELEASES_CHECKOUT checkout, when
-// set); before it parses one, give it a docs page's frontmatter, drop its
-// # title and point its relative links at the site
+// .data/package-docs (every one, from the SOARING_SYMBOLS_PATH checkout
+// under dev:local); before it parses one, give it a docs page's frontmatter,
+// drop its # title and point its relative links at the site
 export default defineNuxtModule({
   meta: { name: 'package-docs' },
   async setup(_options, nuxt) {
-    const checkout = process.env.RELEASES_CHECKOUT
+    const checkout = process.env.SOARING_SYMBOLS_PATH
     await Promise.all(
       sourcedPages.map(({ source }) => {
         if (checkout) return copyRepoFile(source, checkout, nuxt)

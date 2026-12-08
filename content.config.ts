@@ -11,11 +11,12 @@ import {
 const ROOT = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '')
 
 // The package's repository (release notes, CONTRIBUTING.md): cloned from
-// GitHub, or the checkout RELEASES_CHECKOUT names in .env, to see changes
-// not yet on main. Absolute, since Nuxt Content joins ~~/ without a slash
-const RELEASES_CHECKOUT = process.env.RELEASES_CHECKOUT
-const releasesRepository = RELEASES_CHECKOUT
-  ? { cwd: resolve(ROOT, RELEASES_CHECKOUT) }
+// GitHub, or under `bun run dev:local` the local checkout it sets in
+// SOARING_SYMBOLS_PATH, to see changes not yet on main. Absolute, since
+// Nuxt Content joins ~~/ without a slash
+const CHECKOUT = process.env.SOARING_SYMBOLS_PATH
+const releasesRepository = CHECKOUT
+  ? { cwd: resolve(ROOT, CHECKOUT) }
   : { repository: REPO }
 
 export default defineContentConfig({
@@ -29,8 +30,8 @@ export default defineContentConfig({
         ...sourcedPages.map(({ source }) => ({
           // A checkout's file is read from modules/package-docs.ts's copy:
           // watching the whole checkout in dev runs out of open files
-          ...(source.package || RELEASES_CHECKOUT
-            ? { cwd: packageDocsDir(source, ROOT, !!RELEASES_CHECKOUT) }
+          ...(source.package || CHECKOUT
+            ? { cwd: packageDocsDir(source, ROOT, !!CHECKOUT) }
             : { repository: REPO }),
           include: source.file,
           prefix: `/${sourcePrefix(source)}`,
