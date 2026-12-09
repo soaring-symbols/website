@@ -113,6 +113,19 @@
       <AllianceUsage :alliance="alliance" />
     </UPageSection>
 
+    <!-- Where its members fly from: their hubs on a map -->
+    <UPageSection
+      v-if="mappedMembers.length"
+      title="Hubs"
+      :description="hubsDescription"
+      :ui="sectionUi"
+    >
+      <HubMap
+        :airlines="mappedMembers"
+        :label="`Map of the hubs of ${alliance.name}’s members`"
+      />
+    </UPageSection>
+
     <!-- The airlines in it, the ones that ceased while members, and the
          ones that left, one part each when it has them -->
     <UPageSection
@@ -180,6 +193,8 @@
 </template>
 
 <script setup>
+import { HUBS } from '~/data/hubs'
+
 const route = useRoute()
 const { airlines } = useAirlines()
 
@@ -209,6 +224,15 @@ const formerMembers = formerMembersOf(alliance, airlines).map(
     until,
   }),
 )
+
+// The members with a hub the map can place
+const mappedMembers = members.filter((airline) =>
+  airline.hubs?.some((code) => HUBS[code]),
+)
+const hubCount = new Set(
+  mappedMembers.flatMap((airline) => airline.hubs.filter((code) => HUBS[code])),
+).size
+const hubsDescription = `The ${hubCount} hubs of ${alliance.name}’s members in the collection. Point at a hub to see whose it is.`
 
 const ceasedColumns = [
   { accessorKey: 'name', header: 'Airline' },
