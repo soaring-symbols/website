@@ -19,13 +19,12 @@
       :date="date ?? state?.label"
     >
       <template #date>
-        <FlapDate :date="date" />
+        <GateDate :date="date" />
       </template>
 
-      <!-- The ticket's printed line: an arrival or an update, the terminal
-           it comes in at (its ecosystem group) and, on an arrival, where
-           it stands -->
-      <template #badge>
+      <!-- The ticket's printed line: an arrival, the terminal it comes in
+           at (its ecosystem group) and, on an arrival, where it stands -->
+      <template v-if="line.parts.length" #badge>
         <TicketLine v-bind="line" />
       </template>
 
@@ -129,17 +128,18 @@ function stateOf(change) {
     : undefined
 }
 
-// An arrival or an update, the terminal it comes in at (its ecosystem
-// group, which the line sets in capitals) and, on an arrival, its status
+// An arrival, the terminal it comes in at (its ecosystem group, which the
+// line sets in capitals) and, on an arrival, its status. An update isn't
+// named: it is what most entries are, and its title says what changed
 function printedLine(entry) {
   const changes = entry.members?.map((m) => m.change) ?? [entry.change]
   const launch = changes.every((change) => change.launch)
   const terminal = changes[0].app.terminal
   return {
     // Solar has no arriving plane
-    icon: launch ? 'hugeicons:airplane-landing-01' : 'solar:refresh-linear',
+    icon: launch ? 'hugeicons:airplane-landing-01' : '',
     parts: [
-      { label: launch ? 'Arrival' : 'Update' },
+      launch && { label: 'Arrival' },
       terminal && { label: `Terminal ${terminal}` },
       entry.state && { label: entry.state.label, class: entry.state.text },
     ].filter(Boolean),

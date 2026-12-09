@@ -137,9 +137,8 @@ export default defineAppConfig({
     },
     // The plane on the timeline (FlightPathIndicator) flies out of its
     // track, which moves out with the wider date column from xl. Each
-    // entry is printed as a ticket (.printed-ticket in main.css), clears
-    // the sticky header when linked to, and sizes its date's flaps
-    // (FlapDate) to the date column
+    // entry is printed as a ticket (.printed-ticket in main.css) and clears
+    // the sticky header when linked to
     changelogVersions: {
       slots: {
         indicator: 'overflow-visible z-10 xl:start-40',
@@ -153,9 +152,13 @@ export default defineAppConfig({
         container: 'printed-ticket max-w-3xl lg:max-w-2xl xl:max-w-3xl',
         header: 'px-5 pt-4 pb-5 sm:px-6',
         meta: 'flex-wrap gap-x-3 gap-y-2 mb-3',
-        // Wider from xl, for larger date flaps
+        // Wider from xl, where the timeline moves out with it
         indicator: '@container xl:w-40',
-        date: 'cap-center order-first',
+        // The gate sign (GateDate) whole: not cut off, as it stands taller
+        // than the line the date is set in, and not moved by cap-center,
+        // which is for lettering, as a sign has its own; moved by a
+        // fraction of a pixel, its frame came out thinner on two sides
+        date: 'order-first overflow-visible',
       },
     },
     formField: {

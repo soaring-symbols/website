@@ -57,17 +57,16 @@
         :date="release.date"
         :description="release.summary"
       >
-        <!-- The release date as a ticket prints it, 29 NOV, on the flaps -->
+        <!-- The release date as a ticket prints it, 29 NOV, on a gate sign -->
         <template #date>
-          <FlapDate :date="release.date" />
+          <GateDate :date="release.date" />
         </template>
 
-        <!-- The ticket's printed line: a release, and the latest one -->
-        <template #badge>
+        <!-- The ticket's printed line, where it has one: the tag of a
+             release with a name of its own, and the latest release -->
+        <template v-if="release.name || index === 0" #badge>
           <TicketLine
-            icon="solar:box-linear"
             :parts="[
-              { label: 'Release' },
               ...(release.name ? [{ label: release.tag }] : []),
               ...(index === 0
                 ? [{ label: 'Latest', class: 'text-success' }]

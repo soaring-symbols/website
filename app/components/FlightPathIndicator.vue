@@ -85,11 +85,21 @@ function visibleTop(trackTop) {
   return (header?.bottom ?? 0) + VISIBLE_MARGIN - trackTop
 }
 
-// The plane takes the place of the dot it is parked on
+// The plane takes the place of the dot it is parked on, and the entry of
+// the dot nearest it is the one being read: data-reading on its <article>
+// lights its date (GateDate)
 function park() {
+  const nearest = dots.reduce(
+    (best, dot) =>
+      !best || Math.abs(dot.y - y.value) < Math.abs(best.y - y.value)
+        ? dot
+        : best,
+    null,
+  )
   for (const dot of dots) {
     dot.el.style.transition = 'opacity 150ms'
     dot.el.style.opacity = Math.abs(dot.y - y.value) < PARKED ? '0' : ''
+    dot.el.closest('article')?.toggleAttribute('data-reading', dot === nearest)
   }
 }
 
@@ -135,7 +145,10 @@ onBeforeUnmount(() => {
   observer?.disconnect()
   window.removeEventListener('scroll', update)
   window.removeEventListener('resize', update)
-  for (const dot of dots) dot.el.style.opacity = ''
+  for (const dot of dots) {
+    dot.el.style.opacity = ''
+    dot.el.closest('article')?.removeAttribute('data-reading')
+  }
 })
 </script>
 
