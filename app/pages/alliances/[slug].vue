@@ -162,9 +162,22 @@
             class="rounded-lg border border-default"
           >
             <template #name-cell="{ row }">
-              <ULink :to="`/airlines/${row.original.slug}`" :class="linkClass">
-                {{ row.original.name }}
-              </ULink>
+              <div class="flex items-center gap-3">
+                <div class="grid size-9 shrink-0 place-items-center">
+                  <ThemedMark
+                    v-if="hasAsset(row.original, 'icon')"
+                    :airline="row.original"
+                    loading="lazy"
+                    class="size-8 object-contain"
+                  />
+                </div>
+                <ULink
+                  :to="`/airlines/${row.original.slug}`"
+                  :class="linkClass"
+                >
+                  {{ row.original.name }}
+                </ULink>
+              </div>
             </template>
           </UTable>
         </section>
@@ -181,9 +194,22 @@
             class="rounded-lg border border-default"
           >
             <template #name-cell="{ row }">
-              <ULink :to="`/airlines/${row.original.slug}`" :class="linkClass">
-                {{ row.original.name }}
-              </ULink>
+              <div class="flex items-center gap-3">
+                <div class="grid size-9 shrink-0 place-items-center">
+                  <ThemedMark
+                    v-if="hasAsset(row.original, 'icon')"
+                    :airline="row.original"
+                    loading="lazy"
+                    class="size-8 object-contain"
+                  />
+                </div>
+                <ULink
+                  :to="`/airlines/${row.original.slug}`"
+                  :class="linkClass"
+                >
+                  {{ row.original.name }}
+                </ULink>
+              </div>
             </template>
           </UTable>
         </section>
@@ -209,20 +235,12 @@ if (!alliance) {
 }
 
 const members = membersOf(alliance, airlines)
+// Each row the airline itself, for its icon and codes, with the years
 const ceasedMembers = membersOf(alliance, airlines, { defunct: true }).map(
-  (airline) => ({
-    slug: airline.slug,
-    name: airline.name,
-    ceased: airline.ceased ?? '—',
-  }),
+  (airline) => ({ ...airline, ceased: airline.ceased ?? '—' }),
 )
 const formerMembers = formerMembersOf(alliance, airlines).map(
-  ({ airline, since, until }) => ({
-    slug: airline.slug,
-    name: airline.name,
-    since: since ?? '—',
-    until,
-  }),
+  ({ airline, since, until }) => ({ ...airline, since: since ?? '—', until }),
 )
 
 // The members with a hub the map can place
@@ -234,12 +252,18 @@ const hubCount = new Set(
 ).size
 const hubsDescription = `The ${hubCount} hubs of ${alliance.name}’s members in the collection. Point at a hub to see whose it is.`
 
-const ceasedColumns = [
+// The airline with its icon and codes, then its years
+const airlineColumns = [
   { accessorKey: 'name', header: 'Airline' },
+  { accessorKey: 'iata', header: 'IATA' },
+  { accessorKey: 'icao', header: 'ICAO' },
+]
+const ceasedColumns = [
+  ...airlineColumns,
   { accessorKey: 'ceased', header: 'Ceased' },
 ]
 const formerColumns = [
-  { accessorKey: 'name', header: 'Airline' },
+  ...airlineColumns,
   { accessorKey: 'since', header: 'Joined' },
   { accessorKey: 'until', header: 'Left' },
 ]
