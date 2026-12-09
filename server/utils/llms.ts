@@ -65,6 +65,7 @@ function airlineLine(airline: Airline, origin: string) {
     airline.hubs?.length && `hubs ${airline.hubs.join(', ')}`,
     airline.founded && `founded ${airline.founded}`,
     airline.cargo && 'cargo',
+    airline.business_model,
     airline.defunct &&
       (airline.ceased ? `defunct since ${airline.ceased}` : 'defunct'),
     airline.branding?.primary_color,
@@ -144,7 +145,7 @@ export function llmsFull(origin: string) {
   return `${llmsIndex(origin)}
 ## Airlines
 
-Each line: IATA/ICAO codes; callsign; country (ISO 3166-1); alliance; hubs (IATA airport codes); founding year; cargo or defunct; brand color; marks, with their monochrome and dark versions; other names; slug. The JSON API has the full entry at /api/airlines/<slug>.
+Each line: IATA/ICAO codes; callsign; country (ISO 3166-1); alliance; hubs (IATA airport codes); founding year; cargo or business model (full-service, low-cost…); defunct; brand color; marks, with their monochrome and dark versions; other names; slug. The JSON API has the full entry at /api/airlines/<slug>.
 
 ${airlines.map((airline) => airlineLine(airline, origin)).join('\n')}
 

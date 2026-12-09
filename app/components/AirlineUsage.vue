@@ -146,6 +146,7 @@ function lookupResult(airline) {
     airline.icao && ['icao', q(airline.icao)],
     airline.callsign && ['callsign', q(airline.callsign)],
     ['country', q(airline.country)],
+    airline.business_model && ['business_model', q(airline.business_model)],
     airline.alliance && ['alliance', q(airline.alliance)],
     airline.defunct && ['defunct', 'true'],
     airline.branding?.primary_color && [

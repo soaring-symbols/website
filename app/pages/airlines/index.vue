@@ -47,7 +47,7 @@
           v-model="selectedType"
           aria-label="Type"
           :items="typeOptions"
-          class="w-full sm:w-36"
+          class="w-full sm:w-40"
           :ui="{ base: 'bg-surface' }"
         />
 
@@ -171,9 +171,12 @@ const selectedType = ref('all')
 const flagCarrierOnly = ref(false)
 
 // The filters in the URL: ?q=, ?alliance= (alliance slugs, `none` for no
-// alliance), ?country= (ISO codes), ?cargo=true|false as in the API, ?flag=true
-// lists comma-separated. A value it doesn't know is dropped.
+// alliance), ?country= (ISO codes), ?cargo=true|false and ?business_model= as
+// in the API, ?flag=true; lists comma-separated. A value it doesn't know is
+// dropped.
 const NO_ALLIANCE = '__none__'
+const isBusinessModel = (value) =>
+  BUSINESS_MODELS.some((item) => item.value === value)
 const queryList = (value) =>
   typeof value === 'string' ? value.split(',').filter(Boolean) : []
 
@@ -193,6 +196,9 @@ onMounted(() => {
     .filter((code) => countryOptions.some((c) => c.value === code))
   if (query.cargo === 'true') selectedType.value = 'cargo'
   if (query.cargo === 'false') selectedType.value = 'passenger'
+  if (isBusinessModel(query.business_model)) {
+    selectedType.value = query.business_model
+  }
   flagCarrierOnly.value = query.flag === 'true'
 })
 
@@ -212,10 +218,12 @@ const urlQuery = computed(() => ({
     ),
   ),
   country: joined(selectedCountries.value),
-  cargo:
-    selectedType.value === 'all'
-      ? undefined
-      : String(selectedType.value === 'cargo'),
+  cargo: ['passenger', 'cargo'].includes(selectedType.value)
+    ? String(selectedType.value === 'cargo')
+    : undefined,
+  business_model: isBusinessModel(selectedType.value)
+    ? selectedType.value
+    : undefined,
   flag: flagCarrierOnly.value ? 'true' : undefined,
   // The list has no pages any more; drop ?page from links made before
   page: undefined,
@@ -261,11 +269,15 @@ const countryOptions = flagIcons
   .sort((a, b) => collator.compare(a.label, b.label))
 
 // Passenger airlines, or those that fly only freight and the cargo brands
-// of passenger airlines (`cargo`)
+// of passenger airlines (`cargo`), or the passenger airlines of one
+// business model (those without one yet are only under Passenger)
 const typeOptions = [
-  { value: 'all', label: 'Any type' },
-  { value: 'passenger', label: 'Passenger' },
-  { value: 'cargo', label: 'Cargo' },
+  [
+    { value: 'all', label: 'Any type' },
+    { value: 'passenger', label: 'Passenger' },
+    { value: 'cargo', label: 'Cargo' },
+  ],
+  [{ type: 'label', label: 'Business model' }, ...BUSINESS_MODELS],
 ]
 
 const hasFilters = computed(
@@ -282,7 +294,9 @@ const filtered = computed(() => {
 
   if (search.value.trim()) list = searchAirlines(list, search.value)
 
-  if (selectedType.value !== 'all') {
+  if (isBusinessModel(selectedType.value)) {
+    list = list.filter((a) => a.business_model === selectedType.value)
+  } else if (selectedType.value !== 'all') {
     const cargo = selectedType.value === 'cargo'
     list = list.filter((a) => !!a.cargo === cargo)
   }

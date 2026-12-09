@@ -44,6 +44,7 @@ function summarize(airline: Airline, origin: string) {
     country: airline.country,
     ...(airline.alliance && { alliance: airline.alliance }),
     ...(airline.cargo && { cargo: true }),
+    ...(airline.business_model && { business_model: airline.business_model }),
     ...(airline.defunct && { defunct: true, ceased: airline.ceased }),
     marks: Object.keys(airline.assets),
     page: new URL(`/airlines/${airline.slug}`, origin).href,
@@ -106,7 +107,7 @@ export function createMcpServer(origin: string) {
     {
       title: 'Search airlines',
       description:
-        'Find airlines by name, alias, former name, IATA or ICAO code or callsign, and filter by country, alliance, hub, cargo or defunct. Returns a short summary of each (best matches first when query is given); call get_airline for the full entry.',
+        'Find airlines by name, alias, former name, IATA or ICAO code or callsign, and filter by country, alliance, hub, cargo, business model or defunct. Returns a short summary of each (best matches first when query is given); call get_airline for the full entry.',
       inputSchema: {
         query: z
           .string()
@@ -132,6 +133,12 @@ export function createMcpServer(origin: string) {
           .boolean()
           .optional()
           .describe('true for cargo airlines only, false for the others'),
+        business_model: z
+          .enum(BUSINESS_MODELS.map(({ value }) => value))
+          .optional()
+          .describe(
+            'How the airline sells its flights; airlines without one yet never match',
+          ),
         defunct: z
           .boolean()
           .optional()
@@ -150,7 +157,16 @@ export function createMcpServer(origin: string) {
       },
       annotations: { ...READ_ONLY, title: 'Search airlines' },
     },
-    ({ query, country, alliance, hub, cargo, defunct, limit }) => {
+    ({
+      query,
+      country,
+      alliance,
+      hub,
+      cargo,
+      business_model,
+      defunct,
+      limit,
+    }) => {
       let allianceName: string | undefined
       if (alliance) {
         allianceName = getAlliance(alliance)?.name
@@ -169,6 +185,7 @@ export function createMcpServer(origin: string) {
             (!hub ||
               airline.hubs?.some((code) => lower(code) === lower(hub))) &&
             (cargo === undefined || !!airline.cargo === cargo) &&
+            (!business_model || airline.business_model === business_model) &&
             (defunct === undefined || !!airline.defunct === defunct),
         )
         .map((airline) => ({
@@ -193,7 +210,7 @@ export function createMcpServer(origin: string) {
     {
       title: 'Get an airline',
       description:
-        'The full catalog entry of one airline, found by IATA code, ICAO code, slug or name (current, alias or former): codes, callsign, country, website, hubs, alliance, founding year, parent, brand color, which marks exist (assets, with their colors and whether mono and dark versions exist), older marks (history), other tail designs it flies (tails, if any), plus links to its page and every SVG.',
+        'The full catalog entry of one airline, found by IATA code, ICAO code, slug or name (current, alias or former): codes, callsign, country, website, hubs, alliance, business model, founding year, parent, brand color, which marks exist (assets, with their colors and whether mono and dark versions exist), older marks (history), other tail designs it flies (tails, if any), plus links to its page and every SVG.',
       inputSchema: {
         airline: z
           .string()

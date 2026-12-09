@@ -82,6 +82,16 @@
               <UIcon name="solar:box-bold-duotone" class="size-4 text-muted" />
               <span class="cap-center">Cargo</span>
             </li>
+            <!-- How it sells its flights: full-service, low-cost… -->
+            <li v-if="airline.business_model" :class="chipClass">
+              <UIcon
+                name="solar:ticket-bold-duotone"
+                class="size-4 text-muted"
+              />
+              <span class="cap-center">{{
+                businessModelLabel(airline.business_model)
+              }}</span>
+            </li>
             <!-- Its alliance, with the alliance's icon, leads to the
                alliance's page -->
             <li v-if="alliance">

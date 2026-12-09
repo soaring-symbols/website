@@ -76,12 +76,13 @@ Finds airlines by name, another name they go by, a former name, IATA or ICAO cod
 | `alliance` | An alliance's name or slug, such as `SkyTeam` or `star-alliance`. |
 | `hub` | IATA code of a hub airport, such as `SGN`. |
 | `cargo` | `true` for cargo airlines only, `false` for the others. |
+| `business_model` | `full-service`, `hybrid`, `low-cost`, `ultra-low-cost`, `leisure` or `charter`. Airlines without one yet never match. |
 | `defunct` | `true` for airlines that ceased only, `false` for active ones only. |
 | `limit` | At most this many results. |
 
 ### get_airline
 
-One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) returns it: codes, callsign, country, hubs, alliance, brand color, which marks exist, its older marks, its other tails, and links to its page and every SVG.
+One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) returns it: codes, callsign, country, hubs, alliance, business model, brand color, which marks exist, its older marks, its other tails, and links to its page and every SVG.
 
 | Parameter | What it does |
 | :--- | :--- |

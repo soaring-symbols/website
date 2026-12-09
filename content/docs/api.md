@@ -24,6 +24,7 @@ Each airline as the package ships it, with the fields described in [API.md](http
 | `?code=<code>` | Every airline holding an IATA or ICAO code, the one `/api/airlines/<code>` returns first: `SL` gives Thai Lion Air, then SAS Connect. |
 | `&former=true` | With `?code=`, the airlines that held the code before too. |
 | `?cargo=true` | Only cargo airlines and the cargo brands of passenger airlines; `cargo=false` leaves them out. Works with `?code=` too. |
+| `?business_model=<model>` | Only the airlines of one business model: `full-service`, `hybrid`, `low-cost`, `ultra-low-cost`, `leisure` or `charter`. Airlines without one yet are left out. Works with `?code=` too. |
 | `/api/airlines/<code>` | One airline by IATA code, ICAO code, slug or name, in any case, then by another name it goes by (`SWISS`) and by a former name or code. `SL*` picks the holder of an IATA controlled duplicate. A 404 with a hint when nothing matches. |
 | `former`, `history` | A renamed airline's former names and codes, and the years each of its older logos was used. |
 | `tails` | Other tail designs the airline flies beside its usual one, each with its `name`, `slug` and `assets`; most airlines have none. |
