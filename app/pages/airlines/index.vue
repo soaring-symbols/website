@@ -53,6 +53,40 @@
 
         <USwitch v-model="flagCarrierOnly" label="Flag carriers only" />
       </div>
+
+      <!-- A–Z by the name's first letter, spelled as over the radio: the
+           letter picked reads in full (Bravo) from sm, the rest show their
+           word on hover. A letter no airline in the other filters files
+           under is off. On phones the letters sit in two rows of 13, the
+           word in the count below -->
+      <div
+        role="group"
+        aria-label="First letter"
+        class="mt-3 grid grid-cols-13 gap-0.5 sm:flex sm:flex-wrap sm:gap-1"
+      >
+        <UTooltip
+          v-for="(word, i) in NATO_ALPHABET"
+          :key="word"
+          :text="word"
+          :disabled="selectedLetter === letters[i]"
+        >
+          <UButton
+            :aria-label="word"
+            :aria-pressed="selectedLetter === letters[i]"
+            :disabled="!availableLetters.has(letters[i])"
+            :variant="selectedLetter === letters[i] ? 'solid' : 'ghost'"
+            :color="selectedLetter === letters[i] ? 'primary' : 'neutral'"
+            size="sm"
+            class="justify-center px-0 font-semibold sm:min-w-8 sm:px-2"
+            @click="toggleLetter(letters[i])"
+          >
+            <span class="cap-center sm:hidden">{{ letters[i] }}</span>
+            <span class="cap-center hidden sm:inline">
+              {{ selectedLetter === letters[i] ? word : letters[i] }}
+            </span>
+          </UButton>
+        </UTooltip>
+      </div>
     </div>
 
     <div class="mt-6 flex items-center gap-3 text-sm text-muted" role="status">
@@ -62,6 +96,9 @@
         </template>
         <template v-else>
           {{ filtered.length }} of {{ total }} airlines
+        </template>
+        <template v-if="selectedLetter">
+          under {{ NATO_ALPHABET[letters.indexOf(selectedLetter)] }}
         </template>
       </span>
       <UButton
@@ -169,10 +206,12 @@ const selectedAlliances = ref([])
 const selectedCountries = ref([])
 const selectedType = ref('all')
 const flagCarrierOnly = ref(false)
+const selectedLetter = ref(null)
+const letters = NATO_ALPHABET.map((word) => word.charAt(0))
 
 // The filters in the URL: ?q=, ?alliance= (alliance slugs, `none` for no
 // alliance), ?country= (ISO codes), ?cargo=true|false and ?business_model= as
-// in the API, ?flag=true; lists comma-separated. A value it doesn't know is
+// in the API, ?flag=true, ?letter= (one letter A–Z); lists comma-separated. A value it doesn't know is
 // dropped.
 const NO_ALLIANCE = '__none__'
 const isBusinessModel = (value) =>
@@ -200,6 +239,8 @@ onMounted(() => {
     selectedType.value = query.business_model
   }
   flagCarrierOnly.value = query.flag === 'true'
+  const letter = typeof query.letter === 'string' && query.letter.toUpperCase()
+  if (letters.includes(letter)) selectedLetter.value = letter
 })
 
 // Keep the filters in the URL so a result list can be shared and the back
@@ -225,6 +266,7 @@ const urlQuery = computed(() => ({
     ? selectedType.value
     : undefined,
   flag: flagCarrierOnly.value ? 'true' : undefined,
+  letter: selectedLetter.value?.toLowerCase(),
   // The list has no pages any more; drop ?page from links made before
   page: undefined,
 }))
@@ -286,10 +328,12 @@ const hasFilters = computed(
     selectedAlliances.value.length > 0 ||
     selectedCountries.value.length > 0 ||
     selectedType.value !== 'all' ||
-    flagCarrierOnly.value,
+    flagCarrierOnly.value ||
+    !!selectedLetter.value,
 )
 
-const filtered = computed(() => {
+// Every filter but the letter, which decides which letters can be picked
+const beforeLetter = computed(() => {
   let list = airlines
 
   if (search.value.trim()) list = searchAirlines(list, search.value)
@@ -319,6 +363,22 @@ const filtered = computed(() => {
   return list
 })
 
+const availableLetters = computed(
+  () => new Set(beforeLetter.value.map((a) => initialOf(a.name))),
+)
+
+const filtered = computed(() =>
+  selectedLetter.value
+    ? beforeLetter.value.filter(
+        (a) => initialOf(a.name) === selectedLetter.value,
+      )
+    : beforeLetter.value,
+)
+
+function toggleLetter(letter) {
+  selectedLetter.value = selectedLetter.value === letter ? null : letter
+}
+
 const active = ref(null)
 const detailOpen = ref(false)
 
@@ -333,5 +393,6 @@ function resetFilters() {
   selectedCountries.value = []
   selectedType.value = 'all'
   flagCarrierOnly.value = false
+  selectedLetter.value = null
 }
 </script>
