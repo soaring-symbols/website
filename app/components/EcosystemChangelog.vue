@@ -5,15 +5,16 @@
        which says where it stands (landed, in review, in beta) on its
        printed line; its later updates follow on their own dates. Apps
        released together, such as the React, Vue and Svelte packages, share
-       one ticket on a day they all change, each in a row of its own set as
-       an entry's title. Apps not out yet come first, with blank flaps -->
+       one ticket on a day more than one changes: their icon, names and
+       what they have in common on top, and each one's changes on the stub.
+       Apps not out yet come first, with blank flaps -->
   <UChangelogVersions>
     <template #indicator>
       <FlightPathIndicator />
     </template>
 
     <UChangelogVersion
-      v-for="{ id, date, state, change, members, line } in entries"
+      v-for="{ id, date, state, change, head, text, stub, line } in entries"
       :id="id"
       :key="id"
       :date="date ?? state?.label"
@@ -29,75 +30,57 @@
         <TicketLine :parts="line.parts" />
       </template>
 
-      <template v-if="change" #title>
+      <template v-if="head" #title>
         <ULink
-          :to="change.app.to"
+          :to="head.to"
           class="inline-flex items-center gap-2 text-highlighted hover:text-primary"
         >
-          <UIcon :name="change.app.icon" class="size-5 shrink-0" />
-          <span class="cap-center">{{ change.app.name }}</span>
+          <UIcon :name="head.icon" class="size-5 shrink-0" />
+          <span class="cap-center">{{ head.name }}</span>
         </ULink>
       </template>
 
-      <template v-if="change && (change.text || change.title)" #description>
-        <CodeText v-if="change.text" :text="change.text" />
-        <span v-else class="font-semibold text-highlighted">
-          {{ change.title }}
-        </span>
+      <template v-if="text" #description>
+        <CodeText :text="text" />
       </template>
 
-      <template v-if="members || change?.items?.length" #body>
-        <div>
-          <!-- Apps released together: a row each, set as an entry's title and
-             description, its status only where it differs from the
-             others' -->
-          <ul v-if="members" class="flex flex-col gap-6">
-            <li v-for="member in members" :key="member.change.id">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <ULink
-                  :to="member.change.app.to"
-                  class="inline-flex items-center gap-2 text-xl font-semibold text-highlighted hover:text-primary"
-                >
-                  <UIcon
-                    :name="member.change.app.icon"
-                    class="size-5 shrink-0"
-                  />
-                  <span class="cap-center">{{ member.change.app.name }}</span>
-                </ULink>
-                <UBadge
-                  v-if="member.state"
-                  :label="member.state.label"
-                  :color="member.state.tone || 'neutral'"
-                  variant="subtle"
-                  size="sm"
-                />
-              </div>
-              <p v-if="member.change.text" class="mt-1 text-pretty text-muted">
-                <CodeText :text="member.change.text" />
-              </p>
-            </li>
-          </ul>
-
-          <!-- What an app did at launch, or a release from its own
-             changelog: its changes, and the way to the rest -->
-          <template v-else>
+      <!-- The stub: bullet lists, under a heading when there are several
+           (each app's of a shared ticket) or the release has a name -->
+      <template v-if="stub.length || change?.source" #body>
+        <div class="flex flex-col gap-5">
+          <section v-for="(section, i) in stub" :key="i">
+            <div
+              v-if="section.title"
+              class="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1"
+            >
+              <span class="cap-center font-semibold text-highlighted">
+                {{ section.title }}
+              </span>
+              <UBadge
+                v-if="section.state"
+                :label="section.state.label"
+                :color="section.state.tone || 'neutral'"
+                variant="subtle"
+                size="sm"
+              />
+            </div>
             <ul
               class="flex list-disc flex-col gap-1.5 pl-5 text-muted marker:text-dimmed"
             >
-              <li v-for="(item, i) in change.items" :key="i">
+              <li v-for="(item, j) in section.items" :key="j">
                 <CodeText :text="item" />
               </li>
             </ul>
-            <ULink
-              v-if="change.source"
-              :to="change.source"
-              target="_blank"
-              class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-highlighted"
-            >
-              <UIcon name="simple-icons:github" class="size-4" />
-              <span class="cap-center">The full changelog on GitHub</span>
-            </ULink>
-          </template>
+          </section>
+          <ULink
+            v-if="change?.source"
+            :to="change.source"
+            target="_blank"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-highlighted"
+          >
+            <UIcon name="simple-icons:github" class="size-4" />
+            <span class="cap-center">The full changelog on GitHub</span>
+          </ULink>
         </div>
       </template>
     </UChangelogVersion>
@@ -105,6 +88,8 @@
 </template>
 
 <script setup>
+import { changelogGroups } from '~/data/ecosystem-changelog'
+
 const props = defineProps({
   // ecosystemChanges (app/data/ecosystem-changelog.ts), from the files in
   // content/changelog, with the Raycast extension's releases read in
@@ -146,6 +131,27 @@ function printedLine(entry) {
   }
 }
 
+// The stub's bullet lists. A change's items, under the name of the release
+// that has one (the Raycast extension's). On a shared ticket, each app's
+// items, or its text as one: a list of their own under the app's package
+// name when any app has more than one or a status of its own, otherwise
+// one list together, each app's line naming it
+function stubOf(entry) {
+  if (!entry.members) {
+    const items = entry.change?.items ?? []
+    return items.length ? [{ title: entry.change.title, items }] : []
+  }
+  const group = changelogGroups[entry.group]
+  const rows = entry.members.map(({ change, state }) => ({
+    title: group?.scope ? `${group.scope}${change.app.id}` : change.app.name,
+    state,
+    items: change.items?.length ? change.items : [change.text].filter(Boolean),
+  }))
+  return rows.every((row) => row.items.length <= 1 && !row.state)
+    ? [{ items: rows.flatMap((row) => row.items) }]
+    : rows
+}
+
 // One entry per change, but changes of one group on the same day, which
 // come one after another, share one: its status, on the ticket's printed
 // line, is its apps' when they all have the same, and each app keeps its
@@ -180,7 +186,27 @@ const entries = computed(() => {
     )
   }
 
+  for (const [index, entry] of entries.entries()) {
+    // A group's change alone that day is a ticket of its own
+    if (entry.members?.length === 1) {
+      const [{ change, state }] = entry.members
+      entries[index] = { id: change.id, date: entry.date, state, change }
+    }
+  }
+
   for (const entry of entries) {
+    const group = entry.members && changelogGroups[entry.group]
+    entry.head = group
+      ? group
+      : entry.change && {
+          name: entry.change.app.name,
+          icon: entry.change.app.icon,
+          to: entry.change.app.to,
+        }
+    // A group's own sentence, from its file in content/changelog
+    entry.text = entry.members
+      ? entry.members[0].change.groupText
+      : entry.change?.text
     if (entry.members) {
       const labels = new Set(entry.members.map((m) => m.state?.label))
       if (labels.size === 1) {
@@ -189,6 +215,7 @@ const entries = computed(() => {
       }
     }
     entry.line = printedLine(entry)
+    entry.stub = stubOf(entry)
   }
   return entries
 })

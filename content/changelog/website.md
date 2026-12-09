@@ -1,22 +1,30 @@
-## 2026-12-07
+## 2026-12-09
 
-A docs section: getting started, the JavaScript API and CDN links, the React, Vue and Svelte components, and the image API and MCP server.
+Searching by an IATA or ICAO code lists the airline that holds it first, as `AI` does Air India.
+
+## 2026-12-08
+
+A docs section, from getting started to contributing.
+
+- The JavaScript API, CDN links and what to change when upgrading
+- The React, Vue and Svelte components
+- The JSON and image API and the MCP server
+- The contribution guide, and the disclaimer as a page of its own
 
 ## 2026-11-21
 
-The validate page compares two SVGs by shape alone, and zooms into previews with a pinch or drag.
+The validate page grows sharper.
 
-## 2026-11-20
-
-The validate page flags near misses with the commands that fix them.
+- Flags near misses, with the commands that fix them
+- Compares two SVGs by shape alone
+- Zooms into previews with a pinch or drag
 
 ## 2026-11-18
 
-A passenger or cargo filter, and a "Cargo" badge on cargo airlines.
+Filter the collection by more than a name.
 
-## 2026-11-15
-
-Filter by any country, with flag carriers marked on airline pages.
+- Any country, with flag carriers marked on airline pages
+- Passenger or cargo, with a "Cargo" badge on cargo airlines
 
 ## 2026-11-14
 

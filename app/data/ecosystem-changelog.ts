@@ -2,9 +2,20 @@ import type { MinimarkNode } from '@nuxt/content'
 import { ecosystem } from './ecosystem'
 
 // The website isn't an ecosystem entry: it is where they are listed. Its
-// globe is Solar's bold one, filled like the apps' brand logos beside it
+// globe is Solar's bold one, filled like the apps' brand logos beside it.
+// jsDelivr and unpkg serve the same files and change together, so they
+// share one file and one ticket, under jsDelivr's icon
 const apps = new Map([
   ['website', { name: 'Website', icon: 'solar:global-bold', to: '/' }],
+  [
+    'cdn',
+    {
+      name: 'jsDelivr and unpkg',
+      icon: 'simple-icons:jsdelivr',
+      to: '/ecosystem#jsdelivr',
+      terminal: 'code',
+    },
+  ],
   ...ecosystem.map(
     (entry) =>
       [
@@ -18,6 +29,24 @@ const apps = new Map([
       ] as const,
   ),
 ])
+
+// Apps released together share a ticket on a day more than one of them
+// changes: on top, the name they go by together under one icon, and the
+// text of that day's section in content/changelog/<group>.md, what they
+// have in common; below, each app's row
+export const changelogGroups: Record<
+  string,
+  // scope: what goes before an app's id to make its package's name, for
+  // the heading of its list on the stub
+  { name: string; icon: string; to: string; scope?: string }
+> = {
+  packages: {
+    name: '@soaring-symbols/react, vue and svelte',
+    scope: '@soaring-symbols/',
+    icon: 'simple-icons:npm',
+    to: '/ecosystem#react',
+  },
+}
 
 interface EcosystemApp {
   id: string
@@ -51,6 +80,8 @@ export interface EcosystemChange {
   items?: string[]
   // Where the rest of a release's changes are
   source?: string
+  // Its group's text that day, which the shared ticket shows on top
+  groupText?: string
 }
 
 // An app out but still in review, or in beta, keeps its ecosystem status
@@ -143,7 +174,14 @@ export function changelogEntries(file: {
 const order = [...apps.keys()]
 
 // Every change, newest first, then each app not out yet ahead of them
-export function ecosystemChanges(entries: ChangelogEntry[]): EcosystemChange[] {
+export function ecosystemChanges(written: ChangelogEntry[]): EcosystemChange[] {
+  // A group's file holds the text its apps' shared ticket shows that day
+  const groupTexts = new Map(
+    written
+      .filter((entry) => entry.app in changelogGroups)
+      .map((entry) => [`${entry.app}-${entry.date}`, entry.text]),
+  )
+  const entries = written.filter((entry) => !(entry.app in changelogGroups))
   const changes = [...entries].sort(
     (a, b) =>
       b.date.localeCompare(a.date) ||
@@ -162,6 +200,8 @@ export function ecosystemChanges(entries: ChangelogEntry[]): EcosystemChange[] {
       status: launch ? statusOf(change.app, change.date) : undefined,
       text: change.text,
       items: change.items,
+      groupText:
+        change.group && groupTexts.get(`${change.group}-${change.date}`),
     }
   })
 
