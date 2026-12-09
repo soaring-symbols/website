@@ -3,9 +3,18 @@
     <span class="sr-only">{{ label }}</span>
     <!-- In the sign's yellow lettering on black, not on the yellow panel a
          gate's number takes: a column of yellow panels down the timeline
-         drew the eye from the changes beside it -->
-    <GateSign class="text-base">
+         drew the eye from the changes beside it. Smaller on the ticket on
+         phones, full size on the timeline from lg -->
+    <GateSign class="text-xs lg:text-base">
       <span class="cap-center">{{ code }}</span>
+      <!-- An arrival's plane, in a panel of its own past a rule, as a
+           sign sets its pictogram apart. Solar has no arriving plane -->
+      <span
+        v-if="arrival"
+        class="-my-[0.25em] -me-[0.5em] flex items-center self-stretch border-s border-white/20 px-[0.35em]"
+      >
+        <UIcon name="hugeicons:airplane-landing-01" class="size-[1.1em]" />
+      </span>
     </GateSign>
   </span>
 </template>
@@ -21,6 +30,8 @@ const props = defineProps({
   // 2026-11-29, or a timestamp starting with it, or empty for a date not
   // set yet
   date: { type: String, default: '' },
+  // An app's launch, which lands a plane beside the date
+  arrival: { type: Boolean, default: false },
 })
 
 const MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
@@ -40,9 +51,12 @@ const FORMAT = new Intl.DateTimeFormat('en', {
 })
 
 // 29 November 2026
-const label = computed(() =>
-  props.date ? FORMAT.format(new Date(props.date)) : 'Date not set yet',
-)
+const label = computed(() => {
+  const date = props.date
+    ? FORMAT.format(new Date(props.date))
+    : 'Date not set yet'
+  return props.arrival ? `Arrival, ${date}` : date
+})
 </script>
 
 <style scoped>

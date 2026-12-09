@@ -62,17 +62,25 @@
           <GateDate :date="release.date" />
         </template>
 
-        <!-- The ticket's printed line, where it has one: the tag of a
-             release with a name of its own, and the latest release -->
-        <template v-if="release.name || index === 0" #badge>
-          <TicketLine
-            :parts="[
-              ...(release.name ? [{ label: release.tag }] : []),
-              ...(index === 0
-                ? [{ label: 'Latest', class: 'text-success' }]
-                : []),
-            ]"
-          />
+        <!-- The ticket's printed line, on the latest release only -->
+        <template v-if="index === 0" #badge>
+          <TicketLine :parts="[{ label: 'Latest', class: 'text-success' }]" />
+        </template>
+
+        <!-- The tag, and past a rule the name of a release that has one -->
+        <template #title>
+          <span class="flex flex-wrap items-center gap-x-[0.5em]">
+            <span>{{ release.tag }}</span>
+            <template v-if="release.name">
+              <!-- A rule between them, as the date's sign splits its panels -->
+              <span
+                class="h-[0.9em] w-px self-center bg-(--ui-border-accented)"
+                aria-hidden="true"
+              />
+              <span class="sr-only">, </span>
+              <span class="text-muted">{{ release.name }}</span>
+            </template>
+          </span>
         </template>
 
         <template #body>
