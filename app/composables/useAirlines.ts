@@ -287,10 +287,35 @@ export function matchesFormerCode(airline: Airline, q: string) {
   )
 }
 
-// The airlines a search finds, in the list's order: by name, ignoring
-// accents, and by other names (SWISS) and, once renamed, old ones too; by
-// IATA or ICAO code from its start, by callsign, and by the codes it used
-// before (JAT finds Air Serbia)
+// How a search ranks an airline whose code it is, so the one getAirline
+// returns comes first: 4 for an active airline's own code, 3 for one it
+// shares (an IATA controlled duplicate, SL: Thai Lion Air before SAS
+// Connect, or its parent's, AS: Alaska Airlines before Hawaiian Airlines),
+// 2 for a defunct airline's code (AZ: ITA Airways before Alitalia), 1 for a
+// code it used before, 0 otherwise
+function codeRank(airline: Airline, q: string) {
+  const own = [airline.iata, airline.icao].some(
+    (code) => code?.toLowerCase() === q,
+  )
+  if (own) {
+    if (airline.defunct) return 2
+    const parent = airlineBySlug(airline.parent)
+    const shared =
+      (airline.iata_duplicate && airline.iata?.toLowerCase() === q) ||
+      [parent?.iata, parent?.icao].some((code) => code?.toLowerCase() === q)
+    return shared ? 3 : 4
+  }
+  const former = formerIdentities(airline).some(
+    (item) => item.iata?.toLowerCase() === q || item.icao?.toLowerCase() === q,
+  )
+  return former ? 1 : 0
+}
+
+// The airlines a search finds: by name, ignoring accents, and by other names
+// (SWISS) and, once renamed, old ones too; by IATA or ICAO code from its
+// start, by callsign, and by the codes it used before (JAT finds Air Serbia).
+// Those whose code it is come first, so AI finds Air India before Aegean
+// Airlines; the rest stay in the list's order.
 export function searchAirlines(list: Airline[], query: string) {
   const fold = (text: string) =>
     text
@@ -301,14 +326,18 @@ export function searchAirlines(list: Airline[], query: string) {
   if (!q) return list
 
   const matches = (name: string) => fold(name).includes(q)
-  return list.filter(
-    (a) =>
-      [a.name, ...aliasNames(a), ...previousNames(a)].some(matches) ||
-      a.iata?.toLowerCase().startsWith(q) ||
-      a.icao?.toLowerCase().startsWith(q) ||
-      a.callsign?.toLowerCase().includes(q) ||
-      matchesFormerCode(a, q),
-  )
+  return list
+    .filter(
+      (a) =>
+        [a.name, ...aliasNames(a), ...previousNames(a)].some(matches) ||
+        a.iata?.toLowerCase().startsWith(q) ||
+        a.icao?.toLowerCase().startsWith(q) ||
+        a.callsign?.toLowerCase().includes(q) ||
+        matchesFormerCode(a, q),
+    )
+    .map((airline) => ({ airline, rank: codeRank(airline, q) }))
+    .sort((a, b) => b.rank - a.rank)
+    .map(({ airline }) => airline)
 }
 
 // The airline that carried on a defunct one after a merger, a refounding or a
