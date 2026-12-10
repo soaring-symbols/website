@@ -34,7 +34,8 @@
           placeholder="Any country"
           aria-label="Country"
           :items="countryOptions"
-          :search-input="{ placeholder: 'Search countries' }"
+          :filter-fields="['label', 'value']"
+          :search-input="{ placeholder: 'Country or code' }"
           class="w-full sm:w-44"
           :ui="{ base: 'bg-surface' }"
         >
@@ -299,7 +300,8 @@ function inAlliances(airline, names) {
 }
 
 // Every country flag-icons has a flag for, whether or not the collection
-// has an airline from it yet, by English name
+// has an airline from it yet, by English name. The menu's search matches the
+// name or the ISO code, an exact code first (US before Australia)
 const collator = new Intl.Collator('en')
 const countryOptions = flagIcons
   .filter((country) => country.iso)
