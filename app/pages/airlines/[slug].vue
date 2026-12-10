@@ -34,6 +34,8 @@
           />
         </div>
       </section>
+
+      <MarkCredit :credits="airline.attribution" />
     </UPageSection>
 
     <!-- The same marks and data in code: package, components, CDN and API -->
@@ -121,6 +123,7 @@
                 {{ markHeading(airline, mark) }}
               </h4>
               <MarkFileRows :entry="airline" :mark="mark" />
+              <MarkCredit :credits="mark.attribution" />
             </section>
           </div>
         </section>

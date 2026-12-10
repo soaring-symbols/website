@@ -90,6 +90,8 @@
       </template>
 
       <MarkFileRows :entry="alliance" source="alliances" />
+
+      <MarkCredit :credits="alliance.attribution" />
     </UPageSection>
 
     <!-- The same marks and data in code: package, CDN and API -->

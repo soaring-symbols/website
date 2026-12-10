@@ -9,6 +9,8 @@
     <div class="mt-10 max-w-3xl">
       <ContentRenderer :value="page" />
     </div>
+
+    <AttributionTable />
   </div>
 </template>
 
