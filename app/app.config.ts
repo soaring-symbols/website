@@ -14,8 +14,8 @@ export default defineAppConfig({
         'claude code': 'simple-icons:claude',
         codex: 'simple-icons:openai',
         'vs code': 'simple-icons:visualstudiocode',
-        cursor: 'simple-icons:cursor',
-        antigravity: 'thesvg:antigravity-google',
+        'grok build': 'bxl:grok',
+        antigravity: 'bxl:google-antigravity',
       },
     },
     colors: {

@@ -448,7 +448,7 @@ export const ecosystem: EcosystemEntry[] = [
     icon: 'simple-icons:modelcontextprotocol',
     group: 'apps',
     description:
-      'Let an AI assistant such as Claude, Cursor or VS Code look up airlines and fetch their marks, as SVG source for your code or as images it can see. A remote server over Streamable HTTP, with no key and nothing to install.',
+      'Let an AI assistant such as Claude, Grok Build or VS Code look up airlines and fetch their marks, as SVG source for your code or as images it can see. A remote server over Streamable HTTP, with no key and nothing to install.',
     details: [
       {
         term: 'search_airlines',
@@ -522,12 +522,14 @@ export const ecosystem: EcosystemEntry[] = [
         ],
       },
       {
-        id: 'cursor',
-        label: 'Cursor',
-        icon: 'simple-icons:cursor',
+        // Cursor until November 2026, when it took the name of xAI's own
+        // coding tool; its project folder kept Cursor's name
+        id: 'grok-build',
+        label: 'Grok Build',
+        icon: 'bxl:grok',
         items: [
           {
-            label: 'In .cursor/mcp.json',
+            label: 'In .cursor/mcp.json, as Grok Build was called Cursor',
             code: JSON.stringify(
               {
                 mcpServers: {
@@ -543,7 +545,7 @@ export const ecosystem: EcosystemEntry[] = [
       {
         id: 'antigravity',
         label: 'Antigravity',
-        icon: 'thesvg:antigravity-google',
+        icon: 'bxl:google-antigravity',
         items: [
           {
             label:

@@ -1,6 +1,6 @@
 ---
 title: MCP server
-description: Let an AI assistant such as Claude, Cursor or VS Code look airlines up and fetch their marks, as SVG source for your code or as images it can see. No key, nothing to install.
+description: Let an AI assistant such as Claude, Grok Build or VS Code look airlines up and fetch their marks, as SVG source for your code or as images it can see. No key, nothing to install.
 ---
 
 A remote [Model Context Protocol](https://modelcontextprotocol.io) server over Streamable HTTP, with read-only tools. It answers from the same data as the [JSON and image API](/docs/api).
@@ -32,7 +32,7 @@ codex mcp add soaring-symbols --url https://soaringsymbols.org/mcp
 }
 ```
 
-```json [Cursor]
+```json [Grok Build]
 {
   "mcpServers": {
     "soaring-symbols": {
@@ -60,7 +60,7 @@ codex mcp add soaring-symbols --url https://soaringsymbols.org/mcp
 | Claude Code | Run the command in a terminal. |
 | Codex | Run the command, or add `[mcp_servers.soaring-symbols]` with `url = "https://soaringsymbols.org/mcp"` to `~/.codex/config.toml`. |
 | VS Code | `.vscode/mcp.json` in your project. |
-| Cursor | `.cursor/mcp.json` in your project. |
+| Grok Build (formerly Cursor) | `.cursor/mcp.json` in your project. |
 | Antigravity | `mcp_config.json`, from the agent panel's MCP servers: Manage MCP Servers, then View raw config. |
 
 ## Tools

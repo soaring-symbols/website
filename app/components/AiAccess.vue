@@ -1,6 +1,6 @@
 <template>
   <!-- A bar under the ecosystem panel for AI coding tools: llms.txt, and the
-       MCP server, API and CDN in one block to paste into Cursor, Claude Code
+       MCP server, API and CDN in one block to paste into Grok Build, Claude Code
        or Lovable, so they can use the marks without opening each page -->
   <div
     class="flex flex-col gap-4 rounded-lg bg-surface p-4 ring ring-default sm:flex-row sm:items-center sm:justify-between sm:p-5"
@@ -10,8 +10,8 @@
       <div>
         <h3 class="font-bold text-highlighted">For AI tools</h3>
         <p class="mt-1 text-sm text-muted text-pretty">
-          Give Cursor, Claude Code or Lovable the MCP server, the API and the
-          CDN in one paste, or point them at llms.txt.
+          Give Grok Build, Claude Code or Lovable the MCP server, the API and
+          the CDN in one paste, or point them at llms.txt.
         </p>
       </div>
     </div>
