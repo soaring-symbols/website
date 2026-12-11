@@ -206,7 +206,8 @@ function toAuthor(author) {
       : {
           icon: author.icon,
           style: author.color && { color: author.color },
-          ui: { icon: author.color ? 'text-current' : undefined },
+          // Larger than the avatar's default half, to weigh like a photo
+          ui: { icon: author.color ? 'size-5 text-current' : 'size-5' },
         },
     to: author.to,
     target: author.to ? '_blank' : undefined,

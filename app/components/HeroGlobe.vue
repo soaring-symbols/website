@@ -12,7 +12,6 @@
 </template>
 
 <script setup>
-import { AIRPORTS } from '~/data/airports'
 import { COUNTRY_DOTS } from '~/data/country-dots'
 import { HUBS } from '~/data/hubs'
 import { LAND_DOTS, LAND_STEP } from '~/data/land-dots'
@@ -702,7 +701,10 @@ onMounted(() => {
     lon,
     v: toVector(lat, lon),
   })
-  airports = AIRPORTS.map(place)
+  // Every hub in the catalog, which the home page's planes fly between
+  airports = Object.entries(HUBS).map(([code, { lat, lon }]) =>
+    place([code, lat, lon]),
+  )
   globeHubs = props.hubs
     .filter((code) => HUBS[code])
     .map((code) => place([code, HUBS[code].lat, HUBS[code].lon]))

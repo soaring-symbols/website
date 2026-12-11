@@ -1,13 +1,13 @@
 import type { EcosystemEntry } from '~/data/ecosystem'
 
 // Projects outside this one, open source or not, that show airlines with
-// its marks and credit it where people can see it, listed on the Used by
-// page by name, the featured ones first; one that stopped using them is
-// dropped. Unlike the ecosystem's community entries, they are not ways to use
-// the marks but things made with them: each gets the same card, with its
-// site if it has one, its source if open, and no slideover. A project is
-// listed once its README, notices or credits page names Soaring Symbols and
-// it is still being worked on.
+// its marks, listed on the Used by page by name, the featured ones first; one
+// that stopped using them is dropped. Unlike the ecosystem's community
+// entries, they are not ways to use the marks but things made with them: each
+// gets the same card, with its site if it has one, its source if open, and no
+// slideover. A project is listed once its README, notices or credits page
+// names Soaring Symbols, or its author shows it in GitHub Discussions, and it
+// is still being worked on.
 export type ShowcaseEntry = Pick<
   EcosystemEntry,
   'id' | 'name' | 'author' | 'icon' | 'description' | 'link' | 'source'
@@ -90,6 +90,15 @@ export const showcase: ShowcaseEntry[] = [
       'An open-source, local-first flight logbook and passport, bundling the airline icons from the soaring-symbols package.',
     link: { label: 'Demo', to: 'https://fly.keepraw.com' },
     source: 'https://github.com/keepraw/Keepraw-Fly',
+  },
+  {
+    id: 'myblackbox',
+    name: 'MyBlackBox',
+    author: { name: 'mrmagic2020', to: 'https://github.com/mrmagic2020' },
+    icon: 'solar:smartphone-linear',
+    description:
+      'An offline iPhone flight log that stamps each phase of flight from the Lock Screen, bundling Soaring Symbols’ marks for its airlines and alliances.',
+    link: { label: 'Website', to: 'https://myblackbox.magicworks.app' },
   },
   {
     id: 'over-head',
