@@ -31,7 +31,7 @@ const READ_ONLY = {
 // The answer as JSON text, for every client, and as structured content,
 // for clients that read it without parsing the text
 const json = (value: Record<string, unknown>): CallToolResult => ({
-  content: [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+  content: [{ type: 'text', text: JSON.stringify(value) }],
   structuredContent: value,
 })
 
@@ -461,10 +461,9 @@ export function createMcpServer(origin: string) {
       if (!(MARK_TYPES[source] as readonly string[]).includes(type)) {
         return failure(`Alliances have no ${type}; try icon or logo.`)
       }
-      if (
-        input.since !== undefined &&
-        !entry.history?.some((era) => era.since === input.since)
-      ) {
+      const era =
+        input.since === undefined ? undefined : markEra(entry, input.since)
+      if (input.since !== undefined && !era) {
         const years = entry.history?.map((era) => era.since) ?? []
 
         return failure(
@@ -530,12 +529,9 @@ export function createMcpServer(origin: string) {
       })
       // The credit a CC BY source file asks for: an older mark's from its
       // history, else the current marks'
-      const credit =
-        input.since === undefined
-          ? entry.attribution
-          : entry.history?.find((era) => era.since === input.since)?.attribution
+      const credit = era ? era.attribution : entry.attribution
       const about = [
-        `${entry.name} ${file}${input.tail !== undefined ? ` (${input.tail})` : input.since === undefined ? '' : ` (${input.since})`}: ${url}`,
+        `${entry.name} ${file}${set}: ${url}`,
         ...(credit ?? []).map(
           (item) => `Credit, to keep with the mark: ${creditLine(item)}`,
         ),

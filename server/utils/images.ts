@@ -72,6 +72,10 @@ export function parseHexColor(value: unknown): string | undefined {
   return undefined
 }
 
+// The older marks an entry introduced that year, from its history
+export const markEra = (entry: Airline | Alliance, since: number) =>
+  entry.history?.find((era) => era.since === since)
+
 // The SVG as the package ships it, from the copy of the airlines' or the
 // alliances' marks bundled into the Worker; with since, the older mark
 // introduced that year (history/<since>/), with tail, the slug of one of
@@ -90,7 +94,7 @@ export async function readMarkSvg(
         : undefined
       : since === undefined
         ? entry.assets
-        : entry.history?.find((era) => era.since === since)?.assets
+        : markEra(entry, since)?.assets
   const asset = (assets as Airline['assets'] | undefined)?.[type]
   const variant = mono ? 'mono' : dark ? 'dark' : 'color'
   if (!asset?.[variant]) return undefined

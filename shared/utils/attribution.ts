@@ -21,10 +21,7 @@ export function sourceLabel(url: string) {
 // One line of credit, as a CC BY license asks: what the mark was made from,
 // by whom, under which license, and what was changed
 export function creditLine(item: Attribution) {
-  return [
-    `Made from ${sourceLabel(item.source)} (${item.source}) by ${item.author}, ${item.license} (${licenseUrl(item.license)})`,
-    item.changes && `changes: ${item.changes}`,
-  ]
-    .filter(Boolean)
-    .join('; ')
+  const changes = item.changes ? `; changes: ${item.changes}` : ''
+
+  return `Made from ${sourceLabel(item.source)} (${item.source}) by ${item.author}, ${item.license} (${licenseUrl(item.license)})${changes}`
 }
