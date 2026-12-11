@@ -28,8 +28,11 @@ const READ_ONLY = {
   openWorldHint: false,
 } as const
 
-const json = (value: unknown): CallToolResult => ({
+// The answer as JSON text, for every client, and as structured content,
+// for clients that read it without parsing the text
+const json = (value: Record<string, unknown>): CallToolResult => ({
   content: [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+  structuredContent: value,
 })
 
 const failure = (message: string): CallToolResult => ({
@@ -129,6 +132,7 @@ export function createMcpServer(origin: string) {
         'Find an airline with search_airlines, read it with get_airline, and fetch a mark with get_mark (SVG source to put in code, or a PNG to look at). Alliances: list_alliances and get_alliance.',
         'An airline’s older marks are in its history (get_mark with since), and other tail designs it flies at the same time in its tails (get_mark with tail). For rules on using a mark, point to the airline’s own brand guidelines when its branding has a guidelines link.',
         'Marks are trademarks of their airlines: they are for identifying the airline, never to imply endorsement.',
+        'A few marks were made from files under a Creative Commons Attribution license: get_mark then adds the credit, which has to go wherever the mark is used.',
         `Data from soaring-symbols ${packageVersion}.`,
       ].join(' '),
     },
@@ -384,6 +388,7 @@ export function createMcpServer(origin: string) {
         'variant: color (the full-color mark), mono (one color: tint it with color, else it paints with currentColor in SVG and black in PNG) or dark (for dark backgrounds).',
         'since: a year from the entry’s history, for an older mark.',
         'tail: the slug of one of the airline’s other tails (its tails), with type tail.',
+        'A mark made from a Creative Commons Attribution file comes with its credit.',
         'Check get_airline or get_alliance first for which types and variants exist.',
       ].join(' '),
       inputSchema: {
@@ -523,7 +528,18 @@ export function createMcpServer(origin: string) {
         size: input.size,
         crop: input.crop,
       })
-      const about = `${entry.name} ${file}${input.tail !== undefined ? ` (${input.tail})` : input.since === undefined ? '' : ` (${input.since})`}: ${url}`
+      // The credit a CC BY source file asks for: an older mark's from its
+      // history, else the current marks'
+      const credit =
+        input.since === undefined
+          ? entry.attribution
+          : entry.history?.find((era) => era.since === input.since)?.attribution
+      const about = [
+        `${entry.name} ${file}${input.tail !== undefined ? ` (${input.tail})` : input.since === undefined ? '' : ` (${input.since})`}: ${url}`,
+        ...(credit ?? []).map(
+          (item) => `Credit, to keep with the mark: ${creditLine(item)}`,
+        ),
+      ].join('\n')
 
       if (input.format === 'png') {
         const png = await renderPng(

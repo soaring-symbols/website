@@ -65,6 +65,8 @@ codex mcp add soaring-symbols --url https://soaringsymbols.org/mcp
 
 ## Tools
 
+Every tool only reads. The ones that answer with data return it as JSON text and as structured content, for clients that read it without parsing the text.
+
 ### search_airlines
 
 Finds airlines by name, another name they go by, a former name, IATA or ICAO code or callsign, best matches first, and returns a short summary of each. An airline holding the code comes before one that held it before, and for a code two airlines share, the one IATA gave it first. Call `get_airline` for the full entry.
@@ -93,7 +95,7 @@ One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) return
 
 ### get_mark
 
-One logo, icon or tail of an airline or an alliance, as SVG source to put in code or a design, or as a PNG the assistant can look at.
+One logo, icon or tail of an airline or an alliance, as SVG source to put in code or a design, or as a PNG the assistant can look at, with a link to the same file. A mark made from a file under a Creative Commons Attribution license comes with the credit that license asks for, to keep wherever the mark is used.
 
 | Parameter | What it does |
 | :--- | :--- |

@@ -5,6 +5,7 @@ Alliances list the airlines that left them, and searches go further.
 - `get_alliance` and `list_alliances` include an alliance's former members, so a defunct one is no longer empty.
 - `search_airlines` filters by business model, flag carrier and parent group, and lists an airline holding a code before one that held it.
 - `get_airline` adds its hubs' coordinates and the airlines it owns.
+- `get_mark` adds the credit a mark made from a Creative Commons file needs, and data comes as structured content too.
 
 ## 2026-11-27
 
