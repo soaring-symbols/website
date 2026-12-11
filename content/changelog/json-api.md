@@ -1,3 +1,7 @@
+## 2026-12-09
+
+`?business_model=low-cost` lists only the airlines of one business model, and each airline has its `business_model`.
+
 ## 2026-11-18
 
 `?cargo=true` or `?cargo=false` lists only cargo or passenger airlines.

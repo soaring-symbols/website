@@ -452,11 +452,11 @@ export const ecosystem: EcosystemEntry[] = [
     details: [
       {
         term: 'search_airlines',
-        text: 'Find airlines by name, code or callsign, and filter by country, alliance, hub, cargo or defunct.',
+        text: 'Find airlines by name, code or callsign, and filter by country, alliance, flag carrier, parent group, hub, cargo, business model or defunct.',
       },
       {
         term: 'get_airline',
-        text: 'One airline’s full entry, as the JSON API returns it.',
+        text: 'One airline’s full entry, as the JSON API returns it, with where its hubs are and the airlines it owns.',
       },
       {
         term: 'get_mark',
@@ -464,7 +464,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
       {
         term: 'list_alliances, get_alliance',
-        text: 'The alliances, each with its marks and member airlines.',
+        text: 'The alliances, each with its marks, member airlines and the airlines that left it.',
       },
     ],
     examples: [

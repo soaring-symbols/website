@@ -67,13 +67,16 @@ codex mcp add soaring-symbols --url https://soaringsymbols.org/mcp
 
 ### search_airlines
 
-Finds airlines by name, another name they go by, a former name, IATA or ICAO code or callsign, best matches first, and returns a short summary of each. Call `get_airline` for the full entry.
+Finds airlines by name, another name they go by, a former name, IATA or ICAO code or callsign, best matches first, and returns a short summary of each. An airline holding the code comes before one that held it before, and for a code two airlines share, the one IATA gave it first. Call `get_airline` for the full entry.
 
 | Parameter | What it does |
 | :--- | :--- |
 | `query` | Text to match: a code (`VN`, `HVN`), a name or part of one (`vietnam`), another name (`SWISS`) or a former name. |
 | `country` | ISO 3166-1 alpha-2 code, such as `VN`. |
 | `alliance` | An alliance's name or slug, such as `SkyTeam` or `star-alliance`. |
+| `former_alliance_members` | With `alliance`, `true` to include the airlines that left it, and every member of a defunct alliance. |
+| `flag_carrier` | `true` for flag carriers only, `false` for the others. |
+| `parent` | A group or parent airline by code, slug or name, for the airlines it owns or that fly its brand, such as `airasia`. |
 | `hub` | IATA code of a hub airport, such as `SGN`. |
 | `cargo` | `true` for cargo airlines only, `false` for the others. |
 | `business_model` | `full-service`, `hybrid`, `low-cost`, `ultra-low-cost`, `leisure` or `charter`. Airlines without one yet never match. |
@@ -82,7 +85,7 @@ Finds airlines by name, another name they go by, a former name, IATA or ICAO cod
 
 ### get_airline
 
-One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) returns it: codes, callsign, country, hubs, alliance, business model, brand color, which marks exist, its older marks, its other tails, and links to its page and every SVG.
+One airline's full entry, as [`/api/airlines/<code>`](/docs/api#airlines) returns it: codes, callsign, country, hubs, alliance, business model, brand color, which marks exist, its older marks, its other tails, and links to its page and every SVG, plus the latitude and longitude of its hubs (`hub_locations`) and the airlines it owns or that fly its brand (`subsidiaries`).
 
 | Parameter | What it does |
 | :--- | :--- |
@@ -107,7 +110,7 @@ One logo, icon or tail of an airline or an alliance, as SVG source to put in cod
 
 ### list_alliances and get_alliance
 
-`list_alliances` lists every alliance with how many of the catalog's airlines belong to it and which marks it has. `get_alliance` takes an `alliance` by name or slug and returns its website, founding year, brand color, marks with links and member airlines.
+`list_alliances` lists every alliance with how many of the catalog's airlines belong to it, how many left it, and which marks it has. `get_alliance` takes an `alliance` by name or slug and returns its website, founding year, brand color, marks with links, its member airlines (`members`) and the ones that left it, with the years they flew in it (`former_members`), which for a defunct alliance are all of them.
 
 ## Try it
 

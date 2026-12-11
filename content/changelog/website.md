@@ -1,6 +1,9 @@
 ## 2026-12-09
 
-Searching by an IATA or ICAO code lists the airline that holds it first, as `AI` does Air India.
+Airlines show how they sell their flights, and a code search finds its holder first.
+
+- Each airline's page shows its business model, from full-service to charter, and the airline list filters by it
+- Searching by an IATA or ICAO code lists the airline that holds it first, as `AI` does Air India
 
 ## 2026-12-08
 

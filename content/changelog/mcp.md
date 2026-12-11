@@ -1,3 +1,11 @@
+## 2026-12-11
+
+Alliances list the airlines that left them, and searches go further.
+
+- `get_alliance` and `list_alliances` include an alliance's former members, so a defunct one is no longer empty.
+- `search_airlines` filters by business model, flag carrier and parent group, and lists an airline holding a code before one that held it.
+- `get_airline` adds its hubs' coordinates and the airlines it owns.
+
 ## 2026-11-27
 
 AI assistants such as Claude, Cursor and VS Code search airlines and fetch their marks.

@@ -1,5 +1,6 @@
 import type { Airline, Alliance, AssetType } from 'soaring-symbols'
 import {
+  findAirlines,
   getAirline,
   getAlliance,
   listAirlines,
@@ -8,12 +9,17 @@ import {
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { z } from 'zod'
+import airports from '#airports-data'
 
 // The MCP server behind /mcp: the same data and marks as the JSON and image
 // API, as tools an AI assistant can call. Every tool only reads, and the
 // answers change only with a package release.
 
 const SEARCH_LIMIT = { default: 20, max: 100 }
+
+// Latitude and longitude of every hub in the catalog, by IATA code, from the
+// package's dist/airports.json
+const HUBS = airports as Record<string, { lat: number; lon: number }>
 
 const READ_ONLY = {
   readOnlyHint: true,
@@ -43,6 +49,8 @@ function summarize(airline: Airline, origin: string) {
     icao: airline.icao,
     country: airline.country,
     ...(airline.alliance && { alliance: airline.alliance }),
+    ...(airline.flag_carrier && { flag_carrier: true }),
+    ...(airline.parent && { parent: airline.parent }),
     ...(airline.cargo && { cargo: true }),
     ...(airline.business_model && { business_model: airline.business_model }),
     ...(airline.defunct && { defunct: true, ceased: airline.ceased }),
@@ -51,15 +59,15 @@ function summarize(airline: Airline, origin: string) {
   }
 }
 
-// How well an airline matches free text: 3 for one of its codes, 2 for a
-// name it goes or went by, 1 for part of one; 0 for no match
-function matchScore(airline: Airline, query: string) {
-  const codes = [
-    airline.iata,
-    airline.icao,
-    ...(airline.former ?? []).flatMap(({ iata, icao }) => [iata, icao]),
-  ]
-  if (codes.some((code) => code && lower(code) === query)) return 3
+// How well an airline matches free text: 4 for a code it holds, 3 for a
+// name it goes or went by, 2 for a code it held before, 1 for part of a
+// name; 0 for no match. holders: the package's findAirlines for the text,
+// current holders first
+function matchScore(airline: Airline, query: string, holders: Airline[]) {
+  const holds = holders.includes(airline)
+  if (holds && [airline.iata, airline.icao].some((c) => lower(c) === query)) {
+    return 4
+  }
   const names = [
     airline.name,
     airline.slug,
@@ -67,16 +75,39 @@ function matchScore(airline: Airline, query: string) {
     ...(airline.aliases ?? []).map(({ name }) => name),
     ...(airline.former ?? []).map(({ name }) => name),
   ].flatMap((name) => (name ? [lower(name)] : []))
-  if (names.includes(query)) return 2
+  if (names.includes(query)) return 3
+  if (holds) return 2
   if (names.some((name) => name.includes(query))) return 1
 
   return 0
 }
 
+// Whether an airline left the alliance, from its alliance_history
+const leftAlliance = (airline: Airline, name: string) =>
+  airline.alliance !== name &&
+  !!airline.alliance_history?.some((stay) => stay.alliance === name)
+
+// An alliance's airlines in the catalog: the ones in it now, and those
+// that left it (every member of a disbanded one), with when they flew in it
 function membersOf(alliance: Alliance, origin: string) {
-  return listAirlines()
-    .filter((airline) => airline.alliance === alliance.name)
-    .map((airline) => summarize(airline, origin))
+  const airlines = listAirlines()
+
+  return {
+    members: airlines
+      .filter((airline) => airline.alliance === alliance.name)
+      .map((airline) => summarize(airline, origin)),
+    former_members: airlines
+      .filter((airline) => leftAlliance(airline, alliance.name))
+      .flatMap((airline) =>
+        airline
+          .alliance_history!.filter((stay) => stay.alliance === alliance.name)
+          .map(({ since, until }) => ({
+            ...summarize(airline, origin),
+            ...(since !== undefined && { since }),
+            until,
+          })),
+      ),
+  }
 }
 
 // Uint8Array → base64 in pieces, since a Worker has no Buffer by default
@@ -96,6 +127,7 @@ export function createMcpServer(origin: string) {
       instructions: [
         'Soaring Symbols is a curated collection of airline and alliance logos, icons and tail designs as SVG, with each airline’s codes, country, hubs, alliance and brand color.',
         'Find an airline with search_airlines, read it with get_airline, and fetch a mark with get_mark (SVG source to put in code, or a PNG to look at). Alliances: list_alliances and get_alliance.',
+        'An airline’s older marks are in its history (get_mark with since), and other tail designs it flies at the same time in its tails (get_mark with tail). For rules on using a mark, point to the airline’s own brand guidelines when its branding has a guidelines link.',
         'Marks are trademarks of their airlines: they are for identifying the airline, never to imply endorsement.',
         `Data from soaring-symbols ${packageVersion}.`,
       ].join(' '),
@@ -107,7 +139,7 @@ export function createMcpServer(origin: string) {
     {
       title: 'Search airlines',
       description:
-        'Find airlines by name, alias, former name, IATA or ICAO code or callsign, and filter by country, alliance, hub, cargo, business model or defunct. Returns a short summary of each (best matches first when query is given); call get_airline for the full entry.',
+        'Find airlines by name, alias, former name, IATA or ICAO code or callsign, and filter by country, alliance (now or before), flag carrier, parent group, hub, cargo, business model or defunct. Returns a short summary of each (best matches first when query is given); call get_airline for the full entry.',
       inputSchema: {
         query: z
           .string()
@@ -124,6 +156,24 @@ export function createMcpServer(origin: string) {
           .string()
           .optional()
           .describe('Alliance name or slug, e.g. SkyTeam or star-alliance'),
+        former_alliance_members: z
+          .boolean()
+          .optional()
+          .describe(
+            'With alliance: true to include the airlines that left it (every member of a defunct alliance)',
+          ),
+        flag_carrier: z
+          .boolean()
+          .optional()
+          .describe(
+            'true for flag carriers (national airlines) only, false for the others',
+          ),
+        parent: z
+          .string()
+          .optional()
+          .describe(
+            'Code, slug or name of a group or parent airline, for the airlines it owns or that fly its brand, e.g. lufthansa',
+          ),
         hub: z
           .string()
           .length(3)
@@ -161,6 +211,9 @@ export function createMcpServer(origin: string) {
       query,
       country,
       alliance,
+      former_alliance_members,
+      flag_carrier,
+      parent,
       hub,
       cargo,
       business_model,
@@ -176,12 +229,28 @@ export function createMcpServer(origin: string) {
           )
         }
       }
+      let parentSlug: string | undefined
+      if (parent) {
+        parentSlug = getAirline(parent)?.slug
+        if (!parentSlug) {
+          return failure(
+            `No airline matches "${parent}". Try search_airlines to find it.`,
+          )
+        }
+      }
       const text = query ? lower(query) : ''
+      const holders = text ? findAirlines(text, { former: true }) : []
+      const inAlliance = (airline: Airline) =>
+        airline.alliance === allianceName ||
+        (!!former_alliance_members && leftAlliance(airline, allianceName!))
       const matches = listAirlines()
         .filter(
           (airline) =>
             (!country || lower(airline.country) === lower(country)) &&
-            (!allianceName || airline.alliance === allianceName) &&
+            (!allianceName || inAlliance(airline)) &&
+            (flag_carrier === undefined ||
+              !!airline.flag_carrier === flag_carrier) &&
+            (!parentSlug || airline.parent === parentSlug) &&
             (!hub ||
               airline.hubs?.some((code) => lower(code) === lower(hub))) &&
             (cargo === undefined || !!airline.cargo === cargo) &&
@@ -190,11 +259,19 @@ export function createMcpServer(origin: string) {
         )
         .map((airline) => ({
           airline,
-          score: text ? matchScore(airline, text) : 1,
+          score: text ? matchScore(airline, text, holders) : 1,
         }))
         .filter(({ score }) => score > 0)
-        // Stable, so equal scores stay in the catalog's order, by name
-        .sort((a, b) => b.score - a.score)
+        // Holders of the code in the package's order (SL: Thai Lion Air
+        // before SAS Connect), else stable, so equal scores stay in the
+        // catalog's order, by name
+        .sort(
+          (a, b) =>
+            b.score - a.score ||
+            (a.score % 2 === 0
+              ? holders.indexOf(a.airline) - holders.indexOf(b.airline)
+              : 0),
+        )
       const shown = matches.slice(0, limit ?? SEARCH_LIMIT.default)
 
       return json({
@@ -210,7 +287,7 @@ export function createMcpServer(origin: string) {
     {
       title: 'Get an airline',
       description:
-        'The full catalog entry of one airline, found by IATA code, ICAO code, slug or name (current, alias or former): codes, callsign, country, website, hubs, alliance, business model, founding year, parent, brand color, which marks exist (assets, with their colors and whether mono and dark versions exist), older marks (history), other tail designs it flies (tails, if any), plus links to its page and every SVG.',
+        'The full catalog entry of one airline, found by IATA code, ICAO code, slug or name (current, alias or former): codes, callsign, country, website, hubs, alliance, business model, founding year, parent, brand color, which marks exist (assets, with their colors and whether mono and dark versions exist), older marks (history), other tail designs it flies (tails, if any), the latitude and longitude of its hubs (hub_locations), the airlines it owns or that fly its brand (subsidiaries), plus links to its page and every SVG.',
       inputSchema: {
         airline: z
           .string()
@@ -226,7 +303,20 @@ export function createMcpServer(origin: string) {
         )
       }
 
-      return json(toApiAirline(airline, origin))
+      const subsidiaries = listAirlines()
+        .filter((other) => other.parent === airline.slug)
+        .map((other) => summarize(other, origin))
+      const hubLocations = Object.fromEntries(
+        (airline.hubs ?? []).flatMap((code) =>
+          HUBS[code] ? [[code, HUBS[code]]] : [],
+        ),
+      )
+
+      return json({
+        ...toApiAirline(airline, origin),
+        ...(airline.hubs?.length && { hub_locations: hubLocations }),
+        ...(subsidiaries.length && { subsidiaries }),
+      })
     },
   )
 
@@ -235,20 +325,27 @@ export function createMcpServer(origin: string) {
     {
       title: 'List alliances',
       description:
-        'Every airline alliance in the catalog (Star Alliance, SkyTeam, oneworld, Vanilla Alliance, cargo alliances, defunct ones), with how many of the catalog’s airlines belong to each and which marks it has.',
+        'Every airline alliance in the catalog (Star Alliance, SkyTeam, oneworld, Vanilla Alliance, cargo alliances, defunct ones), with how many of the catalog’s airlines belong to each now and how many left it (all of a defunct one’s), and which marks it has.',
       inputSchema: {},
       annotations: { ...READ_ONLY, title: 'List alliances' },
     },
     () =>
       json({
         version: packageVersion,
-        alliances: listAlliances().map((alliance) => ({
-          name: alliance.name,
-          slug: alliance.slug,
-          ...(alliance.defunct && { defunct: true, ceased: alliance.ceased }),
-          members: membersOf(alliance, origin).length,
-          marks: Object.keys(alliance.assets),
-        })),
+        alliances: listAlliances().map((alliance) => {
+          const { members, former_members } = membersOf(alliance, origin)
+
+          return {
+            name: alliance.name,
+            slug: alliance.slug,
+            ...(alliance.defunct && { defunct: true, ceased: alliance.ceased }),
+            members: members.length,
+            ...(former_members.length && {
+              former_members: former_members.length,
+            }),
+            marks: Object.keys(alliance.assets),
+          }
+        }),
       }),
   )
 
@@ -257,7 +354,7 @@ export function createMcpServer(origin: string) {
     {
       title: 'Get an alliance',
       description:
-        'One alliance by name or slug: its website, founding year, brand color, marks with links, and its member airlines in the catalog.',
+        'One alliance by name or slug: its website, founding year, brand color, marks with links, its member airlines in the catalog (members), and the airlines that left it, with the years they flew in it (former_members; every member of a defunct alliance).',
       inputSchema: {
         alliance: z.string().describe('Name or slug, e.g. SkyTeam or oneworld'),
       },
@@ -273,7 +370,7 @@ export function createMcpServer(origin: string) {
 
       return json({
         ...toApiAlliance(alliance, origin),
-        members: membersOf(alliance, origin),
+        ...membersOf(alliance, origin),
       })
     },
   )
