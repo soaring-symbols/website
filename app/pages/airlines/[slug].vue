@@ -5,12 +5,15 @@
     <AirlineHero :airline="airline" />
 
     <!-- Every SVG the airline ships, with where to get it -->
-    <UPageSection
-      title="Files"
-      :description="filesDescription"
-      class="mt-16"
-      :ui="filesUi"
-    >
+    <UPageSection title="Files" class="mt-16" :ui="filesUi">
+      <!-- A lead on getting the files, then a point for each kind of file
+           that needs a word -->
+      <template #description>
+        <p>{{ filesLead }}</p>
+        <ul class="mt-2 list-disc space-y-1 ps-5">
+          <li v-for="note in filesNotes" :key="note">{{ note }}</li>
+        </ul>
+      </template>
       <template #links>
         <DownloadAllButton :entry="airline" />
       </template>
@@ -147,12 +150,19 @@ if (!airline) {
 }
 
 const marksSince = currentMarksSince(airline)
-const filesDescription = [
+const filesLead = [
   marksSince && `${airline.name} has used these marks since ${marksSince}.`,
-  'Download a file as SVG or PNG, copy its code, or link it straight from the npm package through jsDelivr. Monochrome files use currentColor, so they take the color of the text around them; pick a color to get them in another.',
+  'Download a file as SVG or PNG, copy its code, or link it straight from the npm package through jsDelivr.',
 ]
   .filter(Boolean)
   .join(' ')
+const filesNotes = [
+  'Monochrome files use currentColor, so they take the color of the text around them; pick a color to get them in another.',
+  'Files for dark backgrounds show the mark as the airline does on dark: in its own colors, or in white.',
+  // Tails are drawn over photos on one fin outline, not measured
+  airline.assets.tail?.color &&
+    'Tails reproduce the livery rather than measure it: where a mark sits on the fin and how big it is may differ a little from the aircraft.',
+].filter(Boolean)
 
 // Sections here sit closer together, under smaller titles, than on the home page
 const sectionUi = {
