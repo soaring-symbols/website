@@ -35,6 +35,10 @@ export type DocsSource = NonNullable<DocsPage['source']>
 
 export const REPO = 'https://github.com/soaring-symbols/soaring-symbols'
 export const REPO_BLOB = `${REPO}/blob/main`
+// The repository's files on jsDelivr, for images: GitHub serves an SVG's
+// blob as a page and its raw file as text
+export const REPO_CDN =
+  'https://cdn.jsdelivr.net/gh/soaring-symbols/soaring-symbols@main'
 
 function frameworkPage(
   id: 'react' | 'vue' | 'svelte',
@@ -76,6 +80,18 @@ export const docsGroups: DocsGroup[] = [
           title: 'Contributing',
           description:
             'How to add or update an airline or alliance: file names, SVG specifications, the catalog data and pull requests.',
+        },
+      },
+      {
+        path: '/docs/tails',
+        label: 'Drawing a tail',
+        icon: 'solar:ruler-pen-linear',
+        source: {
+          file: 'TAILS.md',
+          repoDir: 'docs',
+          title: 'Drawing a Tail',
+          description:
+            'How to draw an airline’s tail by hand on the shared fin: its sources, the guides for placing a mark, and the steps in Figma and Inkscape.',
         },
       },
     ],
@@ -168,6 +184,12 @@ export function repoPath(source: DocsSource) {
   return [source.repoDir, source.file].filter(Boolean).join('/')
 }
 
+// The file's path under the folder Nuxt Content reads it from: a package's
+// own, or the repository's for a file no package ships
+export function sourceFile(source: DocsSource) {
+  return source.package ? source.file : repoPath(source)
+}
+
 // A relative link in a package's file, as GitHub would resolve it: to
 // another docs page when the file has one, else to the file on GitHub
 export function packageDocsLink(href: string, repoDir: string): string {
@@ -185,6 +207,19 @@ export function packageDocsLink(href: string, repoDir: string): string {
   return page
     ? `${page.path}${headingHash(url.hash)}`
     : `${REPO_BLOB}/${target}${url.hash}`
+}
+
+// A relative image in a package's file, from the repository on jsDelivr,
+// or from another base such as the checkout's in dev
+export function packageDocsImage(
+  src: string,
+  repoDir: string,
+  base = REPO_CDN,
+): string {
+  if (/^([a-z]+:|\/)/i.test(src)) return src
+  const url = new URL(src, `https://repo/${repoDir ? `${repoDir}/` : ''}`)
+
+  return `${base}${url.pathname}`
 }
 
 // Nuxt Content's anchor for a GitHub one: a leading digit gets an
