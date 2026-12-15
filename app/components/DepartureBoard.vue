@@ -149,7 +149,7 @@ onMounted(() => {
     0 24px 48px -24px rgb(15 23 42 / 0.45);
 }
 
-:global(.dark) .board {
+:global(.dark .board) {
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.08),
     0 24px 48px -24px rgb(0 0 0 / 0.6);
