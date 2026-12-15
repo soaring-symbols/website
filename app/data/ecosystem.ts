@@ -696,14 +696,13 @@ export const ecosystem: EcosystemEntry[] = [
     group: 'design',
     description:
       'Click a mark to insert it as vector layers in the middle of your canvas or into the selected artboard, with monochrome marks in any color.',
-    // Submitted to the Sketch plugin directory in
-    // sketchplugins/plugin-directory#1473. The directory only lists it:
-    // it is installed from its GitHub release either way, which also serves
-    // the updates Sketch offers, so once listed only the status goes
-    status: 'In review',
+    // Listed in the Sketch plugin directory since
+    // sketchplugins/plugin-directory#1473, which only lists it: it is
+    // installed from its GitHub release either way, which also serves the
+    // updates Sketch offers
     install: {
       intro:
-        'Install it from its GitHub release while the Sketch plugin directory reviews it. It needs Sketch 97 or newer, and Sketch offers its updates from then on.',
+        'The Sketch plugin directory lists it; install it from its GitHub release. It needs Sketch 97 or newer, and Sketch offers its updates from then on.',
       steps: [
         {
           text: 'Download the plugin from its latest GitHub release.',
