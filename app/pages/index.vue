@@ -112,6 +112,53 @@
       />
     </UPageSection>
 
+    <!-- The tails, standing in a row like aircraft at their stands: every
+         tail is drawn on one fin, so their roots line up on their own -->
+    <UPageSection>
+      <template #header>
+        <UPageHeader
+          :as="{ title: 'h2' }"
+          :title="`${withTails.length} tails, one fin`"
+          description="Tails are drawn by hand on one shared fin, from the livery each airline flies, so they line up like aircraft at the gate. More join with each release."
+          :links="[
+            {
+              to: '/docs/tails',
+              label: 'Draw a tail',
+              trailingIcon: 'solar:arrow-right-linear',
+              size: 'lg',
+              variant: 'outline',
+              color: 'neutral',
+              ui: { label: 'block' },
+            },
+          ]"
+          :ui="{ title: 'text-3xl sm:text-3xl', description: 'text-base' }"
+        />
+      </template>
+
+      <div class="apron rounded-lg">
+        <ul class="tail-row">
+          <li v-for="airline in withTails" :key="airline.slug">
+            <UTooltip :text="airline.name" :delay-duration="0">
+              <NuxtLink
+                :to="`/airlines/${airline.slug}`"
+                class="group flex flex-col items-center focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <span class="stand">
+                  <ThemedMark
+                    :airline="airline"
+                    type="tail"
+                    :alt="airline.name"
+                    class="w-full transition-transform group-hover:-translate-y-1"
+                  />
+                </span>
+                <span class="stand-code">{{ airline.iata }}</span>
+              </NuxtLink>
+            </UTooltip>
+          </li>
+        </ul>
+      </div>
+    </UPageSection>
+
     <!-- For developers -->
     <UPageSection
       id="use"
@@ -313,6 +360,9 @@ defineOgImage('Site')
 // using its parent's logo) would only repeat that icon
 const withIcons = airlines.filter((a) => !a.marks && hasAsset(a, 'icon'))
 
+// One stand per drawn tail, for the same reason
+const withTails = airlines.filter((a) => !a.marks && hasAsset(a, 'tail'))
+
 // The first row of the departure board, set here so the pass renders
 // the same on the server and in the browser
 const selectedSlug = ref('vietnam-airlines')
@@ -408,6 +458,64 @@ const steps = [
   .icon-wall > li:nth-child(n + 31) {
     display: none;
   }
+}
+
+.apron {
+  /* Concrete grey: a white tile would hide white fins (JAL). In dark mode
+     the apron goes dark and every tail turns to its -dark file */
+  --apron: #dde2e8;
+  --apron-ink: #475569;
+  background: var(--apron);
+}
+
+:global(.dark .apron) {
+  --apron: var(--tile-dark);
+  --apron-ink: #a3a3a3;
+}
+
+/* Twelve tails to a row at most, fewer where the page is narrower, each
+   column as wide as the apron allows so no wide margin is left at its
+   sides; the rows after the first start at the left like a grid's */
+.tail-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 1.5rem 1rem 0.75rem;
+  row-gap: 0.75rem;
+}
+
+@media (width >= 40rem) {
+  .tail-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 48rem) {
+  .tail-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 64rem) {
+  .tail-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.tail-row > li {
+  padding-inline: 0.375rem;
+}
+
+.stand {
+  display: block;
+  width: 100%;
+  max-width: 5.5rem;
+}
+
+.stand-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--apron-ink);
 }
 
 .step-number {
