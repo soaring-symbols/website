@@ -1,15 +1,19 @@
 import { watch } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, extname, join, relative, resolve } from 'node:path'
 import type { Nuxt } from 'nuxt/schema'
-import { defineNuxtModule } from '@nuxt/kit'
+import { addDevServerHandler, defineNuxtModule } from '@nuxt/kit'
+import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import {
   docsPages,
   type DocsSource,
   packageDocsDir,
+  packageDocsImage,
   packageDocsLink,
   REPO_BLOB,
+  REPO_CDN,
   repoPath,
+  sourceFile,
   sourcedPages,
   sourcePrefix,
 } from '../app/data/docs'
@@ -23,6 +27,11 @@ export default defineNuxtModule({
   meta: { name: 'package-docs' },
   async setup(_options, nuxt) {
     const checkout = process.env.SOARING_SYMBOLS_PATH
+    // Images come from the checkout in dev, as they may not be on main yet
+    const imageBase =
+      checkout && nuxt.options.dev
+        ? serveCheckoutImages(resolve(nuxt.options.rootDir, checkout), nuxt)
+        : REPO_CDN
     await Promise.all(
       sourcedPages.map(({ source }) => {
         if (checkout) return copyRepoFile(source, checkout, nuxt)
@@ -36,7 +45,7 @@ export default defineNuxtModule({
 
     nuxt.hook('content:file:beforeParse', ({ file }) => {
       const page = sourcedPages.find(({ source }) =>
-        file.id.endsWith(`${sourcePrefix(source)}/${source.file}`),
+        file.id.endsWith(`${sourcePrefix(source)}/${sourceFile(source)}`),
       )
       if (!page) return
       const { source } = page
@@ -69,7 +78,7 @@ export default defineNuxtModule({
         .join('\n')
 
       let body = String(file.body).replace(/^# .*\n+/, '')
-      body = rewriteLinks(body, source.repoDir)
+      body = rewriteLinks(body, source.repoDir, imageBase)
       body = installTabs(body)
       body = alerts(body)
       file.body = `---\n${yaml}\n---\n\n${body}`
@@ -125,20 +134,55 @@ function alerts(markdown: string) {
   )
 }
 
-// Markdown links outside code blocks, [text](href) and ![alt](src)
-function rewriteLinks(markdown: string, repoDir: string) {
+// Markdown links outside code blocks, [text](href), and images, ![alt](src)
+function rewriteLinks(markdown: string, repoDir: string, imageBase: string) {
   return markdown
     .split(/(^[ \t]*```[\s\S]*?^[ \t]*```)/m)
     .map((part, i) =>
       i % 2
         ? part
         : part.replace(
-            /(\]\()([^)\s]+)(\))/g,
-            (_, open, href, close) =>
-              `${open}${packageDocsLink(href, repoDir)}${close}`,
+            /(!?)(\[[^\]]*\]\()([^)\s]+)(\))/g,
+            (_, image, open, href, close) =>
+              `${image}${open}${
+                image
+                  ? packageDocsImage(href, repoDir, imageBase)
+                  : packageDocsLink(href, repoDir)
+              }${close}`,
           ),
     )
     .join('')
+}
+
+// The images a checkout's docs show, served by the dev server under
+// CHECKOUT_IMAGES; returns that route's full URL, for rewriteLinks: Nuxt
+// Image hands a relative one to IPX, which only reads public/
+const CHECKOUT_IMAGES = '/_checkout'
+const IMAGE_TYPES: Record<string, string> = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+}
+function serveCheckoutImages(checkout: string, nuxt: Nuxt) {
+  addDevServerHandler({
+    route: CHECKOUT_IMAGES,
+    handler: defineEventHandler(async (event) => {
+      const file = resolve(
+        checkout,
+        `.${decodeURIComponent(event.path.split('?')[0])}`,
+      )
+      const type = IMAGE_TYPES[extname(file)]
+      if (!type || relative(checkout, file).startsWith('..'))
+        throw createError({ statusCode: 404 })
+      setResponseHeader(event, 'content-type', type)
+      return readFile(file).catch(() => {
+        throw createError({ statusCode: 404 })
+      })
+    }),
+  })
+
+  return `http://localhost:${nuxt.options.devServer.port}${CHECKOUT_IMAGES}`
 }
 
 // A repository file copied from the checkout, so Nuxt Content watches it
@@ -147,7 +191,7 @@ async function copyRepoFile(source: DocsSource, checkout: string, nuxt: Nuxt) {
   const { rootDir } = nuxt.options
   const file = resolve(rootDir, checkout, repoPath(source))
   const dir = packageDocsDir(source, rootDir, true)
-  const target = join(dir, source.file)
+  const target = join(dir, sourceFile(source))
   await mkdir(dirname(target), { recursive: true })
   // Fetch a package's file again once the checkout is no longer read
   await rm(join(dir, '.version'), { force: true })

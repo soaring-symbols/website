@@ -42,6 +42,7 @@ Each airline has a slug, its name in lowercase with hyphens (vietnam-airlines). 
 ## Contribute
 
 - [Contributing guide](${REPO}/blob/main/CONTRIBUTING.md): how to add or update an airline, and the rules each SVG follows
+- [Drawing a tail](${REPO}/blob/main/docs/TAILS.md): how a tail is drawn by hand on the shared fin, from the livery the airline flies
 - [Validate](${url('/validate')}): checks SVGs against those rules and fixes what it can, in the browser
 `
 }

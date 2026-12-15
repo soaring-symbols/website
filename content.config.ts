@@ -5,6 +5,7 @@ import {
   packageDocsDir,
   REPO,
   sourcedPages,
+  sourceFile,
   sourcePrefix,
 } from './app/data/docs'
 
@@ -33,7 +34,7 @@ export default defineContentConfig({
           ...(source.package || CHECKOUT
             ? { cwd: packageDocsDir(source, ROOT, !!CHECKOUT) }
             : { repository: REPO }),
-          include: source.file,
+          include: sourceFile(source),
           prefix: `/${sourcePrefix(source)}`,
         })),
       ],
