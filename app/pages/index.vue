@@ -135,7 +135,10 @@
         />
       </template>
 
-      <div class="apron rounded-lg">
+      <!-- On the same panel as the code below: light grey keeps white fins
+           (JAL) in sight, and in dark mode it turns to the departure board
+           and every tail to its -dark file -->
+      <div class="rounded-lg bg-code">
         <ul class="tail-row">
           <li v-for="airline in withTails" :key="airline.slug">
             <UTooltip :text="airline.name" :delay-duration="0">
@@ -460,21 +463,8 @@ const steps = [
   }
 }
 
-.apron {
-  /* Concrete grey: a white tile would hide white fins (JAL). In dark mode
-     the apron goes dark and every tail turns to its -dark file */
-  --apron: #dde2e8;
-  --apron-ink: #475569;
-  background: var(--apron);
-}
-
-:global(.dark .apron) {
-  --apron: var(--tile-dark);
-  --apron-ink: #a3a3a3;
-}
-
 /* Twelve tails to a row at most, fewer where the page is narrower, each
-   column as wide as the apron allows so no wide margin is left at its
+   column as wide as the panel allows so no wide margin is left at its
    sides; the rows after the first start at the left like a grid's */
 .tail-row {
   display: grid;
@@ -515,7 +505,7 @@ const steps = [
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.25rem;
-  color: var(--apron-ink);
+  color: color-mix(in srgb, var(--code-ink) 60%, transparent);
 }
 
 .step-number {
