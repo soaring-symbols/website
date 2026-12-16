@@ -139,7 +139,11 @@
            (JAL) in sight, and in dark mode it turns to the departure board
            and every tail to its -dark file -->
       <div class="rounded-lg bg-code">
-        <ul class="tail-row">
+        <!-- On phones the row stops after five rows (see .tail-row) -->
+        <ul
+          class="tail-row"
+          :class="{ 'tail-row-capped': withTails.length > TAILS_ON_PHONES }"
+        >
           <li v-for="airline in withTails" :key="airline.slug">
             <UTooltip :text="airline.name" :delay-duration="0">
               <NuxtLink
@@ -365,6 +369,8 @@ const withIcons = airlines.filter((a) => !a.marks && hasAsset(a, 'icon'))
 
 // One stand per drawn tail, for the same reason
 const withTails = airlines.filter((a) => !a.marks && hasAsset(a, 'tail'))
+// Five rows of four on phones; .tail-row's nth-child below matches it
+const TAILS_ON_PHONES = 20
 
 // The first row of the departure board, set here so the pass renders
 // the same on the server and in the browser
@@ -493,6 +499,18 @@ const steps = [
 
 .tail-row > li {
   padding-inline: 0.375rem;
+}
+
+/* On phones, five rows of four (TAILS_ON_PHONES): the rest are hidden and,
+   only when some are, the last row fades out to say the row goes on */
+@media (width < 40rem) {
+  .tail-row > li:nth-child(n + 21) {
+    display: none;
+  }
+
+  .tail-row-capped {
+    mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  }
 }
 
 .stand {
