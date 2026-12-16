@@ -79,7 +79,7 @@
                      tile taller than the icon's -->
                 <template #leading>
                   <div
-                    class="flex w-full items-center justify-center overflow-hidden rounded-lg p-6"
+                    class="relative w-full overflow-hidden rounded-lg"
                     :class="[
                       kind === 'dark' ? 'bg-tile-dark' : 'bg-tile',
                       row.id.startsWith('logo')
@@ -87,11 +87,14 @@
                         : 'aspect-[5/2]',
                     ]"
                   >
+                    <!-- Set in from the edges by its own box, as on an
+                         airline's page: Safari can't size it against the
+                         tile's aspect-ratio height -->
                     <img
                       :src="fileUrl(row.files[kind])"
                       :alt="`Soaring Symbols ${row.label.toLowerCase()} ${BRAND_KIND_LABELS[kind].toLowerCase()}`"
                       loading="lazy"
-                      class="size-full object-contain"
+                      class="absolute inset-6 size-[calc(100%-3rem)] object-contain"
                     />
                   </div>
                 </template>

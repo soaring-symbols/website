@@ -52,7 +52,7 @@
                    taller than an icon's to let the name read -->
               <template #leading>
                 <div
-                  class="relative flex w-full items-center justify-center overflow-hidden rounded-lg p-6"
+                  class="relative w-full overflow-hidden rounded-lg"
                   :class="[
                     file.kind === 'dark' ? 'bg-tile-dark' : 'bg-tile',
                     row.variant.startsWith('logo')
@@ -61,29 +61,35 @@
                   ]"
                   :style="{ backgroundImage: tint }"
                 >
-                  <!-- A monochrome file takes the color picked for it; the
-                   package ignores a color on the others -->
-                  <component
-                    :is="logo"
-                    v-if="!tail"
-                    v-bind="{ [query]: entry }"
-                    :type="row.variant"
-                    :variant="file.kind"
-                    :since="mark?.since"
-                    :color="colorOf(file.variant)"
-                    size="100%"
-                    :alt="`${entry.name} ${file.kind} ${row.label.toLowerCase()}${mark ? ` introduced in ${mark.since}` : ''}`"
-                    class="object-contain"
-                  />
-                  <!-- An other tail, which the installed components can't
-                   pick yet: its file from the site, in the picked color
-                   once its source is in -->
-                  <img
-                    v-else
-                    :src="downloadHref(file.variant)"
-                    :alt="`${entry.name} ${file.kind} tail, ${tail.name}`"
-                    class="size-full object-contain"
-                  />
+                  <!-- The mark in a box set in from the tile's edges: its
+                   100% height resolves against the box, which Safari
+                   can't do against the tile's aspect-ratio height alone
+                   (it drew a square mark as wide as the tile, cut off) -->
+                  <div class="absolute inset-6">
+                    <!-- A monochrome file takes the color picked for it; the
+                     package ignores a color on the others -->
+                    <component
+                      :is="logo"
+                      v-if="!tail"
+                      v-bind="{ [query]: entry }"
+                      :type="row.variant"
+                      :variant="file.kind"
+                      :since="mark?.since"
+                      :color="colorOf(file.variant)"
+                      size="100%"
+                      :alt="`${entry.name} ${file.kind} ${row.label.toLowerCase()}${mark ? ` introduced in ${mark.since}` : ''}`"
+                      class="object-contain"
+                    />
+                    <!-- An other tail, which the installed components can't
+                     pick yet: its file from the site, in the picked color
+                     once its source is in -->
+                    <img
+                      v-else
+                      :src="downloadHref(file.variant)"
+                      :alt="`${entry.name} ${file.kind} tail, ${tail.name}`"
+                      class="size-full object-contain"
+                    />
+                  </div>
 
                   <!-- A monochrome file in any color, from the corner of its
                    preview: the preview, the copies and the downloads all
