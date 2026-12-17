@@ -164,6 +164,20 @@
           </li>
         </ul>
       </div>
+
+      <!-- On phones, when the row stops short (see .tail-row), the rest
+           are on the airlines page, filtered to those with a tail -->
+      <UButton
+        v-if="withTails.length > TAILS_ON_PHONES"
+        to="/airlines?tail=true"
+        :label="`See all ${withTails.length} tails`"
+        trailing-icon="solar:arrow-right-linear"
+        size="lg"
+        variant="solid"
+        block
+        class="-mt-4 sm:hidden"
+        :ui="{ label: 'block' }"
+      />
     </UPageSection>
 
     <!-- For developers -->

@@ -7,13 +7,18 @@
     <div
       class="z-10 sm:sticky sm:top-(--ui-header-height) -mx-4 mt-8 bg-default/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
     >
-      <div class="grid grid-cols-2 items-center gap-3 sm:flex sm:flex-wrap">
+      <!-- In even columns: the search on its own row and the three menus
+           side by side (all four in one row from lg), and on the row under
+           them the two switches, each in a column as the menus above -->
+      <div
+        class="grid grid-cols-2 items-center gap-3 sm:grid-cols-3 lg:grid-cols-4"
+      >
         <UInput
           v-model="search"
           placeholder="Name, code or callsign"
           icon="solar:magnifier-linear"
           aria-label="Search airlines"
-          class="col-span-2 w-full sm:w-72"
+          class="col-span-2 w-full sm:col-span-3 lg:col-span-1"
           :ui="{ base: 'bg-surface' }"
         />
 
@@ -23,7 +28,7 @@
           placeholder="Any alliance"
           aria-label="Alliance"
           :items="allianceOptions"
-          class="w-full sm:w-44"
+          class="w-full"
           :ui="{ base: 'bg-surface' }"
         />
 
@@ -36,7 +41,7 @@
           :items="countryOptions"
           :filter-fields="['label', 'value']"
           :search-input="{ placeholder: 'Country or code' }"
-          class="w-full sm:w-44"
+          class="w-full"
           :ui="{ base: 'bg-surface' }"
         >
           <template #item-leading="{ item }">
@@ -48,11 +53,12 @@
           v-model="selectedType"
           aria-label="Type"
           :items="typeOptions"
-          class="w-full sm:w-40"
+          class="col-span-2 w-full sm:col-span-1"
           :ui="{ base: 'bg-surface' }"
         />
 
         <USwitch v-model="flagCarrierOnly" label="Flag carriers only" />
+        <USwitch v-model="withTailOnly" label="With a tail" />
       </div>
 
       <!-- A–Z by the name's first letter, spelled as over the radio: the
@@ -207,12 +213,13 @@ const selectedAlliances = ref([])
 const selectedCountries = ref([])
 const selectedType = ref('all')
 const flagCarrierOnly = ref(false)
+const withTailOnly = ref(false)
 const selectedLetter = ref(null)
 const letters = NATO_ALPHABET.map((word) => word.charAt(0))
 
 // The filters in the URL: ?q=, ?alliance= (alliance slugs, `none` for no
 // alliance), ?country= (ISO codes), ?cargo=true|false and ?business_model= as
-// in the API, ?flag=true, ?letter= (one letter A–Z); lists comma-separated. A value it doesn't know is
+// in the API, ?flag=true, ?tail=true, ?letter= (one letter A–Z); lists comma-separated. A value it doesn't know is
 // dropped.
 const NO_ALLIANCE = '__none__'
 const isBusinessModel = (value) =>
@@ -240,6 +247,7 @@ onMounted(() => {
     selectedType.value = query.business_model
   }
   flagCarrierOnly.value = query.flag === 'true'
+  withTailOnly.value = query.tail === 'true'
   const letter = typeof query.letter === 'string' && query.letter.toUpperCase()
   if (letters.includes(letter)) selectedLetter.value = letter
 })
@@ -267,6 +275,7 @@ const urlQuery = computed(() => ({
     ? selectedType.value
     : undefined,
   flag: flagCarrierOnly.value ? 'true' : undefined,
+  tail: withTailOnly.value ? 'true' : undefined,
   letter: selectedLetter.value?.toLowerCase(),
   // The list has no pages any more; drop ?page from links made before
   page: undefined,
@@ -331,6 +340,7 @@ const hasFilters = computed(
     selectedCountries.value.length > 0 ||
     selectedType.value !== 'all' ||
     flagCarrierOnly.value ||
+    withTailOnly.value ||
     !!selectedLetter.value,
 )
 
@@ -349,6 +359,11 @@ const beforeLetter = computed(() => {
 
   if (flagCarrierOnly.value) {
     list = list.filter((a) => a.flag_carrier)
+  }
+
+  // An airline flying another's marks shows that airline's tail too
+  if (withTailOnly.value) {
+    list = list.filter((a) => hasAsset(a, 'tail'))
   }
 
   if (selectedAlliances.value.length) {
@@ -395,6 +410,7 @@ function resetFilters() {
   selectedCountries.value = []
   selectedType.value = 'all'
   flagCarrierOnly.value = false
+  withTailOnly.value = false
   selectedLetter.value = null
 }
 </script>
