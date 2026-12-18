@@ -27,15 +27,15 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@nuxt/content": "^3.17.0",
-    "@nuxt/ui": "^4.13.2",
+    "@nuxt/ui": "^4.13.3",
     "@resvg/resvg-wasm": "^2.6.2",
-    "@soaring-symbols/vue": "0.6.5-beta.0",
+    "@soaring-symbols/vue": "0.6.6-beta.0",
     "fflate": "^0.8.4",
     "nuxt": "^4.7.1",
     "slugify": "^1.6.9",
-    "soaring-symbols": "^0.6.5",
+    "soaring-symbols": "^0.6.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -53,12 +53,12 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-vue": "^10.13.0",
-    "flag-icons": "^7.8.0",
+    "flag-icons": "^7.9.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "nuxt-og-image": "^7.4.0",
+    "nuxt-og-image": "^7.4.1",
     "nuxtseo-devtools-host": "^1.0.4",
     "prettier": "^3.10.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
