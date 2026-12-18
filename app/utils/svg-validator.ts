@@ -32,22 +32,23 @@ function away(n: number, target: number) {
 // stays a pass.
 
 // The decimals a file is written with: the most any of its numbers has,
-// from three to five, as the package's `precisionOf` reads it
-const PRECISIONS = [3, 4, 5]
+// three or four, as the package's `precisionOf` reads it (a file at five,
+// which older releases wrote, reads as four)
+const PRECISIONS = [3, 4]
 export const precisionOf = (source: string) =>
   PRECISIONS.findLast((p) => new RegExp(String.raw`\.\d{${p}}`).test(source)) ??
   PRECISIONS[0]
 
-// What to try at the file's precision: one decimal more, up to the five the
-// guidelines allow, past which only the artwork itself can move. The
+// What to try at the file's precision: one decimal more, up to the four the
+// package's tooling writes, past which only the artwork itself can move. The
 // commands run on the original file, put where it goes in the repository:
 // the package's `lint-svg.js --fix` with `--precision`, or SVGO with the
 // repository's config, which writes it in place
 export function precisionHint(source: string, target: string) {
   const precision = precisionOf(source)
-  if (precision >= 5)
+  if (precision >= 4)
     return {
-      hint: 'Written at 5 decimals, the most the guidelines allow: move the artwork in an editor so it sits exactly.',
+      hint: 'Written at four decimals or more, and the tooling writes at most four: move the artwork in an editor so it sits exactly.',
     }
   const next = precision + 1
   return {
