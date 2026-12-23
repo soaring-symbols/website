@@ -6,8 +6,9 @@ import type { EcosystemEntry } from '~/data/ecosystem'
 // entries, they are not ways to use the marks but things made with them: each
 // gets the same card, with its site if it has one, its source if open, and no
 // slideover. A project is listed once its README, notices or credits page
-// names Soaring Symbols, or its author shows it in GitHub Discussions, and it
-// is still being worked on.
+// names Soaring Symbols, or its author shows it in GitHub Discussions, its
+// repository, if public, is at least a month old, and it is still being
+// worked on.
 export type ShowcaseEntry = Pick<
   EcosystemEntry,
   'id' | 'name' | 'author' | 'icon' | 'description' | 'link' | 'source'
@@ -38,6 +39,19 @@ export const showcase: ShowcaseEntry[] = [
       'A self-hosted personal flight tracker: log every flight and see them on a map and in statistics, with Soaring Symbols’ icons for the airlines.',
     link: { label: 'Website', to: 'https://airtrail.johan.ohly.dk/' },
     source: 'https://github.com/johanohly/AirTrail',
+  },
+  {
+    id: 'boarding-pass-scanner',
+    name: 'Boarding Pass Scanner',
+    author: { name: 'amandeep-oss', to: 'https://github.com/amandeep-oss' },
+    icon: 'solar:qr-code-linear',
+    description:
+      'An Android app that reads what a boarding pass encodes and keeps a flight log, with many of its airline marks from Soaring Symbols.',
+    link: {
+      label: 'Google Play',
+      to: 'https://play.google.com/store/apps/details?id=ca.amandeep.bcbpscanner',
+    },
+    source: 'https://github.com/amandeep-oss/BoardingPassScanner',
   },
   {
     id: 'flightdesk',
@@ -109,6 +123,27 @@ export const showcase: ShowcaseEntry[] = [
       'A live ADS-B tracker with route maps, radar and aircraft photos for desktop, phone and wall displays, naming each operator by its Soaring Symbols wordmark.',
     link: { label: 'Website', to: 'https://over-head.uk' },
     source: 'https://github.com/EgyptianEyes/Over-Head',
+  },
+  {
+    id: 'sky-above',
+    name: 'Sky Above',
+    author: {
+      name: 'christianjbrown',
+      to: 'https://github.com/christianjbrown',
+    },
+    icon: 'solar:tv-linear',
+    description:
+      'Shows and announces the planes flying over your home on a TV or smart display, from a Raspberry Pi, with most of its airline logos from Soaring Symbols.',
+    source: 'https://github.com/christianjbrown/sky-above',
+  },
+  {
+    id: 'stratus',
+    name: 'Stratus',
+    author: { name: 'wiktor-jurek', to: 'https://github.com/wiktor-jurek' },
+    icon: 'solar:clouds-linear',
+    description:
+      'A flight logbook for pilots to record their flights and routes, using Soaring Symbols’ airline marks since the package’s first alphas.',
+    link: { label: 'Website', to: 'https://stratuscribe.com' },
   },
   {
     id: 't100',
