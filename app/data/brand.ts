@@ -37,7 +37,7 @@ export const brandRows: BrandRow[] = [
     id: 'icon',
     label: 'Icon',
     description:
-      'The mark alone, for avatars and app icons. The monochrome one drops the hinge, so it holds at 16 pixels.',
+      'The mark alone, beside text or in a page of its own colors. The monochrome one drops the hinge, so it holds at 16 pixels.',
     files: {
       color: 'icon.svg',
       mono: 'icon-mono.svg',
@@ -51,6 +51,42 @@ export const BRAND_KIND_LABELS: Record<BrandFileKind, string> = {
   mono: 'Monochrome',
   dark: 'Dark background',
 }
+
+// The mark on its own background, where it stands alone among others' icons.
+// Every file fills its frame, for the place that shows it to round or crop
+export interface BrandAppIcon {
+  file: string
+  label: string
+  description: string
+  shape: 'square' | 'circle'
+}
+
+export const brandAppIcons: BrandAppIcon[] = [
+  {
+    file: 'square-signal.svg',
+    label: 'Square, signal',
+    description: 'The first choice, for app icons and square avatars.',
+    shape: 'square',
+  },
+  {
+    file: 'circle-signal.svg',
+    label: 'Circle, signal',
+    description: 'For avatars cropped to a circle, from 32 pixels up.',
+    shape: 'circle',
+  },
+  {
+    file: 'square-board.svg',
+    label: 'Square, board',
+    description: 'Where yellow is too loud, on light backgrounds only.',
+    shape: 'square',
+  },
+  {
+    file: 'circle-board.svg',
+    label: 'Circle, board',
+    description: 'The same, for avatars cropped to a circle.',
+    shape: 'circle',
+  },
+]
 
 export interface BrandColor {
   name: string

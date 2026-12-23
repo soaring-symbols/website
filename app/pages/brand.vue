@@ -127,6 +127,66 @@
     </UPageSection>
 
     <UPageSection
+      id="app-icon"
+      title="App icon"
+      description="The mark on its own background, for where it stands alone: app stores, plugin lists and avatars. Signal yellow keeps it visible on light and dark screens alike. The files fill their frame, so the place that shows them rounds or crops the corners, as below."
+      :ui="sectionUi"
+    >
+      <!-- Each file printed as a ticket: its preview on the ticket, cropped as
+           an app or a profile would, its name and download on the stub -->
+      <UPageGrid as="ul" class="sm:grid-cols-2 lg:grid-cols-4">
+        <UPageCard
+          v-for="icon in brandAppIcons"
+          :key="icon.file"
+          :as="{ root: 'li' }"
+          :ui="{
+            leading: 'p-4',
+            footer: 'flex min-w-0 items-center justify-between gap-3 px-4 py-3',
+          }"
+        >
+          <template #leading>
+            <div class="w-full">
+              <div
+                class="flex items-center justify-center rounded-lg bg-tile py-8"
+              >
+                <img
+                  :src="fileUrl(icon.file)"
+                  :alt="`Soaring Symbols app icon, ${icon.label.toLowerCase()}`"
+                  width="128"
+                  height="128"
+                  loading="lazy"
+                  class="size-32"
+                  :class="
+                    icon.shape === 'circle' ? 'rounded-full' : 'rounded-[22%]'
+                  "
+                />
+              </div>
+              <h3 class="mt-4 font-bold text-highlighted">{{ icon.label }}</h3>
+              <p class="mt-1 text-sm text-pretty text-muted">
+                {{ icon.description }}
+              </p>
+            </div>
+          </template>
+          <template #footer>
+            <p class="min-w-0 truncate font-mono text-xs text-muted">
+              {{ icon.file.replace('.svg', '') }}
+            </p>
+            <UButton
+              :to="fileUrl(icon.file)"
+              external
+              :download="`soaring-symbols-${icon.file}`"
+              label="SVG"
+              icon="solar:download-minimalistic-linear"
+              variant="subtle"
+              :ui="{ label: 'block' }"
+              :aria-label="`Download ${icon.file}`"
+            />
+          </template>
+        </UPageCard>
+      </UPageGrid>
+    </UPageSection>
+
+    <UPageSection
       id="colors"
       title="Colors"
       description="Signal yellow is the one accent; the rest are the board and its flaps."
@@ -281,6 +341,7 @@
 import {
   BRAND_KIND_LABELS,
   BRAND_REPO_URL,
+  brandAppIcons,
   brandColors,
   brandRows,
 } from '~/data/brand'
@@ -318,7 +379,10 @@ const logosUi = {
   links: 'justify-start',
 }
 
-const files = brandRows.flatMap((row) => KINDS.map((kind) => row.files[kind]))
+const files = [
+  ...brandRows.flatMap((row) => KINDS.map((kind) => row.files[kind])),
+  ...brandAppIcons.map((icon) => icon.file),
+]
 
 const busy = ref(false)
 
@@ -375,6 +439,7 @@ const USAGE = [
     },
     items: [
       'Use the files as they are, the color logo on light backgrounds and the dark one on dark.',
+      'Use the app icon where the mark stands alone among others, such as an avatar or a list of apps.',
       'Use the monochrome logo where only one color prints, in black or white.',
       'Leave clear space around the mark, at least the width of one tile.',
       'Link the logo to soaringsymbols.org or the GitHub repository.',
