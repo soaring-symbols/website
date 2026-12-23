@@ -1,3 +1,10 @@
+## 2027-01-01
+
+Links to `soaring-symbols@1.0` get new airlines and fixed marks, with nothing removed.
+
+- Links to `soaring-symbols@0.6` keep working but get no new airlines, so move them to `@1.0`
+- `soaring-symbols@1` follows every 1.x release, minor ones included, which can remove a mark
+
 ## 2026-11-04
 
 <!-- Both CDNs serve every package on npm on their own, so they count from
