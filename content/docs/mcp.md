@@ -3,7 +3,7 @@ title: MCP server
 description: Let an AI assistant such as Claude, Grok Build or VS Code look airlines up and fetch their marks, as SVG source for your code or as images it can see. No key, nothing to install.
 ---
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io) server over Streamable HTTP, with read-only tools. It answers from the same data as the [JSON and image API](/docs/api).
+A remote [Model Context Protocol](https://modelcontextprotocol.io) server over Streamable HTTP, with read-only tools. It answers from the same data as the [JSON and image API](/docs/api), and the official [MCP Registry](https://registry.modelcontextprotocol.io/?q=org.soaringsymbols%2Fmcp) lists it as `org.soaringsymbols/mcp`.
 
 ```txt [The server's URL]
 https://soaringsymbols.org/mcp

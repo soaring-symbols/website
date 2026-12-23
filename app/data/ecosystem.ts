@@ -569,6 +569,10 @@ export const ecosystem: EcosystemEntry[] = [
       label: 'The server’s URL',
       code: 'https://soaringsymbols.org/mcp',
     },
+    link: {
+      label: 'MCP Registry',
+      to: 'https://registry.modelcontextprotocol.io/?q=org.soaringsymbols%2Fmcp',
+    },
     docs: { label: 'The MCP server docs', to: '/docs/mcp' },
   },
   {
