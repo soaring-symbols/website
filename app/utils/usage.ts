@@ -92,11 +92,10 @@ export const FRAMEWORKS = [
   },
 ]
 
-// The packages are in beta, on npm's beta dist-tag: their install lines
-// name it, and the usage blocks and the ecosystem page say so. Set it to
-// false once they're stable (the checklist in docs/RELEASING.md of
-// soaring-symbols).
-export const PACKAGES_BETA = true
+// Whether the packages are in beta, on npm's beta dist-tag: their install
+// lines then name it, and the usage blocks and the ecosystem page say so.
+// False since they are stable, with soaring-symbols 1.0.0.
+export const PACKAGES_BETA = false
 
 export const PACKAGES_STATUS = PACKAGES_BETA
   ? 'In beta: props may still change'
