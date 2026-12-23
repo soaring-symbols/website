@@ -106,7 +106,7 @@ export const packageInstall = (pkg: string) =>
   `npm install ${pkg}${PACKAGES_BETA ? '@beta' : ''}`
 
 // The framework packages' icon, wherever they are named together
-export const PACKAGES_ICON = 'solar:widget-4-bold'
+export const PACKAGES_ICON = 'solar:layers-minimalistic-bold'
 
 // The usage blocks' line on the framework packages, the same on airline and
 // alliance pages but for what finds the entry
