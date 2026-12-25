@@ -129,7 +129,7 @@
     <UPageSection
       id="app-icon"
       title="App icon"
-      description="The mark on its own background, for where it stands alone: app stores, plugin lists and avatars. Signal yellow keeps it visible on light and dark screens alike. The files fill their frame, so the place that shows them rounds or crops the corners, as below."
+      description="One flap of the board with a single S, for where the mark stands alone: app stores, plugin lists and avatars. Signal yellow keeps it visible on light and dark screens alike. The files fill their frame, so the place that shows them rounds or crops the corners, as below."
       :ui="sectionUi"
     >
       <!-- Each file printed as a ticket: its preview on the ticket, cropped as

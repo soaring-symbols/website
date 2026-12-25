@@ -52,7 +52,7 @@ export const BRAND_KIND_LABELS: Record<BrandFileKind, string> = {
   dark: 'Dark background',
 }
 
-// The mark on its own background, where it stands alone among others' icons.
+// One flap with a single S, where the mark stands alone among others' icons.
 // Every file fills its frame, for the place that shows it to round or crop
 export interface BrandAppIcon {
   file: string
@@ -71,13 +71,14 @@ export const brandAppIcons: BrandAppIcon[] = [
   {
     file: 'circle-signal.svg',
     label: 'Circle, signal',
-    description: 'For avatars cropped to a circle, from 32 pixels up.',
+    description: 'For avatars cropped to a circle.',
     shape: 'circle',
   },
   {
     file: 'square-board.svg',
     label: 'Square, board',
-    description: 'Where yellow is too loud, on light backgrounds only.',
+    description:
+      'Where a yellow background is too loud, on light backgrounds only.',
     shape: 'square',
   },
   {
@@ -100,7 +101,17 @@ export const brandColors: BrandColor[] = [
   {
     name: 'Signal',
     hex: '#ffc20e',
-    use: "The one accent: the app icons' background",
+    use: "The one accent: the app icon's flap, or its letter on dark",
+  },
+  {
+    name: 'Signal flap bottom',
+    hex: '#f0b60d',
+    use: "Lower half of the app icon's yellow flap",
+  },
+  {
+    name: 'Signal hinge',
+    hex: '#c7970b',
+    use: "The line across the app icon's yellow flap",
   },
   { name: 'Board', hex: '#1f242b', use: 'The name, and dark backgrounds' },
   { name: 'Flap top', hex: '#2b3139', use: 'Upper half of a tile' },
