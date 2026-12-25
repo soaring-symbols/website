@@ -132,9 +132,9 @@
       description="One flap of the board with a single S, for where the mark stands alone: app stores, plugin lists and avatars. Signal yellow keeps it visible on light and dark screens alike. The files fill their frame, so the place that shows them rounds or crops the corners, as below."
       :ui="sectionUi"
     >
-      <!-- Each file printed as a ticket: its preview on the ticket, cropped as
-           an app or a profile would, its name and download on the stub -->
-      <UPageGrid as="ul" class="sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Each file printed as a ticket: its preview on the ticket, rounded
+           as an app would and cropped to a circle as a profile would, its name and download on the stub -->
+      <UPageGrid as="ul" class="sm:grid-cols-2 lg:grid-cols-2">
         <UPageCard
           v-for="icon in brandAppIcons"
           :key="icon.file"
@@ -147,18 +147,18 @@
           <template #leading>
             <div class="w-full">
               <div
-                class="flex items-center justify-center rounded-lg bg-tile py-8"
+                class="flex items-center justify-center gap-6 rounded-lg bg-tile py-8"
               >
                 <img
+                  v-for="(crop, shape) in APP_ICON_CROPS"
+                  :key="shape"
                   :src="fileUrl(icon.file)"
-                  :alt="`Soaring Symbols app icon, ${icon.label.toLowerCase()}`"
-                  width="128"
-                  height="128"
+                  :alt="`Soaring Symbols app icon, ${icon.label.toLowerCase()}, ${shape}`"
+                  width="112"
+                  height="112"
                   loading="lazy"
-                  class="size-32"
-                  :class="
-                    icon.shape === 'circle' ? 'rounded-full' : 'rounded-[22%]'
-                  "
+                  class="size-24 sm:size-28"
+                  :class="crop"
                 />
               </div>
               <h3 class="mt-4 font-bold text-highlighted">{{ icon.label }}</h3>
@@ -425,6 +425,12 @@ async function downloadAll() {
   } finally {
     busy.value = false
   }
+}
+
+// The two ways a place shows the app icon
+const APP_ICON_CROPS = {
+  rounded: 'rounded-[22%]',
+  circle: 'rounded-full',
 }
 
 const USAGE = [

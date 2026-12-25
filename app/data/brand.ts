@@ -53,39 +53,25 @@ export const BRAND_KIND_LABELS: Record<BrandFileKind, string> = {
 }
 
 // One flap with a single S, where the mark stands alone among others' icons.
-// Every file fills its frame, for the place that shows it to round or crop
+// The file fills its frame, so one serves a place that rounds the corners and
+// one that crops to a circle
 export interface BrandAppIcon {
   file: string
   label: string
   description: string
-  shape: 'square' | 'circle'
 }
 
 export const brandAppIcons: BrandAppIcon[] = [
   {
     file: 'square-signal.svg',
-    label: 'Square, signal',
-    description: 'The first choice, for app icons and square avatars.',
-    shape: 'square',
-  },
-  {
-    file: 'circle-signal.svg',
-    label: 'Circle, signal',
-    description: 'For avatars cropped to a circle.',
-    shape: 'circle',
+    label: 'Signal',
+    description: 'The first choice, for app icons and avatars.',
   },
   {
     file: 'square-board.svg',
-    label: 'Square, board',
+    label: 'Board',
     description:
       'Where a yellow background is too loud, on light backgrounds only.',
-    shape: 'square',
-  },
-  {
-    file: 'circle-board.svg',
-    label: 'Circle, board',
-    description: 'The same, for avatars cropped to a circle.',
-    shape: 'circle',
   },
 ]
 
