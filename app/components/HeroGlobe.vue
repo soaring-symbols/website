@@ -32,6 +32,8 @@ const GAP = [0.8, 2.2]
 const ROUTE = [16, 70]
 // Seconds a finished route takes to fade
 const LANDED = 1.4
+// Seconds a new flight's airports take to appear
+const RISE = 0.5
 // How far apart, as a straight line through a globe of radius 1, the
 // airports of different flights stay so their codes never overlap (about
 // 7 degrees), a plane stays from another flight's airports so it never
@@ -344,7 +346,6 @@ function readColors() {
     land: read('--globe-land'),
     sea: read('--globe-sea'),
     rim: read('--globe-rim'),
-    airport: read('--globe-airport'),
     route: read('--globe-route'),
     country: read('--globe-country'),
     plane: read('--globe-plane'),
@@ -474,29 +475,18 @@ function landLayer() {
   return layerCtx
 }
 
-function drawAirports() {
-  const active = new Set(flights.flatMap((f) => [f.from.code, f.to.code]))
-  const own = new Set(globeHubs)
-  for (const a of airports) {
-    if (active.has(a.code)) continue
-    const p = project(a.v)
+// A dot on each of the airline's hubs, also those drawHubs leaves unlabelled.
+// The home page draws none for its airports: there are hundreds, off the land's
+// grid, and they read as smudges on it. Only the ones flown between show.
+function drawHubDots() {
+  ctx.fillStyle = colors.route
+  for (const hub of globeHubs) {
+    const p = project(hub.v)
     if (p.z <= horizon() + 0.05) continue
-    // The airline's hubs stand out from the rest
-    if (own.has(a)) {
-      ctx.globalAlpha = 1
-      ctx.fillStyle = colors.route
-      ctx.beginPath()
-      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2)
-      ctx.fill()
-      continue
-    }
-    ctx.fillStyle = colors.airport
-    ctx.globalAlpha = 0.35 + 0.5 * p.z
     ctx.beginPath()
-    ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2)
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2)
     ctx.fill()
   }
-  ctx.globalAlpha = 1
 }
 
 // The route flown so far, brighter towards the plane, and the rest of it
@@ -618,14 +608,18 @@ function drawHubs() {
 function draw() {
   ctx.clearRect(0, 0, width, height)
   drawGlobe()
-  drawAirports()
-  if (globeHubs.length) drawHubs()
+  if (globeHubs.length) {
+    drawHubDots()
+    drawHubs()
+  }
   for (const f of flights) {
     const u = progress(f, f.t)
     const fade = 1 - f.landed / LANDED
     drawRoute(f, u, fade)
-    drawEndpoint(f.from, fade, 0)
-    drawEndpoint(f.to, fade, f.landed ? Math.min(f.landed / 0.8, 1) : 0)
+    // Its airports come up as it takes off, and go with its route
+    const shown = Math.min(f.t / RISE, 1) * fade
+    drawEndpoint(f.from, shown, 0)
+    drawEndpoint(f.to, shown, f.landed ? Math.min(f.landed / 0.8, 1) : 0)
     if (!f.landed) drawPlane(f, u)
   }
 }
@@ -772,7 +766,6 @@ canvas {
   --globe-land: var(--ui-text-muted);
   --globe-sea: var(--ui-bg);
   --globe-rim: var(--ui-border);
-  --globe-airport: var(--ui-text-dimmed);
   --globe-route: var(--color-signal-600);
   --globe-country: var(--ui-text-highlighted);
   --globe-plane: var(--color-signal-500);
