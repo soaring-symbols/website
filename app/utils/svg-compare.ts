@@ -16,6 +16,9 @@
 //   are trimmed to their content and fitted into the same box, and the shapes
 //   are compared with a small tolerance for anti-aliased and traced edges.
 
+// Pixel reads end in `!`: the loops below stay inside the arrays, which
+// noUncheckedIndexedAccess can't tell
+
 export type Rgb = [number, number, number]
 
 export type CompareSource =
@@ -141,14 +144,14 @@ const pixels = (canvas: HTMLCanvasElement) =>
 
 const channelDelta = (a: Uint8ClampedArray, b: Uint8ClampedArray, i: number) =>
   Math.max(
-    Math.abs(a[i] - b[i]),
-    Math.abs(a[i + 1] - b[i + 1]),
-    Math.abs(a[i + 2] - b[i + 2]),
-    Math.abs(a[i + 3] - b[i + 3]),
+    Math.abs(a[i]! - b[i]!),
+    Math.abs(a[i + 1]! - b[i + 1]!),
+    Math.abs(a[i + 2]! - b[i + 2]!),
+    Math.abs(a[i + 3]! - b[i + 3]!),
   )
 
 const alphaDelta = (a: Uint8ClampedArray, b: Uint8ClampedArray, i: number) =>
-  Math.abs(a[i + 3] - b[i + 3])
+  Math.abs(a[i + 3]! - b[i + 3]!)
 
 // --- Pixel mode ---
 
@@ -181,7 +184,7 @@ export async function compareSvgs(
       await Promise.all([renderSvg(before, size), renderSvg(after, size)])
     ).map(pixels) as [ImageData, ImageData]
     // The difference map and overlay layers come from the smallest render
-    const sizeMask = mask ? null : new ImageData(size, size)
+    const sizeMask: ImageData | null = mask ? null : new ImageData(size, size)
     let diff = 0
     let drawn = 0
     for (let i = 0; i < a.data.length; i += 4) {
@@ -201,7 +204,8 @@ export async function compareSvgs(
     }
   }
 
-  const [small, large] = renders
+  // One render per PIXEL_SIZES entry
+  const [small, large] = renders as [CompareRender, CompareRender]
   let verdict: PixelResult['verdict'] = 'shapes'
   if (renders.every((r) => r.diffPixels === 0)) verdict = 'identical'
   else if (
@@ -226,17 +230,17 @@ export async function compareSvgs(
 function removeBackground(image: ImageData) {
   const { data, width, height } = image
   for (let i = 3; i < data.length; i += 4) {
-    if (data[i] < 250) return image
+    if (data[i]! < 250) return image
   }
   const corners = [0, width - 1, (height - 1) * width, height * width - 1]
   const bg = [0, 1, 2].map(
-    (c) => corners.reduce((sum, p) => sum + data[p * 4 + c], 0) / 4,
+    (c) => corners.reduce((sum, p) => sum + data[p * 4 + c]!, 0) / 4,
   )
   for (let i = 0; i < data.length; i += 4) {
     const distance = Math.hypot(
-      data[i] - bg[0],
-      data[i + 1] - bg[1],
-      data[i + 2] - bg[2],
+      data[i]! - bg[0]!,
+      data[i + 1]! - bg[1]!,
+      data[i + 2]! - bg[2]!,
     )
     const coverage = Math.min(
       1,
@@ -255,7 +259,7 @@ function contentBox({ data, width, height }: ImageData) {
   let maxY = -1
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      if (data[(y * width + x) * 4 + 3] > 127) {
+      if (data[(y * width + x) * 4 + 3]! > 127) {
         if (x < minX) minX = x
         if (x > maxX) maxX = x
         if (y < minY) minY = y
@@ -332,8 +336,8 @@ export async function compareOutlines(
   const maskA = new Uint8Array(size * size)
   const maskB = new Uint8Array(size * size)
   for (let p = 0; p < size * size; p++) {
-    maskA[p] = da[p * 4 + 3] > 127 ? 1 : 0
-    maskB[p] = db[p * 4 + 3] > 127 ? 1 : 0
+    maskA[p] = da[p * 4 + 3]! > 127 ? 1 : 0
+    maskB[p] = db[p * 4 + 3]! > 127 ? 1 : 0
   }
   const nearA = dilate(maskA, size, EDGE_TOLERANCE)
   const nearB = dilate(maskB, size, EDGE_TOLERANCE)
@@ -352,9 +356,9 @@ export async function compareOutlines(
       solid++
       colorSum +=
         Math.hypot(
-          da[i] - db[i],
-          da[i + 1] - db[i + 1],
-          da[i + 2] - db[i + 2],
+          da[i]! - db[i]!,
+          da[i + 1]! - db[i + 1]!,
+          da[i + 2]! - db[i + 2]!,
         ) / Math.hypot(255, 255, 255)
     }
     if (maskA[p] && !nearB[p]) {
