@@ -4,7 +4,7 @@ import { ecosystem } from './ecosystem'
 
 // The website isn't an ecosystem entry: it is where they are listed. Its
 // globe is Solar's bold one, filled like the apps' brand logos beside it
-const apps = new Map([
+const apps = new Map<string, Omit<EcosystemApp, 'id'>>([
   ['website', { name: 'Website', icon: 'solar:global-bold', to: '/' }],
   ...ecosystem.map(
     (entry) =>
