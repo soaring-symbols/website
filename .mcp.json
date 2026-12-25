@@ -1,11 +1,9 @@
 {
-	"mcpServers": {
-		"Nuxt UI": {
-			"type": "http",
-			"url": "https://ui.nuxt.com/mcp",
-			"tools": [
-				"*"
-			]
-		}
-	}
+  "mcpServers": {
+    "Nuxt UI": {
+      "type": "http",
+      "url": "https://ui.nuxt.com/mcp",
+      "tools": ["*"]
+    }
+  }
 }

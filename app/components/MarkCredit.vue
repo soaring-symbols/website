@@ -10,9 +10,8 @@
       >
       by {{ item.author }},
       <ULink :to="licenseUrl(item.license)" target="_blank" :class="linkClass">
-        {{ item.license }}</ULink>{{
-        item.changes ? ` (${item.changes})` : ''
-      }}</template
+        {{ item.license }}</ULink
+      >{{ item.changes ? ` (${item.changes})` : '' }}</template
     >.
   </p>
 </template>

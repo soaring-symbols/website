@@ -1,15 +1,14 @@
 import withNuxt from '@nuxt/eslint-config'
-import eslintPrettierRecommended from 'eslint-plugin-prettier/recommended'
 
-export default withNuxt(eslintPrettierRecommended, {
+// Appended, so these win over withNuxt's own rules
+export default withNuxt().append({
   languageOptions: {
     globals: {
       $fetch: false,
     },
   },
   rules: {
-    // Prettier writes void elements as <img />; withNuxt's Vue rules come
-    // after eslint-config-prettier and would turn this back on
+    // oxfmt writes void elements as <img />
     'vue/html-self-closing': 'off',
     '@typescript-eslint/no-explicit-any': 'off',
     '@typescript-eslint/no-unused-vars': [

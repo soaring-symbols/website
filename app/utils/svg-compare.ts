@@ -19,7 +19,8 @@
 export type Rgb = [number, number, number]
 
 export type CompareSource =
-  { kind: 'svg'; content: string } | { kind: 'raster'; url: string }
+  | { kind: 'svg'; content: string }
+  | { kind: 'raster'; url: string }
 
 export interface CompareColors {
   diff: Rgb

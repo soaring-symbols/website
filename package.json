@@ -24,7 +24,9 @@
     "dev:local": "node scripts/use-local-package.mjs --dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
@@ -50,15 +52,13 @@
     "@tailwindcss/typography": "^0.5.20",
     "@takumi-rs/core": "^2.23.2",
     "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-vue": "^10.14.0",
     "flag-icons": "^7.9.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "nuxt-og-image": "^7.4.1",
     "nuxtseo-devtools-host": "^1.0.4",
-    "prettier": "^3.10.3",
+    "oxfmt": "^0.84.0",
     "typescript": "^7.1.2"
   }
 }

@@ -27,9 +27,9 @@
         alliances. Soaring Symbols claims no ownership of them and is not
         affiliated with or endorsed by their owners. The MIT license covers the
         code, not the marks: how you may use a mark is up to its owner, as the
-        <ULink :to="DISCLAIMER_URL">disclaimer</ULink> explains.
-        You are responsible for using them lawfully, for example to refer to an
-        airline, not to suggest it backs you.
+        <ULink :to="DISCLAIMER_URL">disclaimer</ULink> explains. You are
+        responsible for using them lawfully, for example to refer to an airline,
+        not to suggest it backs you.
       </p>
       <p>
         A trademark owner who wants a mark removed can ask through
