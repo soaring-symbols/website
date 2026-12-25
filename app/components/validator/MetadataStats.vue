@@ -49,7 +49,7 @@ const statItems = computed(() => [
   {
     label: 'Paths',
     value: props.paths ?? 0,
-    icon: 'solar:pen-new-round-linear',
+    icon: 'solar:pen-tool-linear',
   },
   {
     label: 'Colors',
@@ -64,7 +64,7 @@ const statItems = computed(() => [
   {
     label: 'viewBox',
     value: props.viewBox ?? '—',
-    icon: 'solar:stop-linear',
+    icon: 'solar:frame-linear',
   },
 ])
 </script>

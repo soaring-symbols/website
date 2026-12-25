@@ -131,7 +131,7 @@ export const ecosystemGroups: {
     description:
       'Find an airline by name or code and place its marks, alliance marks and earlier logos included, without leaving the design and diagram tools you work in.',
     summary: 'Plugins for design, whiteboard and diagram tools.',
-    icon: 'solar:pen-new-square-linear',
+    icon: 'solar:pen-tool-linear',
     sortByName: true,
   },
   {
@@ -140,7 +140,7 @@ export const ecosystemGroups: {
     description:
       'Look an airline up from an AI assistant, a launcher or a dashboard, and get its marks there.',
     summary: 'The MCP server, Raycast and more.',
-    icon: 'solar:widget-2-linear',
+    icon: 'solar:bot-linear',
     sortByName: true,
     // The ones people look for first
     first: ['mcp', 'raycast'],

@@ -44,7 +44,7 @@ export const showcase: ShowcaseEntry[] = [
     id: 'boarding-pass-scanner',
     name: 'Boarding Pass Scanner',
     author: { name: 'amandeep-oss', to: 'https://github.com/amandeep-oss' },
-    icon: 'solar:qr-code-linear',
+    icon: 'solar:barcode-scan-linear',
     description:
       'An Android app that reads what a boarding pass encodes and keeps a flight log, with many of its airline marks from Soaring Symbols.',
     link: {
@@ -80,7 +80,7 @@ export const showcase: ShowcaseEntry[] = [
     featured: true,
     name: 'flyprint',
     author: { name: 'billpwchan', to: 'https://github.com/billpwchan' },
-    icon: 'solar:globus-linear',
+    icon: 'solar:globe-linear',
     description:
       'Every flight you’ve taken on one photographed globe, from screenshots, e-tickets or a Flighty export, showing airlines with Soaring Symbols’ marks first.',
     link: { label: 'Website', to: 'https://flyprint.billpwchan.art/' },
@@ -109,7 +109,7 @@ export const showcase: ShowcaseEntry[] = [
     id: 'myblackbox',
     name: 'MyBlackBox',
     author: { name: 'mrmagic2020', to: 'https://github.com/mrmagic2020' },
-    icon: 'solar:smartphone-linear',
+    icon: 'solar:i-phone-linear',
     description:
       'An offline iPhone flight log that stamps each phase of flight from the Lock Screen, bundling Soaring Symbols’ marks for its airlines and alliances.',
     link: { label: 'Website', to: 'https://myblackbox.magicworks.app' },

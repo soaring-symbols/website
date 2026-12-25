@@ -98,7 +98,7 @@ const pageItems = [
   })),
   { label: 'Used by', to: '/used-by', icon: 'solar:star-shine-linear' },
   { label: 'Changelog', to: '/changelog', icon: 'solar:history-linear' },
-  { label: 'Brand', to: '/brand', icon: 'solar:pallete-2-linear' },
+  { label: 'Brand', to: '/brand', icon: 'solar:palette-2-linear' },
 ]
 
 // The airlines page with every match, filtered by the same search, for
@@ -110,7 +110,7 @@ const allMatches = computed(() => {
         {
           label: `See all airlines matching “${q}”`,
           to: { path: '/airlines', query: { q } },
-          icon: 'solar:list-linear',
+          icon: 'solar:list-unordered-linear',
         },
       ]
     : []

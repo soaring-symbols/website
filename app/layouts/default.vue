@@ -264,7 +264,7 @@ const nav = computed(() => [
   {
     label: 'Ecosystem',
     to: '/ecosystem',
-    icon: 'solar:widget-add-linear',
+    icon: 'solar:widget-plus-linear',
     slot: 'ecosystem',
     active: under('/ecosystem'),
     children: ecosystemGroups.map((group) => ({

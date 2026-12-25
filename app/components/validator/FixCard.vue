@@ -2,7 +2,7 @@
   <UCard v-if="result || needed">
     <!-- Before a fix: what it does -->
     <div v-if="!result" class="flex flex-wrap items-center gap-3">
-      <UIcon name="solar:magic-stick-3-linear" class="size-5 text-primary" />
+      <UIcon name="solar:magic-wand-3-linear" class="size-5 text-primary" />
       <div class="flex-1 min-w-48">
         <p class="font-medium text-sm">Fix what the linter can</p>
         <p class="text-xs text-muted">
@@ -24,7 +24,7 @@
         color="primary"
         variant="solid"
         :ui="{ label: 'block' }"
-        icon="solar:magic-stick-3-linear"
+        icon="solar:magic-wand-3-linear"
         :loading="fixing"
         :disabled="needsName"
         @click="fix"

@@ -6,7 +6,7 @@
     class="flex flex-col gap-4 rounded-lg bg-surface p-4 ring ring-default sm:flex-row sm:items-center sm:justify-between sm:p-5"
   >
     <div class="flex items-start gap-3">
-      <EcosystemPictogram icon="solar:magic-stick-3-linear" />
+      <EcosystemPictogram icon="solar:sparkles-linear" />
       <div>
         <h3 class="font-bold text-highlighted">For AI tools</h3>
         <p class="mt-1 text-sm text-muted text-pretty">

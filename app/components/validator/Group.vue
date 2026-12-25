@@ -126,13 +126,13 @@ const STATUS_COLORS = {
 const FIX_BADGES = {
   true: {
     label: 'Auto-fix',
-    icon: 'solar:magic-stick-3-linear',
+    icon: 'solar:magic-wand-3-linear',
     color: 'primary',
     title: 'Fix SVG fixes this',
   },
   mergePaths: {
     label: 'Fix with Merge paths',
-    icon: 'solar:magic-stick-3-linear',
+    icon: 'solar:magic-wand-3-linear',
     color: 'primary',
     title: 'Fix SVG fixes this when Merge paths is ticked',
   },

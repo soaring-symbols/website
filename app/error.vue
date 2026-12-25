@@ -110,7 +110,7 @@ const primary = computed(() =>
       }
     : {
         label: 'Browse all airlines',
-        icon: 'solar:airplane-linear',
+        icon: 'solar:plane-3-linear',
         to: '/airlines',
       },
 )

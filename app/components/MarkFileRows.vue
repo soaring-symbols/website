@@ -103,7 +103,7 @@
                       :icon="
                         colorOf(file.variant)
                           ? undefined
-                          : 'solar:pallete-2-linear'
+                          : 'solar:palette-2-linear'
                       "
                       variant="outline"
                       size="sm"
@@ -394,7 +394,7 @@ function menuItems(variant) {
       },
       {
         label: 'Copy JSX',
-        icon: 'solar:code-square-linear',
+        icon: 'solar:braces-linear',
         onSelect: () => copySource(variant, svgToJsx, 'the JSX'),
       },
       {

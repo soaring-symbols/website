@@ -6,8 +6,7 @@
       :class="{ climbing: heading === 'up' }"
       :style="{ transform: `translate(-50%, calc(${y}px - 50%))` }"
     >
-      <!-- Solar has no aircraft, only paper planes -->
-      <UIcon name="hugeicons:airplane-mode" class="size-5" />
+      <UIcon name="solar:airplane-linear" class="size-5" />
     </span>
   </div>
 </template>

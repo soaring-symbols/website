@@ -21,7 +21,12 @@
     </template>
 
     <div class="flex flex-col gap-4">
-      <UAlert v-if="loading" icon="solar:refresh-linear" title="Comparing…" />
+      <UAlert
+        v-if="loading"
+        icon="solar:loader-linear"
+        title="Comparing…"
+        :ui="{ icon: 'animate-spin' }"
+      />
       <UAlert
         v-else-if="error"
         color="error"
@@ -161,9 +166,7 @@
             :label="
               showMap ? 'Hide the difference map' : 'Show the difference map'
             "
-            :icon="
-              showMap ? 'solar:eye-closed-linear' : 'solar:gallery-wide-linear'
-            "
+            :icon="showMap ? 'solar:eye-off-linear' : 'solar:eye-linear'"
             variant="link"
             color="neutral"
             size="sm"
