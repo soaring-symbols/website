@@ -79,8 +79,6 @@ export interface BrandColor {
   name: string
   hex: string
   use: string
-  // A light swatch needs a border to stand out from the page
-  light?: boolean
 }
 
 export const brandColors: BrandColor[] = [
@@ -89,34 +87,22 @@ export const brandColors: BrandColor[] = [
     hex: '#ffc20e',
     use: "The one accent: the app icon's flap, or its letter on dark",
   },
-  {
-    name: 'Signal flap bottom',
-    hex: '#f0b60d',
-    use: "Lower half of the app icon's yellow flap",
-  },
-  {
-    name: 'Signal hinge',
-    hex: '#c7970b',
-    use: "The line across the app icon's yellow flap",
-  },
   { name: 'Board', hex: '#1f242b', use: 'The name, and dark backgrounds' },
-  { name: 'Flap top', hex: '#2b3139', use: 'Upper half of a tile' },
-  { name: 'Flap bottom', hex: '#262b32', use: 'Lower half of a tile' },
-  {
-    name: 'Dark flap top',
-    hex: '#38404b',
-    use: 'Upper half of a tile on dark',
-  },
-  {
-    name: 'Dark flap bottom',
-    hex: '#313842',
-    use: 'Lower half of a tile on dark',
-  },
-  { name: 'Hinge', hex: '#13161a', use: 'The line across a tile' },
   {
     name: 'Paper',
     hex: '#ecebe4',
     use: 'Letters, and the name on dark',
-    light: true,
   },
+]
+
+// The shades the flaps are drawn in, already in every file: listed small, for
+// reference
+export const brandShades: Omit<BrandColor, 'use'>[] = [
+  { name: 'Flap top', hex: '#2b3139' },
+  { name: 'Flap bottom', hex: '#262b32' },
+  { name: 'Dark flap top', hex: '#38404b' },
+  { name: 'Dark flap bottom', hex: '#313842' },
+  { name: 'Signal flap bottom', hex: '#f0b60d' },
+  { name: 'Signal hinge', hex: '#c7970b' },
+  { name: 'Hinge', hex: '#13161a' },
 ]

@@ -189,7 +189,7 @@
     <UPageSection
       id="colors"
       title="Colors"
-      description="Signal yellow is the one accent; the rest are the board and its flaps."
+      description="Signal yellow is the one accent, on the dark of the board and the paper white of its letters."
       :ui="sectionUi"
     >
       <!-- Each color printed as a ticket: its swatch beside its name and
@@ -207,8 +207,7 @@
           <!-- Its swatch with its name and use beside it, on one row -->
           <template #leading>
             <span
-              class="size-12 shrink-0 rounded-lg"
-              :class="color.light && 'ring-1 ring-default ring-inset'"
+              class="size-12 shrink-0 rounded-lg ring-1 ring-accented ring-inset"
               :style="{ backgroundColor: color.hex }"
             />
             <div class="min-w-0">
@@ -229,6 +228,50 @@
           </template>
         </UPageCard>
       </UPageGrid>
+
+      <!-- The flaps' own shades, on smaller tickets -->
+      <div>
+        <h3 class="font-semibold text-highlighted">Shades of the flaps</h3>
+        <p class="mt-1 text-sm text-pretty text-muted">
+          Already in the files, listed for reference.
+        </p>
+        <UPageGrid
+          as="ul"
+          class="mt-4 grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-4"
+        >
+          <UPageCard
+            v-for="shade in brandShades"
+            :key="shade.hex"
+            :as="{ root: 'li' }"
+            :ui="{
+              leading: 'flex items-center gap-3 p-3',
+              footer: 'flex items-center justify-between gap-2 px-3 py-1.5',
+            }"
+          >
+            <template #leading>
+              <span
+                class="size-8 shrink-0 rounded-md ring-1 ring-accented ring-inset"
+                :style="{ backgroundColor: shade.hex }"
+              />
+              <p
+                class="cap-center min-w-0 text-sm font-semibold text-highlighted"
+              >
+                {{ shade.name }}
+              </p>
+            </template>
+            <template #footer>
+              <span class="font-mono text-xs text-muted">{{ shade.hex }}</span>
+              <UButton
+                icon="solar:copy-linear"
+                size="sm"
+                variant="subtle"
+                :aria-label="`Copy ${shade.name}, ${shade.hex}`"
+                @click="copyHex(shade)"
+              />
+            </template>
+          </UPageCard>
+        </UPageGrid>
+      </div>
     </UPageSection>
 
     <UPageSection id="typeface" title="Typeface" :ui="sectionUi">
@@ -344,6 +387,7 @@ import {
   brandAppIcons,
   brandColors,
   brandRows,
+  brandShades,
 } from '~/data/brand'
 
 const meta = {
