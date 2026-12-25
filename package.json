@@ -51,6 +51,7 @@
     "@nuxt/image": "^2.2.1",
     "@tailwindcss/typography": "^0.5.20",
     "@takumi-rs/core": "^2.23.2",
+    "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.14.0",
     "flag-icons": "^7.9.0",

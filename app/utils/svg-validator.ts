@@ -34,7 +34,7 @@ function away(n: number, target: number) {
 // The decimals a file is written with: the most any of its numbers has,
 // three or four, as the package's `precisionOf` reads it (a file at five,
 // which older releases wrote, reads as four)
-const PRECISIONS = [3, 4]
+const PRECISIONS = [3, 4] as const
 export const precisionOf = (source: string) =>
   PRECISIONS.findLast((p) => new RegExp(String.raw`\.\d{${p}}`).test(source)) ??
   PRECISIONS[0]

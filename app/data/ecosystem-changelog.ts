@@ -155,8 +155,8 @@ export function changelogEntries(file: {
     if (!entry) continue
     if (tag === 'p' && !entry.text) entry.text = textOf(node).trim()
     if (tag === 'ul') {
-      entry.items = node
-        .slice(2)
+      const [, , ...children] = node
+      entry.items = children
         .filter((item) => typeof item !== 'string')
         .map((item) => textOf(item).trim())
     }

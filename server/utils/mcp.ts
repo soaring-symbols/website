@@ -10,6 +10,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { z } from 'zod'
 import airports from '#airports-data'
+import { MARK_TYPES } from './images'
 
 // The MCP server behind /mcp: the same data and marks as the JSON and image
 // API, as tools an AI assistant can call. Every tool only reads, and the

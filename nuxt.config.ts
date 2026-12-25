@@ -74,6 +74,11 @@ export default defineNuxtConfig({
   // before the site's search, even with its panel hidden
   devtools: { enabled: process.env.NUXT_DEVTOOLS === 'true' },
 
+  // nuxt.config.ts and modules/ run in Node: give them its types
+  typescript: {
+    nodeTsConfig: { compilerOptions: { types: ['node'] } },
+  },
+
   fonts: {
     defaults: {
       weights: [400, 600, 800],

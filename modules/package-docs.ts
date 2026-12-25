@@ -170,7 +170,7 @@ function serveCheckoutImages(checkout: string, nuxt: Nuxt) {
     handler: defineEventHandler(async (event) => {
       const file = resolve(
         checkout,
-        `.${decodeURIComponent(event.path.split('?')[0])}`,
+        `.${decodeURIComponent(event.path.split('?')[0]!)}`,
       )
       const type = IMAGE_TYPES[extname(file)]
       if (!type || relative(checkout, file).startsWith('..'))

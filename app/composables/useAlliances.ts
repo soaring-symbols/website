@@ -7,7 +7,8 @@ import { assetUrl, cdnUrl, firstVariant } from './useAirlines'
 // `assets`
 const alliances = alliancesData as unknown as Alliance[]
 
-const byName = new Map(alliances.map((a) => [a.name, a]))
+// By any string, as callers look up names from the URL and the filters
+const byName = new Map<string, Alliance>(alliances.map((a) => [a.name, a]))
 const bySlug = new Map(alliances.map((a) => [a.slug, a]))
 
 export function allianceByName(name?: string | null) {
