@@ -12,7 +12,7 @@ Both CDNs serve every file in the published `soaring-symbols` package, so a mark
 ## Airline marks
 
 ```txt [An airline's logo, by its slug]
-https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/vietnam-airlines/logo.svg
+https://cdn.jsdelivr.net/npm/soaring-symbols@1.0/dist/airlines/vietnam-airlines/logo.svg
 ```
 
 | Path | What it is |
@@ -36,7 +36,7 @@ The slug is the airline's name in lowercase with hyphens. If you only have a cod
 
 ```html [The JavaScript API in a page, with no build step]
 <script type="module">
-  import { getAirline, getAssetUrl } from 'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/index.js'
+  import { getAirline, getAssetUrl } from 'https://cdn.jsdelivr.net/npm/soaring-symbols@1.0/dist/index.js'
 
   const img = document.createElement('img')
   img.src = getAssetUrl('VN', 'logo')
@@ -49,22 +49,23 @@ The slug is the airline's name in lowercase with hyphens. If you only have a cod
 
 | Version in the URL | What you get |
 | :--- | :--- |
-| `soaring-symbols@0.6` | The newest release in the `0.6` line: new airlines and fixed marks as they are released, never a breaking change. |
-| `soaring-symbols@0.6.3` | That release, unchanged forever. |
-| `soaring-symbols` | The newest release of all, which may be a breaking one. Pin a line instead. |
+| `soaring-symbols@1.0` | The newest patch release of 1.0: new airlines and fixed marks as they are released, with nothing removed. |
+| `soaring-symbols@1` | The newest 1.x release, minor releases included. They can remove an airline or a mark, so be ready for a missing file. |
+| `soaring-symbols@1.0.0` | That release, unchanged forever. |
+| `soaring-symbols` | The newest release of all, which may move or rename files. Pin a version instead. |
 
-Pin a release line for links in pages and apps. A minor release (`0.7`) can move or rename files, and its release notes say what changed.
+Pin `@1.0` for links in pages and apps. It stops getting new airlines once 1.1 is out, so change the number then; the release notes name anything 1.1 removed. The one exception is a mark its trademark owner asks to have taken down, which is removed in the next release, even a patch.
 
 ## Caching
 
 - An exact release never changes, so the CDNs keep it cached for good.
 - A release line follows new releases. jsDelivr caches a line URL for up to 12 hours, but each release purges the files it changed there, so the new file is served soon after the release. unpkg follows its own cache.
-- Browsers and apps may keep a line URL in their own cache for up to 7 days. Where a stale mark matters, resolve the line to its exact release first (`https://data.jsdelivr.com/v1/packages/npm/soaring-symbols/resolved?specifier=0.6`) and link that.
+- Browsers and apps may keep a line URL in their own cache for up to 7 days. Where a stale mark matters, resolve the line to its exact release first (`https://data.jsdelivr.com/v1/packages/npm/soaring-symbols/resolved?specifier=1.0`) and link that.
 
 ## unpkg
 
 unpkg serves the same paths, and stands in for jsDelivr if one is blocked or down:
 
 ```txt [The same logo on unpkg]
-https://unpkg.com/soaring-symbols@0.6/dist/airlines/vietnam-airlines/logo.svg
+https://unpkg.com/soaring-symbols@1.0/dist/airlines/vietnam-airlines/logo.svg
 ```

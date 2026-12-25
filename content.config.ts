@@ -52,17 +52,14 @@ export default defineContentConfig({
       }),
     }),
     // The changelog's Ecosystem tab: one Markdown file per app, a section
-    // per change, as content/changelog/README.md explains
+    // per change, or per group of apps that change together, as
+    // content/changelog/README.md explains
     changelog: defineCollection({
       type: 'page',
       source: {
         include: 'changelog/*.md',
         exclude: ['changelog/README.md'],
       },
-      schema: z.object({
-        // Apps released together share one, such as packages
-        group: z.string().optional(),
-      }),
     }),
     // The package's releases: one Markdown file each (releases/v<version>.md
     // in its repository, from which its GitHub releases are copied), read at

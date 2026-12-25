@@ -92,11 +92,10 @@ export const FRAMEWORKS = [
   },
 ]
 
-// The packages are in beta, on npm's beta dist-tag: their install lines
-// name it, and the usage blocks and the ecosystem page say so. Set it to
-// false once they're stable (the checklist in docs/RELEASING.md of
-// soaring-symbols).
-export const PACKAGES_BETA = true
+// Whether the packages are in beta, on npm's beta dist-tag: their install
+// lines then name it, and the usage blocks and the ecosystem page say so.
+// False since they are stable, with soaring-symbols 1.0.0.
+export const PACKAGES_BETA = false
 
 export const PACKAGES_STATUS = PACKAGES_BETA
   ? 'In beta: props may still change'
@@ -107,7 +106,7 @@ export const packageInstall = (pkg: string) =>
   `npm install ${pkg}${PACKAGES_BETA ? '@beta' : ''}`
 
 // The framework packages' icon, wherever they are named together
-export const PACKAGES_ICON = 'solar:widget-4-bold'
+export const PACKAGES_ICON = 'solar:layers-minimalistic-bold'
 
 // The usage blocks' line on the framework packages, the same on airline and
 // alliance pages but for what finds the entry

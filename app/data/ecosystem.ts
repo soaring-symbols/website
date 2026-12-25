@@ -402,7 +402,7 @@ export const ecosystem: EcosystemEntry[] = [
       },
       {
         term: `soaring-symbols@${RELEASE_LINE}`,
-        text: 'A release line, for fixes without breaking changes; pin an exact release to keep files as they are.',
+        text: 'A release line, for new airlines and fixes with nothing removed; pin an exact release to keep files as they are.',
       },
       {
         term: '<old slug>/',
