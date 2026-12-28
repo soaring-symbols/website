@@ -70,9 +70,16 @@ useSeoMeta({
   description: meta.description,
   ogTitle: meta.title,
   ogDescription: meta.description,
+  // The ecosystem's own cover, a copy of social/ecosystem.png in
+  // soaring-symbols/brand, in place of a drawn card
+  ogImage: {
+    url: `${useSiteConfig().url}/ecosystem.png`,
+    type: 'image/png',
+    width: 2560,
+    height: 1280,
+    alt: 'Soaring Symbols among the apps and tools its marks come to',
+  },
 })
-
-defineOgImage('Site', { title: meta.title, description: meta.description })
 
 const groups = ecosystemGroups.map((group) => ({
   ...group,

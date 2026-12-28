@@ -328,7 +328,18 @@ const hostname = (url) => new URL(url).hostname.replace(/^www\./, '')
 
 const { airlines, stats } = useAirlines()
 
-defineOgImage('Site')
+useSeoMeta({
+  // The social preview of the project's GitHub repository, a copy of
+  // github/social-preview.png in soaring-symbols/brand, in place of a drawn
+  // card
+  ogImage: {
+    url: `${useSiteConfig().url}/social-preview.png`,
+    type: 'image/png',
+    width: 2560,
+    height: 1280,
+    alt: 'Soaring Symbols among airline icons and tails: airline logos, icons and tails in SVG',
+  },
+})
 
 // One tile per drawn icon: an airline flying another's marks (a subsidiary
 // using its parent's logo) would only repeat that icon
