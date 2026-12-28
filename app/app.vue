@@ -48,8 +48,8 @@ useSeoMeta({
   ogSiteName: name,
   ogTitle: name,
   ogDescription: description,
+  // No twitter:title or twitter:description here: X falls back to each page's
+  // og:title and og:description, which these would hide
   twitterCard: 'summary_large_image',
-  twitterTitle: name,
-  twitterDescription: description,
 })
 </script>
