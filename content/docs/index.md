@@ -1,5 +1,8 @@
 ---
 title: Introduction
+# Shared links and search results show it without the docs around it
+seo:
+  title: Documentation
 description: Airline and alliance logos, icons and tails as SVG, with each airline's codes, country, hubs and brand color. Pick the way in that fits where you show them.
 ---
 
