@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ogBoard } from '~/utils/og-board'
+
 // Social card for an airline page, on the departure-board dark of the
 // site's own card: its logo on a square white tile washed with its color,
 // beside its name, codes and country. Rendered once per airline at build
@@ -27,7 +29,7 @@ const nameSize = Math.min(72, Math.floor(TEXT_WIDTH / (name.length * 0.5)))
 <template>
   <div
     class="flex h-full w-full font-sans flex-row items-center p-20"
-    :style="{ backgroundColor: '#1f242b', color: '#ecebe4' }"
+    :style="ogBoard"
   >
     <div
       class="flex h-[320px] w-[320px] rounded-3xl"

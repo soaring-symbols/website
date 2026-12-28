@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ogBoard } from '~/utils/og-board'
+
 // Social card for the site's own pages: a title on the departure-board
 // dark, with the wayfinding yellow as the one accent
 const {
@@ -13,7 +15,7 @@ const {
 <template>
   <div
     class="flex h-full w-full font-sans flex-col justify-between p-20"
-    :style="{ backgroundColor: '#1f242b', color: '#ecebe4' }"
+    :style="ogBoard"
   >
     <!-- The mark as the header shows it in dark mode, about 1.4 times the
          text's size. Overpass sits its capitals 0.1em high, so the mark
