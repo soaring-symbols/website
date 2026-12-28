@@ -20,7 +20,7 @@
                 :loading="moving ? 'eager' : 'lazy'"
                 class="w-full max-w-22 transition-transform group-hover:-translate-y-1"
               />
-              <span class="code">{{ airline.iata }}</span>
+              <span class="code">{{ airline.iata ?? '--' }}</span>
             </NuxtLink>
           </UTooltip>
         </div>

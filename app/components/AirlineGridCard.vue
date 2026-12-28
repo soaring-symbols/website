@@ -35,7 +35,7 @@
          cargo, and that it no longer does) in the chips the airline and
          alliance pages use -->
     <template #footer>
-      <FlapText :text="airline.iata ?? ''" :length="2" class="code" />
+      <FlapText :text="airline.iata ?? '--'" :length="2" class="code" />
       <span class="flex min-w-0 flex-col gap-2">
         <component :is="heading" class="truncate font-bold text-highlighted">
           {{ airline.name }}

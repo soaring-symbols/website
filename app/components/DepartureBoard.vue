@@ -29,7 +29,11 @@
           >
             <!-- A blank flap between columns, as on a real board, so the
                  row is one unbroken strip -->
-            <FlapText class="col-iata" :text="airline.iata ?? ''" :length="2" />
+            <FlapText
+              class="col-iata"
+              :text="airline.iata ?? '--'"
+              :length="2"
+            />
             <FlapText class="col-sep" text="" :length="1" aria-hidden="true" />
             <FlapText class="col-name" :text="airline.name" :length="22" />
             <FlapText class="col-sep" text="" :length="1" aria-hidden="true" />

@@ -58,7 +58,9 @@
         <dl class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
           <div>
             <dt class="text-muted">IATA code</dt>
-            <dd class="font-semibold text-highlighted">{{ airline.iata }}</dd>
+            <dd class="font-semibold text-highlighted">
+              {{ airline.iata ?? '—' }}
+            </dd>
           </div>
           <div>
             <dt class="text-muted">ICAO code</dt>

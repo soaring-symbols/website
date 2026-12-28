@@ -69,7 +69,10 @@ function summarize(airline: Airline, origin: string) {
 // current holders first
 function matchScore(airline: Airline, query: string, holders: Airline[]) {
   const holds = holders.includes(airline)
-  if (holds && [airline.iata, airline.icao].some((c) => lower(c) === query)) {
+  if (
+    holds &&
+    [airline.iata, airline.icao].some((c) => c && lower(c) === query)
+  ) {
     return 4
   }
   const names = [
