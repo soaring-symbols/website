@@ -75,31 +75,9 @@
         />
       </template>
 
-      <ul class="icon-wall">
-        <li v-for="airline in withIcons" :key="airline.slug">
-          <!-- The name on hover or keyboard focus, right away -->
-          <UTooltip :text="airline.name" :delay-duration="0">
-            <NuxtLink
-              :to="`/airlines/${airline.slug}`"
-              class="grid aspect-square place-items-center rounded-lg bg-tile p-3 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-primary"
-              :class="
-                darkTile(airline, 'icon')
-                  ? 'dark:bg-tile-dark dark:hover:bg-neutral-800'
-                  : 'dark:hover:bg-slate-200'
-              "
-            >
-              <ThemedMark
-                :airline="airline"
-                type="icon"
-                :alt="airline.name"
-                class="size-full object-contain"
-              />
-            </NuxtLink>
-          </UTooltip>
-        </li>
-      </ul>
+      <IconLens :airlines="withIcons" />
 
-      <!-- On phones the wall stops after a few rows (see .icon-wall) -->
+      <!-- The header's link, on phones -->
       <UButton
         to="/airlines"
         :label="`See all ${withIcons.length} icons`"
@@ -112,7 +90,7 @@
       />
     </UPageSection>
 
-    <!-- The tails, standing in a row like aircraft at their stands: every
+    <!-- The tails, parked at their gates: every
          tail is drawn on one fin, so their roots line up on their own -->
     <UPageSection>
       <template #header>
@@ -139,36 +117,11 @@
            (JAL) in sight, and in dark mode it turns to the departure board
            and every tail to its -dark file -->
       <div class="rounded-lg bg-code">
-        <!-- On phones the row stops after five rows (see .tail-row) -->
-        <ul
-          class="tail-row"
-          :class="{ 'tail-row-capped': withTails.length > TAILS_ON_PHONES }"
-        >
-          <li v-for="airline in withTails" :key="airline.slug">
-            <UTooltip :text="airline.name" :delay-duration="0">
-              <NuxtLink
-                :to="`/airlines/${airline.slug}`"
-                class="group flex flex-col items-center focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <span class="stand">
-                  <ThemedMark
-                    :airline="airline"
-                    type="tail"
-                    :alt="airline.name"
-                    class="w-full transition-transform group-hover:-translate-y-1"
-                  />
-                </span>
-                <span class="stand-code">{{ airline.iata }}</span>
-              </NuxtLink>
-            </UTooltip>
-          </li>
-        </ul>
+        <TailGates :airlines="withTails" />
       </div>
 
-      <!-- On phones, when the row stops short (see .tail-row), the rest
-           are on the airlines page, filtered to those with a tail -->
+      <!-- On phones, the airlines page filtered to those with a tail -->
       <UButton
-        v-if="withTails.length > TAILS_ON_PHONES"
         to="/airlines?tail=true"
         :label="`See all ${withTails.length} tails`"
         trailing-icon="solar:arrow-right-linear"
@@ -383,8 +336,6 @@ const withIcons = airlines.filter((a) => !a.marks && hasAsset(a, 'icon'))
 
 // One stand per drawn tail, for the same reason
 const withTails = airlines.filter((a) => !a.marks && hasAsset(a, 'tail'))
-// Five rows of four on phones; .tail-row's nth-child below matches it
-const TAILS_ON_PHONES = 20
 
 // The first row of the departure board, set here so the pass renders
 // the same on the server and in the browser
@@ -464,82 +415,6 @@ const steps = [
 </script>
 
 <style scoped>
-.icon-wall {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
-  gap: 0.5rem;
-}
-
-/* On phones the whole wall runs to some twenty rows: show the first
-   thirty icons, fading out, and leave the rest to /airlines. Thirty fills
-   every row at five and six columns, what phones 360-430px wide get */
-@media (width < 40rem) {
-  .icon-wall {
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  }
-
-  .icon-wall > li:nth-child(n + 31) {
-    display: none;
-  }
-}
-
-/* Twelve tails to a row at most, fewer where the page is narrower, each
-   column as wide as the panel allows so no wide margin is left at its
-   sides; the rows after the first start at the left like a grid's */
-.tail-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 1.5rem 1rem 0.75rem;
-  row-gap: 0.75rem;
-}
-
-@media (width >= 40rem) {
-  .tail-row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-
-@media (width >= 48rem) {
-  .tail-row {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-}
-
-@media (width >= 64rem) {
-  .tail-row {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-}
-
-.tail-row > li {
-  padding-inline: 0.375rem;
-}
-
-/* On phones, five rows of four (TAILS_ON_PHONES): the rest are hidden and,
-   only when some are, the last row fades out to say the row goes on */
-@media (width < 40rem) {
-  .tail-row > li:nth-child(n + 21) {
-    display: none;
-  }
-
-  .tail-row-capped {
-    mask-image: linear-gradient(to bottom, #000 75%, transparent);
-  }
-}
-
-.stand {
-  display: block;
-  width: 100%;
-  max-width: 5.5rem;
-}
-
-.stand-code {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  color: color-mix(in srgb, var(--code-ink) 60%, transparent);
-}
-
 .step-number {
   --flap: 2rem;
 }
