@@ -1,3 +1,9 @@
+## 2027-01-01
+
+An airline can have no `iata`: IATA gave some, such as Vietstar Airlines, no code.
+
+- `search_airlines` and `get_airline` leave it out for them, and always give the `icao`.
+
 ## 2026-12-11
 
 Alliances list the airlines that left them, and searches go further.

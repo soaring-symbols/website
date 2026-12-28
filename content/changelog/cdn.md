@@ -4,6 +4,7 @@ Links to `soaring-symbols@1.0` get new airlines and fixed marks, with nothing re
 
 - Links to `soaring-symbols@0.6` keep working but get no new airlines, so move them to `@1.0`
 - `soaring-symbols@1` follows every 1.x release, minor ones included, which can remove a mark
+- In `airlines.json`, an airline IATA gave no code has no `iata`, while every one has an `icao`
 
 ## 2026-11-04
 

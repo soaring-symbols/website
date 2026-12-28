@@ -6,7 +6,7 @@ seo:
 description: Airline and alliance logos, icons and tails as SVG, with each airline's codes, country, hubs and brand color. Pick the way in that fits where you show them.
 ---
 
-Soaring Symbols is a curated collection of airline marks. Every mark is an optimized SVG on a square canvas, in color, often in one color (`-mono`) and for dark backgrounds (`-dark`). Every airline comes with its IATA and ICAO codes, callsign, country, hubs, alliance, founding year and brand color, and with the logos it used before.
+Soaring Symbols is a curated collection of airline marks. Every mark is an optimized SVG on a square canvas, in color, often in one color (`-mono`) and for dark backgrounds (`-dark`). Every airline comes with its ICAO code, its IATA code if it has one, callsign, country, hubs, alliance, founding year and brand color, and with the logos it used before.
 
 ## Choose a way in
 

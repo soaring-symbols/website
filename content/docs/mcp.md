@@ -69,7 +69,7 @@ Every tool only reads. The ones that answer with data return it as JSON text and
 
 ### search_airlines
 
-Finds airlines by name, another name they go by, a former name, IATA or ICAO code or callsign, best matches first, and returns a short summary of each. An airline holding the code comes before one that held it before, and for a code two airlines share, the one IATA gave it first. Call `get_airline` for the full entry.
+Finds airlines by name, another name they go by, a former name, IATA or ICAO code or callsign, best matches first, and returns a short summary of each. An airline holding the code comes before one that held it before, and for a code two airlines share, the one IATA gave it first. An airline IATA gave no code has no `iata`, but always an `icao`. Call `get_airline` for the full entry.
 
 | Parameter | What it does |
 | :--- | :--- |

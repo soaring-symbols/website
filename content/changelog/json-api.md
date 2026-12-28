@@ -1,3 +1,9 @@
+## 2027-01-01
+
+An airline can have no `iata`: IATA gave some, such as Vietstar Airlines, no code.
+
+- Check for it before you use it, or use `icao`, which every airline has.
+
 ## 2026-12-09
 
 `?business_model=low-cost` lists only the airlines of one business model, and each airline has its `business_model`.
