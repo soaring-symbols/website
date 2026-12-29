@@ -96,27 +96,34 @@
       </div>
     </div>
 
-    <div class="mt-6 flex items-center gap-3 text-sm text-muted" role="status">
-      <span>
-        <template v-if="filtered.length === total">
-          All {{ total }} airlines
-        </template>
-        <template v-else>
-          {{ filtered.length }} of {{ total }} airlines
-        </template>
-        <template v-if="selectedLetter">
-          under {{ NATO_ALPHABET[letters.indexOf(selectedLetter)] }}
-        </template>
-      </span>
-      <UButton
-        v-if="hasFilters"
-        label="Clear filters"
-        variant="link"
-        size="sm"
-        class="p-0"
-        :ui="{ label: 'block' }"
-        @click="resetFilters"
-      />
+    <div
+      class="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm text-muted"
+    >
+      <div class="flex items-center gap-3" role="status">
+        <span>
+          <template v-if="filtered.length === total">
+            All {{ total }} airlines
+          </template>
+          <template v-else>
+            {{ filtered.length }} of {{ total }} airlines
+          </template>
+          <template v-if="selectedLetter">
+            under {{ NATO_ALPHABET[letters.indexOf(selectedLetter)] }}
+          </template>
+        </span>
+        <UButton
+          v-if="hasFilters"
+          label="Clear filters"
+          variant="link"
+          size="sm"
+          class="p-0"
+          :ui="{ label: 'block' }"
+          @click="resetFilters"
+        />
+      </div>
+
+      <!-- What the next release brings, on the changelog's ticket -->
+      <NextReleaseLink v-if="nextAirlines.length" :airlines="nextAirlines" />
     </div>
 
     <!-- Four passes a row from xl, over the grid's three -->
@@ -133,7 +140,10 @@
       />
     </UPageGrid>
 
-    <div v-else class="mt-10 max-w-md rounded-xl bg-surface p-8">
+    <div
+      v-else-if="!nextMatches.length"
+      class="mt-10 max-w-md rounded-xl bg-surface p-8"
+    >
       <h2 class="text-lg font-bold text-highlighted">No airlines match</h2>
       <p class="mt-2 text-toned">
         Try a shorter name or a two-letter IATA code, or clear the filters to
@@ -147,6 +157,18 @@
         @click="resetFilters"
       />
     </div>
+
+    <!-- Searched for but not released yet: apart from the collection, with
+         no files or links until then -->
+    <section v-if="nextMatches.length" class="mt-10">
+      <h2 class="text-lg font-bold text-highlighted">
+        Available in the next release
+      </h2>
+      <p class="mt-1 mb-4 text-sm text-muted">
+        In the collection, but not in a release of the package yet.
+      </p>
+      <NextAirlineList :airlines="nextMatches" class="max-w-3xl" />
+    </section>
 
     <USlideover
       v-model:open="detailOpen"
@@ -345,7 +367,7 @@ const hasFilters = computed(
 )
 
 // Every filter but the letter, which decides which letters can be picked
-const beforeLetter = computed(() => {
+function applyFilters(airlines) {
   let list = airlines
 
   if (search.value.trim()) list = searchAirlines(list, search.value)
@@ -378,18 +400,25 @@ const beforeLetter = computed(() => {
   }
 
   return list
-})
+}
+
+const beforeLetter = computed(() => applyFilters(airlines))
 
 const availableLetters = computed(
   () => new Set(beforeLetter.value.map((a) => initialOf(a.name))),
 )
 
-const filtered = computed(() =>
+const underLetter = (list) =>
   selectedLetter.value
-    ? beforeLetter.value.filter(
-        (a) => initialOf(a.name) === selectedLetter.value,
-      )
-    : beforeLetter.value,
+    ? list.filter((a) => initialOf(a.name) === selectedLetter.value)
+    : list
+
+const filtered = computed(() => underLetter(beforeLetter.value))
+
+// The airlines waiting for the next release, and those a search finds
+const nextAirlines = useNextRelease()
+const nextMatches = computed(() =>
+  search.value.trim() ? underLetter(applyFilters(nextAirlines.value)) : [],
 )
 
 function toggleLetter(letter) {
