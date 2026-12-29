@@ -1,3 +1,11 @@
+## 2026-12-29
+
+See which airlines are coming before the package releases them.
+
+- The changelog opens with the new airlines in the next release, each with its marks, codes and colors
+- The airline search finds them too, in a group of their own
+- The footer asks Claude, ChatGPT or Google AI about Soaring Symbols
+
 ## 2026-12-09
 
 Airlines show how they sell their flights, and a code search finds its holder first.
