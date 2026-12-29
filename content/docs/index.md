@@ -6,7 +6,7 @@ seo:
 description: Airline and alliance logos, icons and tails as SVG, with each airline's codes, country, hubs and brand color. Pick the way in that fits where you show them.
 ---
 
-Soaring Symbols is a curated collection of airline marks. Every mark is an optimized SVG on a square canvas, in color, often in one color (`-mono`) and for dark backgrounds (`-dark`). Every airline comes with its IATA and ICAO codes, callsign, country, hubs, alliance, founding year and brand color, and with the logos it used before.
+Soaring Symbols is a curated collection of airline marks. Every mark is an optimized SVG on a square canvas, in color, often in one color (`-mono`) and for dark backgrounds (`-dark`). Every airline comes with its ICAO code, its IATA code if it has one, callsign, country, hubs, alliance, founding year and brand color, and with the logos it used before.
 
 ## Choose a way in
 
@@ -42,7 +42,7 @@ Not every airline has every mark: the data says which files exist (`assets`), so
 
 ## Versions
 
-The package uses plain `0.x` versions. A patch release (`0.6.2` → `0.6.3`) adds airlines and fixes marks without breaking anything; a minor release (`0.6` → `0.7`) may rename or remove a field or a file, and says so in its release notes. Link a release line such as `soaring-symbols@0.6` to get fixes as they come, or an exact release to keep every file as it is. The [changelog](/changelog) lists each release.
+A patch release (`1.0.0` → `1.0.1`) adds airlines and fixes marks. A minor release (`1.0` → `1.1`) can remove data, such as an airline or a mark, and names it in its release notes. Only a major release (`1.x` → `2.0`) changes the fields, the file layout or the functions. Link `soaring-symbols@1.0` to get new airlines and fixes with nothing removed, `soaring-symbols@1` to follow minor releases too, or an exact release to keep every file as it is ([CDN versions](/docs/cdn#versions)). The [changelog](/changelog) lists each release.
 
 ## Using the marks
 

@@ -223,9 +223,9 @@ const raycastReleases = useRaycastChangelog(() => tab.value === 'ecosystem')
 // The changes written in content/changelog, one file per app, read while
 // prerendering; only their entries go into the page's payload
 const { data: written } = await useAsyncData('ecosystem-changelog', async () =>
-  (
-    await queryCollection('changelog').select('stem', 'group', 'body').all()
-  ).flatMap(changelogEntries),
+  (await queryCollection('changelog').select('stem', 'body').all()).flatMap(
+    changelogEntries,
+  ),
 )
 const changes = computed(() =>
   withAppReleases(

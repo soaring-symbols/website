@@ -1,21 +1,11 @@
 import type { MinimarkNode } from '@nuxt/content'
+import { PACKAGES_ICON } from '~/utils/usage'
 import { ecosystem } from './ecosystem'
 
 // The website isn't an ecosystem entry: it is where they are listed. Its
-// globe is Solar's bold one, filled like the apps' brand logos beside it.
-// jsDelivr and unpkg serve the same files and change together, so they
-// share one file and one ticket, under jsDelivr's icon
-const apps = new Map([
+// globe is Solar's bold one, filled like the apps' brand logos beside it
+const apps = new Map<string, Omit<EcosystemApp, 'id'>>([
   ['website', { name: 'Website', icon: 'solar:global-bold', to: '/' }],
-  [
-    'cdn',
-    {
-      name: 'jsDelivr and unpkg',
-      icon: 'simple-icons:jsdelivr',
-      to: '/ecosystem#jsdelivr',
-      terminal: 'code',
-    },
-  ],
   ...ecosystem.map(
     (entry) =>
       [
@@ -30,21 +20,37 @@ const apps = new Map([
   ),
 ])
 
-// Apps released together share a ticket on a day more than one of them
-// changes: on top, the name they go by together under one icon, and the
-// text of that day's section in content/changelog/<group>.md, what they
-// have in common; below, each app's row
-export const changelogGroups: Record<
+// Apps that change together share a file, content/changelog/<group>.md, where
+// what they have in common is written once. Each of its sections is one
+// ticket under the group's name, which the sections its apps' own files have
+// for the same day join, each app's row below. A day the group's file has no
+// section for leaves each app a ticket of its own.
+const groups: Record<
   string,
-  // scope: what goes before an app's id to make its package's name, for
-  // the heading of its list on the stub
-  { name: string; icon: string; to: string; scope?: string }
+  // apps: their ids, in the order their rows show. scope: what goes before
+  // an app's id to make its package's name, for the heading of its list on
+  // the stub
+  { name: string; icon: string; to: string; apps: string[]; scope?: string }
 > = {
   packages: {
-    name: '@soaring-symbols/react, vue and svelte',
+    name: 'Framework packages',
     scope: '@soaring-symbols/',
-    icon: 'simple-icons:npm',
+    icon: PACKAGES_ICON,
     to: '/ecosystem#react',
+    apps: ['react', 'vue', 'svelte'],
+  },
+  // The same files on both, under jsDelivr's icon
+  cdn: {
+    name: 'jsDelivr and unpkg',
+    icon: 'simple-icons:jsdelivr',
+    to: '/ecosystem#jsdelivr',
+    apps: ['jsdelivr', 'unpkg'],
+  },
+  plugins: {
+    name: 'Design plugins',
+    icon: 'solar:palette-round-bold',
+    to: '/ecosystem#design',
+    apps: ['figma', 'framer', 'webflow', 'miro', 'penpot', 'sketch'],
   },
 }
 
@@ -63,8 +69,6 @@ export interface EcosystemChange {
   // The change's anchor on the page, such as figma-2026-12-02
   id: string
   app: EcosystemApp
-  // The name of the apps it was released with, if any, such as packages
-  group?: string
   // Left out for an app not out yet
   date?: string
   // The app's launch, rather than an update to it
@@ -80,8 +84,9 @@ export interface EcosystemChange {
   items?: string[]
   // Where the rest of a release's changes are
   source?: string
-  // Its group's text that day, which the shared ticket shows on top
-  groupText?: string
+  // On a group's change, what its apps' own files add to it that day, each
+  // named as its row's heading would (`title`)
+  members?: EcosystemChange[]
 }
 
 // An app out but still in review, or in beta, keeps its ecosystem status
@@ -91,9 +96,14 @@ const statuses = new Map(
     .map((entry) => [entry.id, entry.status] as const),
 )
 
-// An id that names no app fails the build rather than showing under the
-// wrong one
+// An app, or a group under its shared name. An id that names neither fails
+// the build rather than showing under the wrong one
 function appOf(id: string): EcosystemApp {
+  const group = groups[id]
+  if (group) {
+    const { name, icon, to } = group
+    return { id, name, icon, to, terminal: appOf(group.apps[0]!).terminal }
+  }
   const app = apps.get(id)
   if (!app) throw new Error(`Unknown app in the ecosystem changelog: ${id}`)
   return { id, ...app }
@@ -117,7 +127,6 @@ function statusOf(id: string, date?: string) {
 interface ChangelogEntry {
   date: string
   app: string
-  group?: string
   text: string
   items?: string[]
 }
@@ -135,7 +144,6 @@ function textOf(node: MinimarkNode): string {
 // list, if any, its items
 export function changelogEntries(file: {
   stem: string
-  group?: string | null
   body: { value: MinimarkNode[] }
 }): ChangelogEntry[] {
   const app = file.stem.split('/').pop()!
@@ -148,7 +156,7 @@ export function changelogEntries(file: {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
         throw new Error(`Not a date in content/changelog/${app}.md: ${date}`)
       }
-      entries.push({ date, app, group: file.group ?? undefined, text: '' })
+      entries.push({ date, app, text: '' })
       continue
     }
     const entry = entries.at(-1)
@@ -170,42 +178,53 @@ export function changelogEntries(file: {
 }
 
 // Changes on the same day in the ecosystem page's order, the website first,
-// so apps released together keep the order they are listed in
+// and a group where its first app is
 const order = [...apps.keys()]
+const placeOf = (id: string) => order.indexOf(groups[id]?.apps[0] ?? id)
 
 // Every change, newest first, then each app not out yet ahead of them
 export function ecosystemChanges(written: ChangelogEntry[]): EcosystemChange[] {
-  // A group's file holds the text its apps' shared ticket shows that day
-  const groupTexts = new Map(
-    written
-      .filter((entry) => entry.app in changelogGroups)
-      .map((entry) => [`${entry.app}-${entry.date}`, entry.text]),
-  )
-  const entries = written.filter((entry) => !(entry.app in changelogGroups))
-  const changes = [...entries].sort(
-    (a, b) =>
-      b.date.localeCompare(a.date) ||
-      order.indexOf(a.app) - order.indexOf(b.app),
-  )
-
-  // An app's first change is its launch: the last of its in the list
-  const dated: EcosystemChange[] = changes.map((change) => {
-    const launch = changes.findLast((c) => c.app === change.app) === change
+  // An app's first change is its launch. A group's is one when its apps have
+  // none of their own before it (the CDNs), or launch in it (the packages)
+  const isFirst = (entry: ChangelogEntry) => {
+    const ids = [entry.app, ...(groups[entry.app]?.apps ?? [])]
+    return !written.some((e) => ids.includes(e.app) && e.date < entry.date)
+  }
+  const toChange = (entry: ChangelogEntry): EcosystemChange => {
+    const launch = isFirst(entry)
     return {
-      id: changeId(change.app, change.date),
-      app: appOf(change.app),
-      group: change.group,
-      date: change.date,
+      id: changeId(entry.app, entry.date),
+      app: appOf(entry.app),
+      date: entry.date,
       launch,
-      status: launch ? statusOf(change.app, change.date) : undefined,
-      text: change.text,
-      items: change.items,
-      groupText:
-        change.group && groupTexts.get(`${change.group}-${change.date}`),
+      status: launch ? statusOf(entry.app, entry.date) : undefined,
+      text: entry.text,
+      items: entry.items,
     }
-  })
+  }
 
-  const launched = new Set(changes.map((change) => change.app))
+  // The apps' own sections that join their group's ticket that day
+  const joined = new Set<ChangelogEntry>()
+  const membersOf = (entry: ChangelogEntry) => {
+    const { apps: ids = [], scope } = groups[entry.app] ?? {}
+    return ids.flatMap((id) => {
+      const own = written.find((e) => e.app === id && e.date === entry.date)
+      if (!own) return []
+      joined.add(own)
+      const change = toChange(own)
+      return [{ ...change, title: scope ? scope + id : change.app.name }]
+    })
+  }
+  const members = new Map(written.map((entry) => [entry, membersOf(entry)]))
+
+  const dated = written
+    .filter((entry) => !joined.has(entry))
+    .sort(
+      (a, b) => b.date.localeCompare(a.date) || placeOf(a.app) - placeOf(b.app),
+    )
+    .map((entry) => ({ ...toChange(entry), members: members.get(entry) }))
+
+  const launched = new Set(written.map((entry) => entry.app))
   const upcoming: EcosystemChange[] = ecosystem
     .filter((entry) => entry.status && entry.status !== 'Beta')
     .filter((entry) => !launched.has(entry.id))
