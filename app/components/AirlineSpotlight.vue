@@ -40,15 +40,16 @@
               </p>
             </div>
           </div>
+          <!-- Its tail, or nothing while the collection has none for it -->
           <div
-            v-if="hasAsset(airline, 'icon')"
-            class="grid size-16 shrink-0 place-items-center rounded-lg bg-tile p-3"
-            :class="darkTile(airline, 'icon')"
+            v-if="hasAsset(airline, 'tail')"
+            class="grid size-16 shrink-0 place-items-center rounded-lg bg-tile p-1.5"
+            :class="darkTile(airline, 'tail')"
             :style="{ backgroundImage: tint }"
           >
             <ThemedMark
               :airline="airline"
-              type="icon"
+              type="tail"
               loading="eager"
               class="size-full object-contain"
             />

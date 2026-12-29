@@ -210,7 +210,7 @@ import flagIcons from 'flag-icons/country.json'
 const meta = {
   title: 'Airlines',
   description:
-    'Search the collection by name or code, filter by alliance, country or type, and open any airline for its logo, icon and colors.',
+    'Search the collection by name or code, filter by alliance, country or type, and open any airline for its logo, colors and details.',
 }
 
 useSeoMeta({
