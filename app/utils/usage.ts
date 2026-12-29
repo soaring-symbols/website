@@ -92,31 +92,13 @@ export const FRAMEWORKS = [
   },
 ]
 
-// Whether the packages are in beta, on npm's beta dist-tag: their install
-// lines then name it, and the usage blocks and the ecosystem page say so.
-// False since they are stable, with soaring-symbols 1.0.0.
-export const PACKAGES_BETA = false
-
-export const PACKAGES_STATUS = PACKAGES_BETA
-  ? 'In beta: props may still change'
-  : ''
-
-// What to install for a package: its beta while in beta
-export const packageInstall = (pkg: string) =>
-  `npm install ${pkg}${PACKAGES_BETA ? '@beta' : ''}`
-
 // The framework packages' icon, wherever they are named together
 export const PACKAGES_ICON = 'solar:layers-minimalistic-bold'
 
 // The usage blocks' line on the framework packages, the same on airline and
 // alliance pages but for what finds the entry
 export function packagesFeature(findsBy: string) {
-  return [
-    `A component that ${findsBy} and shows the mark you pick, with the data in your bundle and none of the SVGs.`,
-    PACKAGES_STATUS && `${PACKAGES_STATUS}.`,
-  ]
-    .filter(Boolean)
-    .join(' ')
+  return `A component that ${findsBy} and shows the mark you pick, with the data in your bundle and none of the SVGs.`
 }
 
 // The React, Vue and Svelte tabs: one component from the framework
@@ -149,8 +131,7 @@ export function usageComponentTabs(
       items: [
         {
           label: 'Install',
-          code: packageInstall(pkg),
-          result: PACKAGES_STATUS ? `// ${PACKAGES_STATUS}` : undefined,
+          code: `npm install ${pkg}`,
         },
         {
           label: 'Use',

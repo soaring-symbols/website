@@ -1,5 +1,5 @@
 import { version } from 'soaring-symbols/package.json'
-import { FRAMEWORKS, PACKAGES_BETA, packageInstall } from '~/utils/usage'
+import { FRAMEWORKS } from '~/utils/usage'
 
 // The release line of the package the site is built with, e.g. '0.5' for
 // 0.5.2: each minor release is a new line, so the copy follows the
@@ -215,14 +215,13 @@ function frameworkPackage({
     icon: FRAMEWORK_ICONS[id]!,
     group: 'code',
     description: FRAMEWORK_DESCRIPTIONS[id]!,
-    status: PACKAGES_BETA ? 'Beta' : undefined,
     details: PACKAGE_DETAILS,
     examples: [
       {
         id: 'usage',
         label: 'Usage',
         items: [
-          { label: 'Install', code: packageInstall(pkg) },
+          { label: 'Install', code: `npm install ${pkg}` },
           {
             label: 'Use',
             code: file(`import { AirlineLogo, AllianceLogo } from '${pkg}'`, [
