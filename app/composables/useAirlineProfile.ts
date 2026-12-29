@@ -65,10 +65,20 @@ export function useAirlineProfile(source: MaybeRefOrGetter<Airline>) {
     ].filter((row) => row.airlines.length)
   })
 
+  // Every color its marks are drawn in, the logo's first. White only on the
+  // tail is left out: most tails have it, and it is rarely a brand color
   const colors = computed(() => {
-    const { logo, icon } = airline.value.assets
+    const { logo, icon, tail, ...assets } = airline.value.assets
+    const tailColors = tail?.colors.filter((color) => color !== '#ffffff')
 
-    return [...new Set([...(logo?.colors ?? []), ...(icon?.colors ?? [])])]
+    return [
+      ...new Set([
+        ...(logo?.colors ?? []),
+        ...(icon?.colors ?? []),
+        ...(assets['logo-stacked']?.colors ?? []),
+        ...(tailColors ?? []),
+      ]),
+    ]
   })
 
   const showAllColors = ref(false)

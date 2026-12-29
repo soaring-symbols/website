@@ -211,7 +211,7 @@
         </div>
       </dl>
 
-      <!-- The colors drawn in its logo and icon, each copied on click -->
+      <!-- The colors drawn in its marks, each copied on click -->
       <section v-if="colors.length" aria-labelledby="brand-colors">
         <h2 id="brand-colors" class="mb-2.5 text-sm font-semibold text-muted">
           Brand colors
