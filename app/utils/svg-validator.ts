@@ -1,4 +1,3 @@
-import slugify from 'slugify'
 import type { SvgValidation } from 'soaring-symbols/svg-validator'
 
 export type { SvgValidation }
@@ -70,10 +69,10 @@ export function flagNearMisses(
   checks: SvgValidation[],
   type: 'logo' | 'icon',
   bbox: DOMRect | null,
-  source = '',
+  source: string,
   // Where the file goes in the repository, for the command; `<slug>` stands
   // for an airline not known yet
-  target = 'airlines/<slug>/icon.svg',
+  target: string,
 ): (SvgValidation & {
   hint?: string
   commands?: { label: string; code: string }[]
@@ -176,13 +175,6 @@ export function detectAssetType(
   if (size === 64) return { type: 'logo', source: 'viewBox' }
 
   return null
-}
-
-// The folder name an airline's files go in, made as the package's toSlug()
-// makes it: "T'way Air" gives 'tway-air', "Jet2.com" 'jet2com'. The
-// catalog's own slug wins for an airline it has.
-export function airlineSlug(name: string): string {
-  return slugify(name, { lower: true, strict: true })
 }
 
 // What an upload is in the repo: a logo, stacked logo, icon or tail. A tail

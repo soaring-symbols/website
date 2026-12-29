@@ -5,7 +5,7 @@ import type { NextAirline } from '../../server/utils/next-release'
 // could name airlines released since. Empty until then, or when it can't be
 // read.
 export function useNextRelease() {
-  const airlines = ref<NextAirline[]>([])
+  const airlines = shallowRef<NextAirline[]>([])
   const route = useRoute()
 
   async function read() {

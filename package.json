@@ -20,7 +20,7 @@
   },
   "scripts": {
     "build": "nuxt build",
-    "predev": "node scripts/predev.mjs",
+    "predev": "node scripts/use-local-package.mjs --restore",
     "dev": "nuxt dev",
     "dev:local": "node scripts/use-local-package.mjs --dev",
     "generate": "nuxt generate",

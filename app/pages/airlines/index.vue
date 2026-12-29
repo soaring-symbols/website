@@ -367,9 +367,7 @@ const hasFilters = computed(
 )
 
 // Every filter but the letter, which decides which letters can be picked
-function applyFilters(airlines) {
-  let list = airlines
-
+function applyFilters(list) {
   if (search.value.trim()) list = searchAirlines(list, search.value)
 
   if (isBusinessModel(selectedType.value)) {

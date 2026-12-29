@@ -22,17 +22,6 @@ export function svgToJsx(svg: string) {
     .replace(/\sclass=/g, ' className=')
 }
 
-// A data URI for CSS or an <img>: double quotes become single ones and only
-// the characters a URI can't hold are escaped, so it stays short and
-// readable, unlike base64
-export function svgToDataUri(svg: string) {
-  const body = svg
-    .replace(/"/g, "'")
-    .replace(/[\r\n%#()<>?[\\\]^`{|}]/g, encodeURIComponent)
-
-  return `data:image/svg+xml,${body}`
-}
-
 // A PNG the given width, the height following the viewBox. The SVG gets that
 // size written on its root first: without one, browsers draw it at 300×150
 export async function svgToPng(svg: string, width: number) {

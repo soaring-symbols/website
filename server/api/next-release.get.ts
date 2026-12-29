@@ -11,13 +11,26 @@ export default defineEventHandler(async (event) => {
         .filter(Boolean)
     : []
 
+  // Cloudflare's cache at the edge, so that not every visitor has the list
+  // put together again; Node has none
+  const cache = import.meta.dev
+    ? undefined
+    : (globalThis.caches as { default?: Cache } | undefined)?.default
+  const key = new URL('/api/next-release', getRequestURL(event)).href
+  const cached = await cache?.match(key)
+  if (cached) return cached
+
   try {
     const airlines = await readNextRelease(
       listAirlines().map(({ slug }) => slug),
       pretend,
     )
-    setResponseHeader(event, 'cache-control', 'public, max-age=300')
-    return { airlines }
+    const response = Response.json(
+      { airlines },
+      { headers: { 'cache-control': 'public, max-age=300' } },
+    )
+    await cache?.put(key, response.clone())
+    return response
   } catch (error) {
     console.error('Next release:', error)
     throw createError({

@@ -1,10 +1,10 @@
 // Puts a local build of soaring-symbols into node_modules, so the dev server
 // shows airlines and SVGs that aren't released yet. `bun run dev:local` runs
-// it before `nuxt dev`; the next `bun run dev` brings back the release from
-// npm (predev.mjs), and so does `bun install --force` (a plain `bun install`
-// keeps the copy, since the version matches).
+// it before `nuxt dev`; the next `bun run dev` brings back the release, kept
+// beside the copy as dist.release, with --restore.
 //
 //   node scripts/use-local-package.mjs [--no-build] [--dev [nuxt dev options]]
+//   node scripts/use-local-package.mjs --restore
 //
 // The package is read from ../soaring-symbols, or SOARING_SYMBOLS_PATH.
 // Without --no-build it runs `npm run build` there first, which also runs the
@@ -21,6 +21,7 @@ import {
   cpSync,
   existsSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from 'node:fs'
@@ -34,6 +35,32 @@ const packageDir = resolve(
   process.env.SOARING_SYMBOLS_PATH ?? '../soaring-symbols',
 )
 const args = process.argv.slice(2)
+
+const require = createRequire(import.meta.url)
+const target = resolve(
+  dirname(require.resolve('soaring-symbols/package.json')),
+  'dist',
+)
+// The release's dist while a local build is in its place
+const release = `${target}.release`
+
+// Vite would otherwise keep serving the copy it bundled before
+const clearViteCache = () =>
+  rmSync(resolve(root, 'node_modules/.cache/vite'), {
+    recursive: true,
+    force: true,
+  })
+
+if (args.includes('--restore')) {
+  if (existsSync(release)) {
+    rmSync(target, { recursive: true, force: true })
+    renameSync(release, target)
+    clearViteCache()
+    console.log('Put the release of soaring-symbols back.')
+  }
+  process.exit(0)
+}
+
 const build = !args.includes('--no-build')
 const dev = args.includes('--dev')
 // Anything else goes to `nuxt dev`, as `bun run dev:local -o` opens a tab
@@ -60,11 +87,7 @@ if (!existsSync(source)) {
   process.exit(1)
 }
 
-const require = createRequire(import.meta.url)
-const target = resolve(
-  dirname(require.resolve('soaring-symbols/package.json')),
-  'dist',
-)
+if (!existsSync(release)) renameSync(target, release)
 rmSync(target, { recursive: true, force: true })
 cpSync(source, target, { recursive: true })
 
@@ -82,14 +105,10 @@ for (const file of ['index.js', 'index.cjs']) {
   }
   writeFileSync(path, code.replace(CDN_URL, "const CDN_URL = ''"))
 }
-// Vite would otherwise keep serving the copy it bundled before
-rmSync(resolve(root, 'node_modules/.cache/vite'), {
-  recursive: true,
-  force: true,
-})
+clearViteCache()
 
 console.log(`Copied ${source} to ${target}, marks linked to the dev server.`)
-console.log('The next `bun run dev` goes back to the release from npm.')
+console.log('The next `bun run dev` goes back to the release.')
 
 if (dev) {
   const env = { ...process.env, SOARING_SYMBOLS_PATH: packageDir }
