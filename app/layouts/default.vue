@@ -150,8 +150,9 @@
       </UContainer>
     </main>
 
-    <!-- Whose the marks are and the pages the header has no room for, then
-         the copyright and the project's GitHub and npm on one row -->
+    <!-- Whose the marks are and AI assistants to ask, beside the pages the
+         header has no room for, then the copyright and the project's GitHub
+         and npm on one row -->
     <UFooter
       :ui="{
         root: 'border-t border-default',
@@ -165,28 +166,58 @@
     >
       <template #top>
         <UContainer>
-          <p class="max-w-3xl text-sm text-pretty text-muted">
-            Logos and icons are shown for reference. The trademarks belong to
-            their airlines; Soaring Symbols claims no ownership of them. Read
-            the
-            <ULink
-              :to="DISCLAIMER_URL"
-              class="underline underline-offset-2 hover:text-highlighted"
-              >disclaimer</ULink
-            >
-            before using them.
-          </p>
-          <nav class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-            <ULink
-              v-for="link in footerLinks"
-              :key="link.label"
-              :to="link.to"
-              :target="link.target"
-              class="hover:text-highlighted"
-            >
-              {{ link.label }}
-            </ULink>
-          </nav>
+          <UFooterColumns
+            :columns="footerColumns"
+            :ui="{
+              root: 'grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16 xl:grid-cols-[3fr_2fr] xl:gap-16',
+              left: 'mb-0',
+              center: 'grid grid-flow-row grid-cols-2 xl:col-span-1',
+              label: 'text-highlighted',
+              list: 'mt-3 space-y-2',
+            }"
+          >
+            <template #left>
+              <p class="flex items-center gap-2.5">
+                <FlapText text="SS" :length="2" class="brand-mark" />
+                <span
+                  class="cap-center text-lg font-extrabold tracking-tight text-highlighted"
+                >
+                  Soaring Symbols
+                </span>
+              </p>
+              <p class="mt-3 max-w-xl text-sm text-pretty text-muted">
+                Logos and icons are shown for reference. The trademarks belong
+                to their airlines; Soaring Symbols claims no ownership of them.
+                Read the
+                <ULink
+                  :to="DISCLAIMER_URL"
+                  class="underline underline-offset-2 hover:text-highlighted"
+                  >disclaimer</ULink
+                >
+                before using them.
+              </p>
+
+              <!-- Each opens the assistant in a new tab with the question
+                   written; nothing is sent before the click -->
+              <h3 class="mt-6 text-sm font-semibold text-highlighted">
+                Ask AI about Soaring Symbols
+              </h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li v-for="link in askAiLinks" :key="link.label">
+                  <UButton
+                    variant="outline"
+                    size="sm"
+                    target="_blank"
+                    :to="link.to"
+                    :icon="link.icon"
+                    :label="link.label"
+                    :aria-label="`Ask ${link.label} about Soaring Symbols`"
+                    :ui="{ base: 'ring-default', label: 'block' }"
+                  />
+                </li>
+              </ul>
+            </template>
+          </UFooterColumns>
         </UContainer>
       </template>
 
@@ -319,18 +350,52 @@ const mobileNav = computed(() =>
 // Links off the site, set apart below the pages. The header's Sponsor and
 // Disclaimer buttons have no room on phones, so they are listed here
 // Pages the header has no room for; the rest are a click away up there
-const footerLinks = [
-  { label: 'Changelog', to: '/changelog' },
-  { label: 'Brand', to: '/brand' },
-  { label: 'Used by', to: '/used-by' },
-  { label: 'Contributing', to: CONTRIBUTING_URL },
+const footerColumns = [
   {
-    label: 'Sponsor',
-    to: 'https://github.com/sponsors/soaring-symbols',
-    target: '_blank',
+    label: 'Project',
+    children: [
+      { label: 'Changelog', to: '/changelog' },
+      { label: 'Used by', to: '/used-by' },
+      { label: 'Contributing', to: CONTRIBUTING_URL },
+      {
+        label: 'Sponsor',
+        to: 'https://github.com/sponsors/soaring-symbols',
+        target: '_blank',
+      },
+    ],
   },
-  { label: 'Privacy', to: '/privacy' },
-  { label: 'Terms', to: '/terms' },
+  {
+    label: 'About',
+    children: [
+      { label: 'Brand', to: '/brand' },
+      { label: 'Privacy', to: '/privacy' },
+      { label: 'Terms', to: '/terms' },
+    ],
+  },
+]
+
+// llms.txt is written for assistants, so they answer from it
+const AI_QUESTION = encodeURIComponent(
+  'Read https://soaringsymbols.org/llms.txt, then tell me what Soaring Symbols is and how I can use its airline logos in my project.',
+)
+const askAiLinks = [
+  {
+    label: 'Claude',
+    icon: 'simple-icons:claude',
+    to: `https://claude.ai/new?q=${AI_QUESTION}`,
+  },
+  {
+    label: 'ChatGPT',
+    icon: 'simple-icons:openai',
+    to: `https://chatgpt.com/?q=${AI_QUESTION}`,
+  },
+  {
+    // Google Search's AI Mode, which runs on Gemini: the Gemini app itself
+    // ignores a question in the link (December 2026)
+    label: 'Google AI',
+    icon: 'simple-icons:googlegemini',
+    to: `https://www.google.com/search?udm=50&q=${AI_QUESTION}`,
+  },
 ]
 
 const footerIcons = [
