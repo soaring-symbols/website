@@ -1,4 +1,4 @@
-## 2027-01-01
+## 2026-12-29
 
 Links to `soaring-symbols@1.0` get new airlines and fixed marks, with nothing removed.
 

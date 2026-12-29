@@ -1,4 +1,4 @@
-## 2027-01-01
+## 2026-12-29
 
 Out of beta with version 1.0.0: from now on, props change only in a major release.
 

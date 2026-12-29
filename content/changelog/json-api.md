@@ -1,4 +1,4 @@
-## 2027-01-01
+## 2026-12-29
 
 An airline can have no `iata`: IATA gave some, such as Vietstar Airlines, no code.
 

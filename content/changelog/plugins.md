@@ -1,4 +1,4 @@
-## 2027-01-01
+## 2026-12-29
 
 Search in the Figma, Framer, Webflow, Miro, Penpot and Sketch plugins finds airlines by more than their name and codes.
 
