@@ -52,7 +52,7 @@ export function precisionHint(source: string, target: string) {
     }
   const next = precision + 1
   return {
-    hint: `Written at ${precision} decimals, which often leaves this. In the soaring-symbols repository, put the original file (before any fix) at ${target}, fix it at ${next} decimals and check the result here:`,
+    hint: `Written at ${precision} decimals, which often leaves this. In the soaring-symbols repository, put the original file (before any fix) at ${target}, fix it at ${next} decimals and check the result here${target.includes('<slug>') ? ' (pick the airline above to fill in <slug>)' : ''}:`,
     commands: [
       {
         label: 'Lint',
@@ -71,8 +71,9 @@ export function flagNearMisses(
   type: 'logo' | 'icon',
   bbox: DOMRect | null,
   source = '',
-  // Where the file goes in the repository, for the command
-  target = 'icon.svg',
+  // Where the file goes in the repository, for the command; `<slug>` stands
+  // for an airline not known yet
+  target = 'airlines/<slug>/icon.svg',
 ): (SvgValidation & {
   hint?: string
   commands?: { label: string; code: string }[]

@@ -234,7 +234,9 @@ const allChecks = computed(() => {
     type.value,
     candidate.bbox.value,
     candidate.content.value ?? '',
-    repoPath.value ?? fileName.value,
+    // Always a path from the repository's root, so the commands read the same
+    // before an airline is picked
+    repoPath.value ?? `airlines/<slug>/${fileName.value}`,
   )
 })
 
