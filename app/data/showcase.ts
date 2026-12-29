@@ -54,6 +54,29 @@ export const showcase: ShowcaseEntry[] = [
     source: 'https://github.com/amandeep-oss/BoardingPassScanner',
   },
   {
+    id: 'briefingx',
+    name: 'BriefingX',
+    author: { name: 'ritiiqmsfs', to: 'https://github.com/ritiiqmsfs' },
+    icon: 'solar:checklist-minimalistic-linear',
+    description:
+      'Departure and arrival briefings for MSFS 2024 and X-Plane 12 from your SimBrief flight plan, with the airline’s Soaring Symbols logo in the top bar.',
+    link: {
+      label: 'Download',
+      to: 'https://github.com/ritiiqmsfs/BriefingX/releases/latest',
+    },
+    source: 'https://github.com/ritiiqmsfs/BriefingX',
+  },
+  {
+    id: 'flightcost',
+    name: 'FlightCost',
+    author: { name: 'BormatovD', to: 'https://github.com/BormatovD' },
+    icon: 'solar:calculator-minimalistic-linear',
+    description:
+      'What a flight costs to operate and the fare it breaks even at, with route network planning and demand forecasts, bundling airline icons from Soaring Symbols.',
+    link: { label: 'Website', to: 'https://flightcost.app' },
+    source: 'https://github.com/BormatovD/FlightCost',
+  },
+  {
     id: 'flightdesk',
     name: 'FlightDesk',
     author: { name: 'BadWasabeee', to: 'https://github.com/BadWasabeee' },
@@ -162,7 +185,7 @@ export const showcase: ShowcaseEntry[] = [
     icon: 'solar:suitcase-linear',
     description:
       'A trip planner that turns booking emails into trips, for the web and Android, showing each flight’s airline by its icon.',
-    source: 'https://github.com/mikelward/travelmo',
+    link: { label: 'Website', to: 'https://travelmo.app' },
   },
   {
     id: 'travstats',
