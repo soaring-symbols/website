@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
+import { defineEventHandler, sendRedirect } from 'h3'
 import app from './package.json'
 import { disclaimerPage, docsPages } from './app/data/docs'
 
@@ -163,6 +164,18 @@ export default defineNuxtConfig({
       exclude: ['soaring-symbols'],
     },
   },
+
+  // The dev server's static files, under the same prefix as these pages, fail
+  // on a query right after it (/airlines?q=air, as the filters write it): add
+  // the slash they expect
+  devServerHandlers: ['/airlines', '/alliances'].map((route) => ({
+    route,
+    handler: defineEventHandler((event) =>
+      event.path.startsWith('?')
+        ? sendRedirect(event, `${route}/${event.path}`)
+        : undefined,
+    ),
+  })),
 
   nitro: {
     publicAssets: [

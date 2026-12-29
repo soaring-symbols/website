@@ -47,6 +47,9 @@
         <FlightPathIndicator />
       </template>
 
+      <!-- What the next one brings so far, when it has new airlines -->
+      <NextRelease v-if="nextAirlines.length" :airlines="nextAirlines" />
+
       <!-- Each release printed as a ticket, its notes and who made it on
            the stub -->
       <UChangelogVersion
@@ -183,6 +186,9 @@ const releases = computed(() =>
     // Numeric, so v0.10.0 comes before v0.9.0
     .sort((a, b) => b.tag.localeCompare(a.tag, 'en', { numeric: true })),
 )
+
+// The airlines waiting for the next release
+const nextAirlines = useNextRelease()
 
 // A release's author: a GitHub username, or a name with an icon (in its
 // color) or an avatar, for one without, as keebdex credits its releases
