@@ -1,7 +1,8 @@
 // Puts a local build of soaring-symbols into node_modules, so the dev server
 // shows airlines and SVGs that aren't released yet. `bun run dev:local` runs
-// it before `nuxt dev`; `bun install --force` brings back the release
-// from npm (a plain `bun install` keeps the copy, since the version matches).
+// it before `nuxt dev`; the next `bun run dev` brings back the release from
+// npm (predev.mjs), and so does `bun install --force` (a plain `bun install`
+// keeps the copy, since the version matches).
 //
 //   node scripts/use-local-package.mjs [--no-build] [--dev [nuxt dev options]]
 //
@@ -88,7 +89,7 @@ rmSync(resolve(root, 'node_modules/.cache/vite'), {
 })
 
 console.log(`Copied ${source} to ${target}, marks linked to the dev server.`)
-console.log('Run `bun install --force` to go back to the release from npm.')
+console.log('The next `bun run dev` goes back to the release from npm.')
 
 if (dev) {
   const env = { ...process.env, SOARING_SYMBOLS_PATH: packageDir }
