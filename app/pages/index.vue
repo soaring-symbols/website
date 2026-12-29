@@ -133,81 +133,14 @@
       />
     </UPageSection>
 
-    <!-- For developers -->
-    <UPageSection
-      id="use"
-      title="Use them in your project"
-      description="The npm package ships every SVG with its airline’s codes, callsign, country, alliance, hubs, founding year and brand colors. Look an airline up by IATA code, ICAO code or name."
-      orientation="horizontal"
-      :ui="{ body: 'mt-6' }"
-    >
-      <template #body>
-        <div class="rounded-lg bg-code text-code-ink">
-          <UTabs
-            v-model="packageManager"
-            :items="packageManagerTabs"
-            variant="link"
-            aria-label="Package manager"
-            :ui="BOARD_TABS_UI"
-          >
-            <template #content>
-              <div
-                class="flex items-center justify-between gap-3 py-2 ps-4 pe-2"
-              >
-                <code class="truncate font-mono text-sm">
-                  {{ installCommand }}
-                </code>
-                <UButton
-                  :icon="copied ? 'solar:check-linear' : 'solar:copy-linear'"
-                  :aria-label="copied ? 'Copied' : 'Copy install command'"
-                  variant="ghost"
-                  class="text-code-ink hover:bg-code-ink/10"
-                  @click="copy(installCommand)"
-                />
-              </div>
-            </template>
-          </UTabs>
-        </div>
-
-        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-          <li v-for="link in packageLinks" :key="link.to">
-            <ULink
-              :to="link.to"
-              target="_blank"
-              class="inline-flex items-center gap-1.5 text-highlighted link-underline"
-            >
-              <UIcon :name="link.icon" class="size-4" />
-              {{ link.label }}
-            </ULink>
-          </li>
-        </ul>
-      </template>
-
-      <pre
-        class="overflow-x-auto rounded-xl bg-code p-5 font-mono text-[0.8125rem] leading-relaxed text-code-ink"
-      ><code><span class="text-code-ink/50">import</span> { getAirline, getAssetPath } <span class="text-code-ink/50">from</span> 'soaring-symbols'
-
-getAirline('VN')
-<span class="text-code-ink/50">// {
-//   name: 'Vietnam Airlines',
-//   iata: 'VN',
-//   icao: 'HVN',
-//   country: 'VN',
-//   alliance: 'SkyTeam',
-//   branding: { primary_color: '#d99e09', ... }
-// }</span>
-
-getAssetPath('VN', 'logo')
-<span class="text-code-ink/50">// 'soaring-symbols/airlines/vietnam-airlines/logo.svg'</span></code></pre>
-    </UPageSection>
-
-    <!-- Other tools that ship the same marks, in full on /ecosystem -->
+    <!-- The npm package and the tools that ship the same marks, in full on
+         /ecosystem -->
     <UPageSection id="ecosystem">
       <template #header>
         <UPageHeader
           :as="{ title: 'h2' }"
-          title="Ecosystem"
-          description="The same marks wherever you work: in your code, in your design tools, and in the assistants that look an airline up for you."
+          title="Built for developers and designers"
+          description="Install the package, or use the same marks in your design tools and in the assistants that look an airline up for you."
           :links="[
             {
               to: '/ecosystem',
@@ -221,9 +154,12 @@ getAssetPath('VN', 'logo')
         />
       </template>
 
-      <EcosystemGroups />
+      <!-- The package first, then what is built on it -->
+      <InstallCommand />
 
-      <AiAccess class="mt-6" />
+      <EcosystemGroups class="-mt-4" />
+
+      <AiAccess class="-mt-4" />
 
       <!-- The featured projects made with the marks, each linking to its own
            site; /used-by lists them all. Its columns line up with the
@@ -284,35 +220,62 @@ getAssetPath('VN', 'logo')
       </div>
     </UPageSection>
 
-    <!-- Contributing -->
+    <!-- An airline that isn't here: ask for it, or add it in three steps -->
     <UPageSection
-      title="Add an airline"
-      description="Missing a carrier, or spotted an outdated logo? Contributions go through GitHub in three steps."
+      id="contribute"
+      title="Missing an airline?"
+      description="Tell us which one, with a link to its logo or press kit."
+      orientation="horizontal"
+      :ui="{ container: 'lg:items-center', body: 'mt-6' }"
     >
-      <template #features>
-        <UPageFeature
-          v-for="(step, i) in steps"
-          :key="step.title"
-          as="li"
-          :title="step.title"
-          orientation="horizontal"
-          :ui="{ leading: 'size-auto bg-transparent' }"
-        >
-          <template #leading>
-            <FlapText :text="String(i + 1)" :length="1" class="step-number" />
-          </template>
-          <template #description>
-            <p>{{ step.description }}</p>
-            <ULink
-              :to="step.to"
-              :target="step.external ? '_blank' : undefined"
-              class="mt-3 inline-block font-semibold text-highlighted link-underline"
-            >
-              {{ step.action }}
-            </ULink>
-          </template>
-        </UPageFeature>
+      <template #body>
+        <UButton
+          :to="AIRLINE_REQUEST_URL"
+          target="_blank"
+          label="Request an airline"
+          icon="simple-icons:github"
+          size="lg"
+          color="primary"
+          variant="solid"
+          :ui="{ label: 'block' }"
+        />
       </template>
+
+      <AirlineConstellation />
+
+      <!-- The other way: the same trip, in your own hands -->
+      <div class="mt-4 lg:col-span-2 lg:mt-8">
+        <h3 class="text-2xl font-bold tracking-tight text-highlighted">
+          Or add it yourself
+        </h3>
+        <p class="mt-2 text-toned text-pretty">
+          New airlines and updated logos both go through GitHub, in three steps.
+        </p>
+        <ol class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <UPageFeature
+            v-for="(step, i) in steps"
+            :key="step.title"
+            as="li"
+            :title="step.title"
+            orientation="horizontal"
+            :ui="{ leading: 'size-auto bg-transparent' }"
+          >
+            <template #leading>
+              <FlapText :text="String(i + 1)" :length="1" class="step-number" />
+            </template>
+            <template #description>
+              <p>{{ step.description }}</p>
+              <ULink
+                :to="step.to"
+                :target="step.external ? '_blank' : undefined"
+                class="mt-3 inline-block font-semibold text-highlighted link-underline"
+              >
+                {{ step.action }}
+              </ULink>
+            </template>
+          </UPageFeature>
+        </ol>
+      </div>
     </UPageSection>
   </div>
 </template>
@@ -356,48 +319,6 @@ const selected = computed(() =>
 )
 
 const { open } = useSiteSearch()
-
-const packageManagers = [
-  {
-    name: 'npm',
-    icon: 'simple-icons:npm',
-    command: 'npm install soaring-symbols',
-  },
-  {
-    name: 'yarn',
-    icon: 'simple-icons:yarn',
-    command: 'yarn add soaring-symbols',
-  },
-  {
-    name: 'pnpm',
-    icon: 'simple-icons:pnpm',
-    command: 'pnpm add soaring-symbols',
-  },
-  { name: 'bun', icon: 'simple-icons:bun', command: 'bun add soaring-symbols' },
-]
-const packageManagerTabs = packageManagers.map(({ name, icon }) => ({
-  label: name,
-  value: name,
-  icon,
-}))
-const packageManager = ref('npm')
-const installCommand = computed(
-  () => packageManagers.find((m) => m.name === packageManager.value).command,
-)
-const { copy, copied } = useCopy()
-
-const packageLinks = [
-  {
-    label: 'npm package',
-    icon: 'simple-icons:npm',
-    to: 'https://www.npmjs.com/package/soaring-symbols',
-  },
-  {
-    label: 'Source on GitHub',
-    icon: 'simple-icons:github',
-    to: 'https://github.com/soaring-symbols/soaring-symbols',
-  },
-]
 
 const steps = [
   {
