@@ -3,7 +3,7 @@
        and the one that has waited longest takes its gate, so every tail
        comes by -->
   <ul ref="apron" class="tail-gates">
-    <li v-for="(airline, i) in parked" :key="i">
+    <li v-for="(airline, i) in line.slice(0, GATES)" :key="i">
       <Transition name="taxi" mode="out-in">
         <!-- Transition needs an element, which UTooltip does not render -->
         <div :key="airline.slug">
@@ -39,8 +39,9 @@ const props = defineProps({
 const GATES = 30
 const EVERY = 2200
 
-const parked = ref(props.airlines.slice(0, GATES))
-const waiting = props.airlines.slice(GATES)
+// The tails at the gates, then those waiting, longest first. The gates a
+// narrow page hides count as waiting, so their tails come by too
+const line = ref([...props.airlines])
 const moving = ref(false)
 const apron = useTemplateRef('apron')
 let timer
@@ -53,18 +54,20 @@ function taxi() {
   // Nothing moves away from under the pointer or the keyboard's focus
   if (el.matches(':hover, :focus-within')) return
 
-  // Any gate this page is wide enough to show, but not the same one twice
-  const gates = [...el.children].flatMap((gate, i) =>
-    gate.offsetWidth && i !== last ? [i] : [],
-  )
+  // The gates this page is wide enough to show, always the first ones
+  const shown = [...el.children].filter((gate) => gate.offsetWidth).length
+  if (line.value.length <= shown) return
+
+  // Any of them, but not the same one twice
+  const gates = [...Array(shown).keys()].filter((i) => i !== last)
   last = gates[Math.floor(Math.random() * gates.length)]
   moving.value = true
-  waiting.push(parked.value[last])
-  parked.value[last] = waiting.shift()
+  const [next] = line.value.splice(shown, 1)
+  line.value.push(line.value[last])
+  line.value[last] = next
 }
 
 onMounted(() => {
-  if (!waiting.length) return
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   timer = setInterval(taxi, EVERY)
 })
