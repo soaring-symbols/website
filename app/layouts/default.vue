@@ -209,11 +209,14 @@
                     size="sm"
                     target="_blank"
                     :to="link.to"
-                    :icon="link.icon"
                     :label="link.label"
                     :aria-label="`Ask ${link.label} about Soaring Symbols`"
                     :ui="{ base: 'ring-default', label: 'block' }"
-                  />
+                  >
+                    <template #leading>
+                      <EcosystemLogo :entry="link" class="size-4" />
+                    </template>
+                  </UButton>
                 </li>
               </ul>
             </template>
@@ -382,6 +385,7 @@ const askAiLinks = [
   {
     label: 'Claude',
     icon: 'simple-icons:claude',
+    color: '#d97757',
     to: `https://claude.ai/new?q=${AI_QUESTION}`,
   },
   {
@@ -394,7 +398,14 @@ const askAiLinks = [
     // ignores a question in the link (December 2026)
     label: 'Google AI',
     icon: 'simple-icons:googlegemini',
+    // Google's blue, as the link is to Google Search
+    color: '#4285f4',
     to: `https://www.google.com/search?udm=50&q=${AI_QUESTION}`,
+  },
+  {
+    label: 'Grok',
+    icon: 'bxl:grok',
+    to: `https://grok.com/?q=${AI_QUESTION}`,
   },
 ]
 

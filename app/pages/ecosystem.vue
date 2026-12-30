@@ -45,7 +45,7 @@
            shares -->
       <template #title>
         <span class="flex items-center gap-3">
-          <EcosystemPictogram v-if="active" :icon="active.icon" />
+          <EcosystemPictogram v-if="active" :entry="active" />
           How to {{ active?.install ? 'install' : 'use' }} {{ active?.name }}
         </span>
       </template>

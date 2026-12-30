@@ -27,7 +27,7 @@
             :to="`/ecosystem#${entry.id}`"
             class="flex h-12 items-center gap-2.5 rounded-md px-2.5 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <UIcon :name="entry.icon" class="size-5 shrink-0 text-primary" />
+            <EcosystemLogo :entry="entry" class="size-5" />
             <!-- Only the name: an entry's status (Beta, In review) or
                  Community is on its card on /ecosystem -->
             <span

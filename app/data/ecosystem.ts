@@ -28,6 +28,9 @@ export interface EcosystemEntry {
   // makes it a community entry; the project's own entries leave it out
   author?: { name: string; to: string }
   icon: string
+  // Its brand's color, as Simple Icons gives it, for the homepage and
+  // /ecosystem. A brand in black, or close to it, leaves it out
+  color?: string
   group: EcosystemGroup
   // A sentence or two on what it is and what it does
   description: string
@@ -191,6 +194,12 @@ const FRAMEWORK_ICONS: Record<string, string> = {
   svelte: 'simple-icons:svelte',
 }
 
+const FRAMEWORK_COLORS: Record<string, string> = {
+  react: '#61dafb',
+  vue: '#4fc08d',
+  svelte: '#ff3e00',
+}
+
 // What each package is, in a line, so the three cards side by side don't
 // repeat what they share
 const FRAMEWORK_DESCRIPTIONS: Record<string, string> = {
@@ -213,6 +222,7 @@ function frameworkPackage({
     id,
     name: label,
     icon: FRAMEWORK_ICONS[id]!,
+    color: FRAMEWORK_COLORS[id]!,
     group: 'code',
     description: FRAMEWORK_DESCRIPTIONS[id]!,
     details: PACKAGE_DETAILS,
@@ -307,6 +317,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'image-api',
     name: 'Image API',
     icon: 'simple-icons:svg',
+    color: '#ffb13b',
     group: 'code',
     description:
       'Load any airline’s mark by IATA or ICAO code, or an alliance’s by name, as SVG or as PNG for apps that can’t render SVG, sized for Apple Wallet and Google Wallet passes or with monochrome marks in the color you pick.',
@@ -379,6 +390,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'jsdelivr',
     name: 'jsDelivr CDN',
     icon: 'simple-icons:jsdelivr',
+    color: '#e84d3d',
     group: 'code',
     description:
       'Link any mark straight from the npm package, with nothing to install. The slug is the airline’s name in lowercase with hyphens, like vietnam-airlines.',
@@ -578,6 +590,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'raycast',
     name: 'Raycast extension',
     icon: 'simple-icons:raycast',
+    color: '#ff6363',
     group: 'apps',
     description:
       'From your launcher: see an airline’s codes, hubs and history, and grab its SVGs. Also runs in Vicinae, SuperCmd and Tinycast, which run Raycast extensions.',
@@ -591,6 +604,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'figma',
     name: 'Figma plugin',
     icon: 'simple-icons:figma',
+    color: '#f24e1e',
     group: 'design',
     description:
       'Click or drag marks onto the canvas in Figma or FigJam as editable vector layers, with monochrome marks in any color.',
@@ -604,6 +618,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'framer',
     name: 'Framer plugin',
     icon: 'simple-icons:framer',
+    color: '#0055ff',
     group: 'design',
     description:
       'Click or drag marks onto the Framer canvas as SVG layers, with monochrome marks in any color or the airline’s own.',
@@ -617,6 +632,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'webflow',
     name: 'Webflow app',
     icon: 'simple-icons:webflow',
+    color: '#146ef5',
     group: 'design',
     description:
       'Select an element in the Designer and click a mark: it goes in as an image, uploaded to the site’s assets with alt text. Not on the Webflow Marketplace, whose review asks for a demo video on Loom or YouTube: add it to your workspace as a private app, or offer a video in an issue on GitHub to help bring it there.',
@@ -696,6 +712,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'sketch',
     name: 'Sketch plugin',
     icon: 'simple-icons:sketch',
+    color: '#f7b500',
     group: 'design',
     description:
       'Click a mark to insert it as vector layers in the middle of your canvas or into the selected artboard, with monochrome marks in any color.',
@@ -736,6 +753,7 @@ export const ecosystem: EcosystemEntry[] = [
     id: 'drawio',
     name: 'draw.io libraries',
     icon: 'simple-icons:diagramsdotnet',
+    color: '#f08705',
     group: 'design',
     description:
       'Open every mark as a shape library in draw.io (diagrams.net), find an airline in its shape search, and recolor the monochrome marks for light and dark diagrams.',
@@ -792,6 +810,7 @@ export const ecosystem: EcosystemEntry[] = [
     name: 'Home Assistant',
     author: { name: 'Springvar', to: 'https://github.com/Springvar' },
     icon: 'simple-icons:homeassistant',
+    color: '#18bcf2',
     group: 'apps',
     description:
       'Show each flight’s airline beside it in the Flightradar24 card, loaded from the image API by the flight’s ICAO code: paste one of these into the card’s YAML. A flight with no airline, or one whose airline lacks the mark, shows nothing rather than a broken image.',

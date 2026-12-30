@@ -17,7 +17,11 @@
     <!-- Its pictogram with its name beside it, on one line, and what it is
          below them -->
     <template #leading>
-      <EcosystemPictogram :icon="entry.icon" />
+      <!-- An ecosystem entry (one with a group) in its brand's color -->
+      <EcosystemPictogram
+        :icon="entry.icon"
+        :entry="entry.group ? entry : undefined"
+      />
       <h3
         class="inline-flex flex-wrap items-center gap-2 text-base font-semibold text-pretty text-highlighted"
       >

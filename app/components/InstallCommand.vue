@@ -5,7 +5,9 @@
     class="grid gap-5 rounded-lg bg-surface p-4 ring ring-default sm:p-5 lg:grid-cols-2 lg:items-center lg:gap-10"
   >
     <div class="flex items-start gap-3">
-      <EcosystemPictogram icon="simple-icons:npm" />
+      <EcosystemPictogram
+        :entry="{ icon: 'simple-icons:npm', color: '#cb3837' }"
+      />
       <div>
         <h3 class="text-lg font-bold text-highlighted">
           Start with the npm package
