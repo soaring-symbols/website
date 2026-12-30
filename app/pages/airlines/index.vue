@@ -63,33 +63,35 @@
 
       <!-- A–Z by the name's first letter, spelled as over the radio: the
            letter picked reads in full (Bravo) from sm, the rest show their
-           word on hover. A letter no airline in the other filters files
-           under is off. On phones the letters sit in two rows of 13, the
+           word on hover. The digits some airline's name starts with come
+           first (9 Air under Niner). A letter no airline in the other
+           filters files under is off. On phones they sit in two rows, the
            word in the count below -->
       <div
         role="group"
         aria-label="First letter"
-        class="mt-3 grid grid-cols-13 gap-0.5 sm:flex sm:flex-wrap sm:gap-1"
+        class="mt-3 grid grid-cols-[repeat(var(--columns),minmax(0,1fr))] gap-0.5 sm:flex sm:flex-wrap sm:gap-1"
+        :style="{ '--columns': Math.ceil(initials.length / 2) }"
       >
         <UTooltip
-          v-for="(word, i) in NATO_ALPHABET"
+          v-for="{ letter, word } in initials"
           :key="word"
           :text="word"
-          :disabled="selectedLetter === letters[i]"
+          :disabled="selectedLetter === letter"
         >
           <UButton
             :aria-label="word"
-            :aria-pressed="selectedLetter === letters[i]"
-            :disabled="!availableLetters.has(letters[i])"
-            :variant="selectedLetter === letters[i] ? 'solid' : 'ghost'"
-            :color="selectedLetter === letters[i] ? 'primary' : 'neutral'"
+            :aria-pressed="selectedLetter === letter"
+            :disabled="!availableLetters.has(letter)"
+            :variant="selectedLetter === letter ? 'solid' : 'ghost'"
+            :color="selectedLetter === letter ? 'primary' : 'neutral'"
             size="sm"
             class="justify-center px-0 font-semibold sm:min-w-8 sm:px-2"
-            @click="toggleLetter(letters[i])"
+            @click="toggleLetter(letter)"
           >
-            <span class="cap-center sm:hidden">{{ letters[i] }}</span>
+            <span class="cap-center sm:hidden">{{ letter }}</span>
             <span class="cap-center hidden sm:inline">
-              {{ selectedLetter === letters[i] ? word : letters[i] }}
+              {{ selectedLetter === letter ? word : letter }}
             </span>
           </UButton>
         </UTooltip>
@@ -108,7 +110,7 @@
             {{ filtered.length }} of {{ total }} airlines
           </template>
           <template v-if="selectedLetter">
-            under {{ NATO_ALPHABET[letters.indexOf(selectedLetter)] }}
+            under {{ wordOf(selectedLetter) }}
           </template>
         </span>
         <UButton
@@ -237,11 +239,19 @@ const selectedType = ref('all')
 const flagCarrierOnly = ref(false)
 const withTailOnly = ref(false)
 const selectedLetter = ref(null)
-const letters = NATO_ALPHABET.map((word) => word.charAt(0))
+// The letters to pick from, after the digits an airline's name starts with
+const used = new Set(airlines.map((a) => initialOf(a.name)))
+const initials = [
+  ...NATO_DIGITS.map((word, digit) => ({ letter: String(digit), word })).filter(
+    ({ letter }) => used.has(letter),
+  ),
+  ...NATO_ALPHABET.map((word) => ({ letter: word.charAt(0), word })),
+]
+const wordOf = (letter) => initials.find((i) => i.letter === letter)?.word
 
 // The filters in the URL: ?q=, ?alliance= (alliance slugs, `none` for no
 // alliance), ?country= (ISO codes), ?cargo=true|false and ?business_model= as
-// in the API, ?flag=true, ?tail=true, ?letter= (one letter A–Z); lists comma-separated. A value it doesn't know is
+// in the API, ?flag=true, ?tail=true, ?letter= (one letter A–Z, or a digit); lists comma-separated. A value it doesn't know is
 // dropped.
 const NO_ALLIANCE = '__none__'
 const isBusinessModel = (value) =>
@@ -271,7 +281,7 @@ onMounted(() => {
   flagCarrierOnly.value = query.flag === 'true'
   withTailOnly.value = query.tail === 'true'
   const letter = typeof query.letter === 'string' && query.letter.toUpperCase()
-  if (letters.includes(letter)) selectedLetter.value = letter
+  if (wordOf(letter)) selectedLetter.value = letter
 })
 
 // Keep the filters in the URL so a result list can be shared and the back
