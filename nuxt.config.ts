@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { defineEventHandler, sendRedirect } from 'h3'
@@ -46,6 +47,20 @@ const formerSlugRedirects = Object.fromEntries(
       ]),
   ),
 )
+// Changes with the package's code, for the `vite` plugin below
+const soaringSymbolsHash = readdirSync(resolve(soaringSymbolsDir, 'dist'), {
+  recursive: true,
+  encoding: 'utf8',
+})
+  .filter((file) => file.endsWith('.js'))
+  .sort()
+  .reduce(
+    (hash, file) =>
+      hash.update(readFileSync(resolve(soaringSymbolsDir, 'dist', file))),
+    createHash('sha256'),
+  )
+  .digest('hex')
+  .slice(0, 8)
 // Country flags, served as files so each loads once, cached, and only where
 // it is shown: a few carry detailed arms that would weigh down every page
 const flagsDir = resolve(
@@ -163,6 +178,13 @@ export default defineNuxtConfig({
     optimizeDeps: {
       exclude: ['soaring-symbols'],
     },
+    // Does nothing but carry the hash in its name. Vite serves the package's
+    // files as `?v=<hash>`, cached by the browser for a year, and that hash
+    // comes from the lockfile and the config (plugin names included), not
+    // the files: without this, a browser that had seen `bun run dev` kept
+    // the release's code under `bun run dev:local`, linking marks to
+    // jsDelivr, where unreleased ones don't exist.
+    plugins: [{ name: `soaring-symbols-${soaringSymbolsHash}` }],
   },
 
   // The dev server's static files, under the same prefix as these pages, fail
