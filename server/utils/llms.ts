@@ -1,16 +1,22 @@
 import type { Airline, Alliance } from 'soaring-symbols'
 import { listAirlines, listAlliances } from 'soaring-symbols'
+import { docsGroups, REPO } from '../../app/data/docs'
 
 // /llms.txt and /llms-full.txt (https://llmstxt.org): what the site, its
 // API, the MCP server and the package offer, for AI assistants that read the
 // web. Prerendered like the sitemap, so they always match the package.
 
-const REPO = 'https://github.com/soaring-symbols/soaring-symbols'
-
 // The summary and the sections both files start with
 function llmsIndex(origin: string) {
   const url = (path: string) => new URL(path, origin).href
   const airlines = listAirlines()
+  const guides = docsGroups
+    .find(({ title }) => title === 'Contribute')!
+    .pages.map(
+      ({ path, source }) =>
+        `- [${source!.title}](${url(path)}): ${source!.description}`,
+    )
+    .join('\n')
 
   return `# Soaring Symbols
 
@@ -40,8 +46,7 @@ Each airline has a slug, its name in lowercase with hyphens (vietnam-airlines). 
 
 ## Contribute
 
-- [Contributing guide](${REPO}/blob/main/CONTRIBUTING.md): how to add or update an airline, and the rules each SVG follows
-- [Drawing a tail](${REPO}/blob/main/docs/TAILS.md): how a tail is drawn by hand on the shared fin, from the livery the airline flies
+${guides}
 - [Validate](${url('/validate')}): checks SVGs against those rules and fixes what it can, in the browser
 `
 }

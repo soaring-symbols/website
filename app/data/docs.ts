@@ -70,30 +70,6 @@ export const docsGroups: DocsGroup[] = [
         label: 'Introduction',
         icon: 'solar:plane-3-linear',
       },
-      {
-        path: '/docs/contributing',
-        label: 'Contributing',
-        icon: 'solar:pen-new-square-linear',
-        source: {
-          file: 'CONTRIBUTING.md',
-          repoDir: '',
-          title: 'Contributing',
-          description:
-            'How to add or update an airline or alliance: file names, SVG specifications, the catalog data and pull requests.',
-        },
-      },
-      {
-        path: '/docs/tails',
-        label: 'Drawing a tail',
-        icon: 'solar:ruler-pen-linear',
-        source: {
-          file: 'TAILS.md',
-          repoDir: 'docs',
-          title: 'Drawing a Tail',
-          description:
-            'How to draw an airline’s tail by hand on the shared fin: its sources, the guides for placing a mark, and the steps in Figma and Inkscape.',
-        },
-      },
     ],
   },
   {
@@ -148,6 +124,47 @@ export const docsGroups: DocsGroup[] = [
         path: '/docs/mcp',
         label: 'MCP server',
         icon: 'simple-icons:modelcontextprotocol',
+      },
+    ],
+  },
+  {
+    title: 'Contribute',
+    pages: [
+      {
+        path: '/docs/contributing',
+        label: 'Guidelines',
+        icon: 'solar:pen-new-square-linear',
+        source: {
+          file: 'CONTRIBUTING.md',
+          repoDir: '',
+          title: 'Contributing',
+          description:
+            'How to add or update an airline or alliance: file names, SVG specifications, the catalog data and pull requests.',
+        },
+      },
+      {
+        path: '/docs/mark-from-svg',
+        label: 'Mark from an SVG',
+        icon: 'solar:layers-linear',
+        source: {
+          file: 'mark-from-svg.md',
+          repoDir: 'docs',
+          title: 'Making a Mark from an SVG',
+          description:
+            'How to turn an airline’s own SVG into a logo or an icon that follows the guidelines, by hand in a vector editor, and compare it with the original, with two experimental scripts that can save some of the steps.',
+        },
+      },
+      {
+        path: '/docs/tails',
+        label: 'Drawing a tail',
+        icon: 'solar:ruler-pen-linear',
+        source: {
+          file: 'tails.md',
+          repoDir: 'docs',
+          title: 'Drawing a Tail',
+          description:
+            'How to draw an airline’s tail by hand on the shared fin: its sources, the guides for placing a mark, and the steps in Figma and Inkscape.',
+        },
       },
     ],
   },
